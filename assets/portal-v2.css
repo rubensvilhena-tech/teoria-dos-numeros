@@ -19,3 +19,6 @@
 html[data-theme=light] .tile .num,html[data-theme=light] .tile .arrow{color:var(--tile-ink)}
 @media(max-width:1050px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.cards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.tile,.art-subject,.tile .arrow{transition:none!important;transform:none!important}}
+
+/* WEB-14: growing navigation must wrap without horizontal overflow. */
+header{flex-wrap:wrap;gap:.85rem}header nav{flex:1 1 420px;min-width:0;justify-content:center;gap:.65rem;font-size:.88rem}header .controls{flex-shrink:0}.hero>div,.lab>div,.compute-card,.teacher-plan,.reader,.arena-card{min-width:0}button{max-width:100%;overflow-wrap:anywhere}pre{max-width:100%} @media(max-width:850px){header nav{flex-basis:100%;justify-content:flex-start}} .tile:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
