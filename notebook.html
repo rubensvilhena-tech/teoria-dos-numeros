@@ -635,13 +635,15 @@
     .modal-card h3 { color: var(--accent-crimson); margin-bottom: 12px; font-size: 1.18rem; }
     .modal-card p, .modal-card li { font-size: 0.89rem; color: #334155; margin-bottom: 10px; }
   </style>
+<link rel="stylesheet" href="assets/notebook.css">
 </head>
 <body>
+<a class="skip-notebook" href="#ui-main-stream">Ir ao conteúdo / Skip to content</a>
 
 <header class="sci-header">
   <div class="header-inner">
     <div class="brand-box">
-      <div class="wolfram-badge">∑∫</div>
+      <div class="wolfram-badge" aria-hidden="true"><svg viewBox="0 0 40 40" width="32"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="M25 25l11 11M7 23q6 0 9-13t9 13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div>
       <div class="brand-title">
         <h1>
           <span id="ui-portal-title">LUPA NOS DADOS</span>
@@ -654,6 +656,7 @@
     </div>
 
     <div class="header-controls">
+<a class="portal-control" id="portal-home" href="index.html">← Portal</a><button class="portal-control" id="notebook-theme" type="button">☀ / ☾</button>
       <div class="lang-switcher" role="group" aria-label="Idioma / Language">
         <button class="lang-btn active" data-lang="pt" onclick="setLanguage('pt')">PT</button>
         <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
@@ -748,6 +751,7 @@
 
 <script>
 let currentLang = 'pt';
+try { const stored = localStorage.getItem('lupa-lang'); if (['pt','en','es'].includes(stored)) currentLang=stored; } catch {}
 let currentHqPage = 0;
 let yMinScale = 0;
 let travelData = [8, 10, 10, 11, 12, 13, 13, 14, 15, 16, 17, 31];
@@ -1990,7 +1994,7 @@ function renderAll() {
       <div class="mission-goal">${D.hq.goal}</div>
       <div class="mission-body">
         <div class="hq-wrapper">
-          <div class="hq-nav">
+          <div class="hq-nav"><span class="hq-progress">${currentHqPage + 1} / ${D.hq.pages.length}</span>
             <div class="hq-page-pills">
               ${D.hq.pageNames.map((pname, idx) => `
                 <button class="hq-pill ${idx === currentHqPage ? 'active' : ''}" onclick="setHqPage(${idx})">${pname}</button>
@@ -2011,7 +2015,7 @@ function renderAll() {
                 <button class="btn-sci outline" style="text-align:left; font-weight:500;" onclick="checkHqAnswer(${oIdx})">${String.fromCharCode(65+oIdx)}. ${opt}</button>
               `).join('')}
             </div>
-            <div id="hq-feedback" style="margin-top:10px; font-size:0.88rem; font-weight:600;"></div>
+            <div id="hq-feedback" role="status" aria-live="polite" style="margin-top:10px; font-size:0.88rem; font-weight:600;"></div>
           </div>
         </div>
       </div>
@@ -2042,7 +2046,7 @@ function renderAll() {
               <button class="btn-sci" onclick="updateScaleSim(0)">${M.m2.simLabels.honestBtn}</button>
               <button class="btn-sci crimson" onclick="updateScaleSim(40)">${M.m2.simLabels.trickyBtn}</button>
             </div>
-            <div id="scale-svg-box"></div>
+            <div id="scale-svg-box" class="plot-frame"></div>
             <div id="scale-verdict" style="margin-top:8px; font-size:0.86rem; font-weight:700;"></div>
           </div>
         </div>
@@ -2085,7 +2089,7 @@ function renderAll() {
               <button class="btn-sci outline" onclick="runDiceSim(1000)">${M.m4.simLabels.btn1000}</button>
               <button class="btn-sci" onclick="runDiceSim(10000)">${M.m4.simLabels.btn10000}</button>
             </div>
-            <div id="dice-sim-out"></div>
+            <div id="dice-sim-out" class="plot-frame"></div>
           </div>
         </div>
         <h3>${M.m4.simLabels.normalTitle}</h3>
@@ -2096,7 +2100,7 @@ function renderAll() {
               <button class="btn-sci" onclick="drawNormalCurve(2)">${M.m4.simLabels.sigma2}</button>
               <button class="btn-sci" onclick="drawNormalCurve(3)">${M.m4.simLabels.sigma3}</button>
             </div>
-            <div id="normal-svg-box"></div>
+            <div id="normal-svg-box" class="plot-frame"></div>
           </div>
         </div>
         ${renderExerciseList(M.m4.exercises, 'm4')}
@@ -2116,7 +2120,7 @@ function renderAll() {
               <button class="btn-sci" onclick="toggleScatterOutlier(false)">${M.m5.simLabels.btnNormalPts}</button>
               <button class="btn-sci crimson" onclick="toggleScatterOutlier(true)">${M.m5.simLabels.btnOutlierPts}</button>
             </div>
-            <div id="scatter-svg-box"></div>
+            <div id="scatter-svg-box" class="plot-frame"></div>
           </div>
         </div>
         ${renderExerciseList(M.m5.exercises, 'm5')}
@@ -2154,6 +2158,8 @@ function renderAll() {
     </section>
   `;
 
+  document.getElementById('portal-home').textContent=({pt:'← Portal',en:'← Home',es:'← Inicio'})[currentLang];
+  document.getElementById('notebook-theme').setAttribute('aria-label',({pt:'Alternar tema',en:'Toggle theme',es:'Cambiar tema'})[currentLang]);
   document.getElementById('code-python').textContent = CODE_SNIPPETS.python;
   document.getElementById('code-wolfram').textContent = CODE_SNIPPETS.wolfram;
 
@@ -2192,6 +2198,7 @@ function toggleAllAnswers() {
 
 function setLanguage(lang) {
   currentLang = lang;
+  try { localStorage.setItem("lupa-lang",lang); } catch {}
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
   renderAll();
 }
@@ -2281,22 +2288,22 @@ function runDiceSim(trials) {
   }
   const bars = counts.map((c, idx) => {
     const pct = ((c / trials) * 100).toFixed(2);
-    const h = Math.min(130, (c / trials) * 600);
+    const h = (c / trials) * 120;
     return `
       <g transform="translate(${50 + idx * 78}, 0)">
         <rect x="0" y="${150 - h}" width="46" height="${h}" fill="#005596" rx="4"/>
         <text x="23" y="${144 - h}" text-anchor="middle" font-size="11" font-family="Fira Code">${pct}%</text>
-        <text x="23" y="168" text-anchor="middle" font-size="12" font-weight="700">Face ${idx + 1}</text>
+        <text x="23" y="168" text-anchor="middle" font-size="12" font-weight="700">${({pt:"Face",en:"Face",es:"Cara"})[currentLang]} ${idx + 1}</text>
       </g>
     `;
   }).join('');
 
   document.getElementById('dice-sim-out').innerHTML = `
     <svg viewBox="0 0 540 185" style="width:100%; max-width:540px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px;">
-      <line x1="30" y1="50" x2="510" y2="50" stroke="#c8102e" stroke-dasharray="5,4" stroke-width="2"/>
-      <text x="508" y="44" text-anchor="end" font-size="11" fill="#c8102e" font-weight="700">Teórico: 16.67% (1/6)</text>
+      <line x1="30" y1="130" x2="510" y2="130" stroke="#c8102e" stroke-dasharray="5,4" stroke-width="2"/>
+      <text x="508" y="15" text-anchor="end" font-size="11" fill="#c8102e" font-weight="700">${({pt:"Teórico",en:"Expected",es:"Teórico"})[currentLang]}: 16.67% (1/6)</text>
       <line x1="30" y1="150" x2="510" y2="150" stroke="#334155" stroke-width="2"/>
-      ${bars}
+      <text x="25" y="34" font-size="10" text-anchor="end">100%</text><text x="25" y="94" font-size="10" text-anchor="end">50%</text><text x="25" y="154" font-size="10" text-anchor="end">0%</text><line x1="30" y1="90" x2="510" y2="90" stroke="#cbd5e1"/>${bars}
     </svg>
   `;
 }
@@ -2310,8 +2317,9 @@ function drawNormalCurve(sigmas) {
     const px = cx + x * scaleX;
     const py = base - y * 125;
     pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
-    if (x >= -sigmas && x <= sigmas) shadePts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+    
   }
+  for(let i=0;i<=120;i++){const x=-sigmas+2*sigmas*i/120;shadePts.push(`${(cx+x*scaleX).toFixed(1)},${(base-125*Math.exp(-x*x/2)).toFixed(1)}`);}
   shadePts.push(`${cx + sigmas * scaleX},${base}`);
   const pctLabel = sigmas === 1 ? '68.27%' : (sigmas === 2 ? '95.45%' : '99.73%');
 
@@ -2344,6 +2352,9 @@ function drawScatterPlot() {
   const num = pts.reduce((s,p)=>s+(p[0]-mx)*(p[1]-my),0);
   const den = Math.sqrt(pts.reduce((s,p)=>s+Math.pow(p[0]-mx,2),0) * pts.reduce((s,p)=>s+Math.pow(p[1]-my,2),0));
   const r = num / den;
+  const slope = num / pts.reduce((sum,p)=>sum+(p[0]-mx)**2,0);
+  const intercept = my-slope*mx;
+  const yhat=x=>180-(intercept+slope*x-4)*6.5;
 
   const circles = pts.map((p, idx) => {
     const cx = 60 + (p[0] - 18) * 30;
@@ -2356,9 +2367,12 @@ function drawScatterPlot() {
     <svg viewBox="0 0 540 210" style="width:100%; max-width:540px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px;">
       <line x1="60" y1="20" x2="60" y2="180" stroke="#334155" stroke-width="2"/>
       <line x1="60" y1="180" x2="510" y2="180" stroke="#334155" stroke-width="2"/>
+      <line x1="120" y1="${yhat(20)}" x2="480" y2="${yhat(32)}" stroke="#087f75" stroke-width="2" stroke-dasharray="6 4"/>
+      ${[20,24,28,32].map(x=>`<text x="${60+(x-18)*30}" y="194" font-size="10" text-anchor="middle">${x}</text>`).join("")}
+      ${[4,12,20,28].map(y=>`<text x="52" y="${184-(y-4)*6.5}" font-size="10" text-anchor="end">${y}</text>`).join("")}
       ${circles}
       <text x="495" y="38" text-anchor="end" font-family="Fira Code" font-weight="700" font-size="14" fill="#c8102e">r = ${r.toFixed(3)}</text>
-      <text x="285" y="200" text-anchor="middle" font-size="12" font-weight="600">Temperatura (°C)</text>
+      <text x="285" y="207" text-anchor="middle" font-size="11" font-weight="600">${({pt:"Temperatura",en:"Temperature",es:"Temperatura"})[currentLang]} (°C)</text>
     </svg>
   `;
 }
@@ -2382,7 +2396,14 @@ function updateClock() {
 
 setInterval(updateClock, 1000);
 updateClock();
-window.addEventListener('DOMContentLoaded', renderAll);
+window.addEventListener('DOMContentLoaded', () => {
+  const root=document.documentElement, btn=document.getElementById('notebook-theme');
+  const theme=t=>{root.dataset.theme=t;btn.setAttribute('aria-pressed',String(t==='light'));try{localStorage.setItem('lupa-theme',t)}catch{}};
+  try{theme(localStorage.getItem('lupa-theme')==='light'?'light':'dark')}catch{theme('dark')}
+  btn.addEventListener('click',()=>theme(root.dataset.theme==='dark'?'light':'dark'));
+  setLanguage(currentLang);
+  const id=location.hash.slice(1);if(id&&document.getElementById(id))requestAnimationFrame(()=>document.getElementById(id).scrollIntoView());
+});
 </script>
 </body>
 </html>
