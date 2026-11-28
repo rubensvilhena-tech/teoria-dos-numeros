@@ -105,3 +105,26 @@ test('WEB-ORIGEM-04: scientific and historical figures, credits and responsive l
  for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});for(const [id] of figures){const f=page.locator('[data-origin="'+id+'"]');await f.scrollIntoViewIfNeeded();await f.locator('img').evaluate(async i=>{await i.decode();if(!i.complete||!i.naturalWidth)throw Error('Image not decoded');});await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));expect(await f.evaluate(e=>e.scrollWidth<=e.clientWidth+2)).toBeTruthy();await page.screenshot({path:'test-results/origem-science-'+id+'-'+w+'.png'});}expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);}
  expect(errors).toEqual([]);
 });
+
+
+test('WEB-ORIGEM-05: founding teacher manual, original coverage and responsive layout',async({page})=>{
+ test.setTimeout(90000);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base+'professores.html');
+ await expect(page.locator('.teacher-plan')).toHaveCount(7);
+ await expect(page.locator('.teacher-key article')).toHaveCount(43);
+ await page.locator('a[href="manual-professor.html"]').click();
+ await expect(page.locator('.manual-lesson')).toHaveCount(12);
+ await expect(page.locator('#principios ul li')).toHaveCount(8);
+ await expect(page.locator('.manual-mediation')).toHaveCount(6);
+ await expect(page.locator('.manual-inclusion')).toHaveCount(6);
+ await expect(page.locator('.manual-intervention')).toHaveCount(8);
+ await expect(page.locator('.manual-rubric')).toHaveCount(4);
+ await expect(page.locator('.manual-rubric dd')).toHaveCount(16);
+ await expect(page.locator('.manual-answer-group')).toHaveCount(6);
+ await expect(page.locator('.manual-answer')).toHaveCount(29);
+ for(const d of await page.locator('.manual-answer-group').all()){await d.locator('summary').click();await expect(d.locator('.manual-answer').first()).toBeVisible();}
+ await page.locator('#manual-theme').click();const theme=await page.locator('html').getAttribute('data-theme');await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+ for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});for(const id of ['principios','aulas','mediacao','inclusao','intervencoes','avaliacao','gabarito','fontes']){const f=page.locator('#'+id);await f.scrollIntoViewIfNeeded();await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));await page.screenshot({path:'test-results/manual-'+id+'-'+w+'.png'});}expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);}
+ expect(errors).toEqual([]);
+});
