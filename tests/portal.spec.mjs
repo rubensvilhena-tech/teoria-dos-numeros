@@ -146,26 +146,24 @@ test('WEB-ORIGEM-06: founding library, catalogue, filters and resource links',as
 });
 
 
-test('WEB-ORIGEM-06B: authorized PDF access and reader controls',async({page})=>{
- test.setTimeout(90000);
- const files=[['estudante','Lupa_nos_Dados_Ebook_do_Estudante_final.pdf'],['professor','Lupa_nos_Dados_Manual_do_Professor_final.pdf']];
- await page.goto(base+'biblioteca.html');
- await expect(page.locator('#acesso-gratuito')).toBeVisible();
- for(const [id,file] of files){
- const response=await page.request.get(base+file);
- expect(response.ok()).toBeTruthy();
- expect((await response.body()).subarray(0,5).toString()).toBe('%PDF-');
- const card=page.locator('.bib-pdf[data-pdf="'+file+'"]');
- await expect(card.locator('.bib-read')).toBeVisible();
- await expect(card.locator('.bib-download')).toHaveAttribute('download','');
- await card.locator('.bib-read').click();
- await expect(page.locator('.bib-reader')).toHaveAttribute('src',file);
- await expect(page.locator('a[download]')).toHaveAttribute('href',file);
- for(const w of [360,768,1440]){
- await page.setViewportSize({width:w,height:900});
- expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);
- await page.screenshot({path:'test-results/leitura-'+id+'-'+w+'.png'});
- }
+test('WEB-ORIGEM-06C: paginated reading, zoom and actual PDF downloads',async({page})=>{
+ test.setTimeout(120000);
+ const crypto=await import('node:crypto'), fs=await import('node:fs/promises');
+ const manifestResponse=await page.request.get(base+'manifesto-paginas.json');
+ expect(manifestResponse.ok()).toBeTruthy();
+ const manifest=await manifestResponse.json();expect(manifest).toHaveLength(31);
+ const files=[['estudante','Lupa_nos_Dados_Ebook_do_Estudante_final.pdf',21,'a1ee69be925c98a4dc14c7e3e373567b71ab1317'],['professor','Lupa_nos_Dados_Manual_do_Professor_final.pdf',10,'f4f76f887aac3806f28b915c565a2fdda02d0c93']];
+ await page.goto(base+'biblioteca.html');await expect(page.locator('#acesso-gratuito')).toBeVisible();
+ for(const [id,file,n,sha] of files){
+ const response=await page.request.get(base+file);expect(response.ok()).toBeTruthy();const body=await response.body();expect(body.subarray(0,5).toString()).toBe('%PDF-');
+ const gitHash=b=>crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');expect(gitHash(body)).toBe(sha);
+ const card=page.locator('.bib-pdf[data-pdf="'+file+'"]');await expect(card.locator('.bib-read')).toBeVisible();
+ const [download]=await Promise.all([page.waitForEvent('download'),card.locator('.bib-download').click()]);expect(download.suggestedFilename()).toBe(file);expect(gitHash(await fs.readFile(await download.path()))).toBe(sha);
+ await card.locator('.bib-read').click();const img=page.locator('.bib-page-img'),sel=page.locator('.bib-page'),prev=page.locator('.bib-prev'),next=page.locator('.bib-next'),zoom=page.locator('.bib-zoom');
+ const verify=async p=>{const name='leitura-'+id+'-'+String(p).padStart(2,'0')+'.webp';const record=manifest.find(x=>x.name===name);expect(record).toBeTruthy();await expect(img).toHaveAttribute('src',name);await expect(img).toBeVisible();await expect(page.locator('.bib-page-status')).toHaveText('Página '+p+' de '+n);expect(await img.evaluate(i=>[i.naturalWidth,i.naturalHeight])).toEqual([record.width,record.height]);const resp=await page.request.get(base+name);expect(resp.ok()).toBeTruthy();expect(crypto.createHash('sha256').update(await resp.body()).digest('hex')).toBe(record.sha256);};
+ await verify(1);await expect(prev).toBeDisabled();await next.click();await verify(2);await prev.click();await verify(1);
+ for(let p=2;p<=n;p++){await sel.selectOption(String(p));await verify(p);}await expect(next).toBeDisabled();
+ for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});await sel.selectOption('1');await verify(1);await img.scrollIntoViewIfNeeded();await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await page.screenshot({path:'test-results/leitura-'+id+'-'+w+'.png'});await zoom.click();await expect(zoom).toHaveAttribute('aria-pressed','true');expect(await img.evaluate(i=>i.getBoundingClientRect().width)).toBeGreaterThan(1000);await zoom.click();await expect(zoom).toHaveAttribute('aria-pressed','false');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);}
  await page.goto(base+'biblioteca.html');
  }
 });
