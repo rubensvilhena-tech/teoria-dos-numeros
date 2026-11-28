@@ -29,3 +29,57 @@ test('notebook: HQ, answers, stats and graphs',async({page})=>{
 for(const width of [360,768,1440])test('layout '+width,async({page})=>{
  await page.setViewportSize({width,height:900});for(const file of ['index.html','notebook.html']){await page.goto(base+file);await expect(page.locator('h1')).toBeVisible();await page.evaluate(()=>document.fonts.ready);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+2);await page.screenshot({path:'test-results/'+file+'-'+width+'.png',fullPage:false});}
 });
+
+test('WEB-09 labs: controls, translations and mathematical invariants',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base);
+ await expect(page.locator('#cards .tile-art svg')).toHaveCount(8);
+ await page.locator('nav a[href="laboratorios.html"]').click();
+ await expect(page.locator('.experiment')).toHaveCount(4);
+ await page.locator('#last').fill('50');await expect(page.locator('#read-0')).toContainText('15,75');await expect(page.locator('#read-0')).toContainText('13');
+ await page.locator('#n').fill('100');await expect(page.locator('#read-1')).toContainText('0,05');
+ await page.locator('#bp').fill('0.5');await expect(page.locator('#read-2')).toContainText('Σ P(X=k) = 1');
+ await page.locator('#y').fill('9');await expect(page.locator('#read-3')).toContainText('0,5558');
+ await page.locator('.exp-question summary').first().click();await expect(page.locator('.exp-question').first()).toHaveAttribute('open','');
+ for(const l of ['en','es','pt']){await page.locator('#lang').selectOption(l);await expect(page.locator('.experiment')).toHaveCount(4);}
+ for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);await page.screenshot({path:'test-results/laboratorios-'+w+'.png'});}
+ expect(errors).toEqual([]);
+});
+
+test('WEB-10 reader: all challenges, persistence, languages and navigation',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base);
+ await page.locator('#cards a[href="plantao.html"]').click();
+ await expect(page.locator('#chapters button')).toHaveCount(6);
+ await expect(page.locator('#prev')).toBeDisabled();
+ const answers=[0,0,2,1,0,0];
+ for(let i=0;i<6;i++){await page.locator('#chapters button').nth(i).click();await expect(page.locator('#art svg')).toBeVisible();await page.locator('#options button').nth((answers[i]+1)%3).click();await expect(page.locator('#feedback')).toHaveAttribute('data-result','wrong');await page.locator('#options button').nth(answers[i]).click();await expect(page.locator('#progress')).toHaveAttribute('value',String(i+1));}
+ await expect(page.locator('#completion')).toBeVisible();await expect(page.locator('#next')).toBeDisabled();await page.reload();await expect(page.locator('#progress')).toHaveAttribute('value','6');await expect(page.locator('#page-count')).toContainText('6 / 6');
+ for(const l of ['en','es','pt']){await page.locator('#lang').selectOption(l);await expect(page.locator('#progress')).toHaveAttribute('value','6');}
+ await page.locator('#zoom').click();await expect(page.locator('#stage')).toHaveClass(/expanded/);await page.locator('#zoom').click();
+ await page.locator('#page-title').focus();await page.keyboard.press('ArrowLeft');await expect(page.locator('#page-count')).toContainText('5 / 6');
+ for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);await page.screenshot({path:'test-results/plantao-'+w+'.png'});}
+ page.once('dialog',d=>d.accept());await page.locator('#reset').click();await expect(page.locator('#progress')).toHaveAttribute('value','0');expect(errors).toEqual([]);
+});
+
+test('WEB-11 arena: hints, independent answers, review and persistence',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base);await page.locator('nav a[href="arena.html"]').click();
+ await expect(page.locator('#challenge-list button')).toHaveCount(12);
+ await page.locator('#options button').nth(0).click();await expect(page.locator('#count-solved')).toHaveText('1 / 12');
+ await page.locator('#next').click();await page.locator('#hint').click();await expect(page.locator('#hints li')).toHaveCount(1);await page.locator('#options button').nth(1).click();await expect(page.locator('#count-assisted')).toHaveText('1 / 12');
+ await page.locator('#next').click();await page.locator('#solution').click();await expect(page.locator('#explanation')).toBeVisible();await page.locator('#options button').nth(2).click();await expect(page.locator('#count-solved')).toHaveText('1 / 12');await expect(page.locator('#count-viewed')).toHaveText('1 / 12');
+ await page.reload();await expect(page.locator('#count-attempted')).toHaveText('3 / 12');await expect(page.locator('#explanation')).toBeVisible();
+ await page.locator('#levels button').nth(3).click();await expect(page.locator('#challenge-list button')).toHaveCount(4);
+ for(const l of ['en','es','pt']){await page.locator('#lang').selectOption(l);await expect(page.locator('#challenge-list button')).toHaveCount(4);}
+ for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);await page.screenshot({path:'test-results/arena-'+w+'.png'});}
+ expect(errors).toEqual([]);
+});
+
+test('WEB-12 teacher and WEB-13 computing resources',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base);
+ await page.locator('nav a[href="professores.html"]').click();await expect(page.locator('.teacher-plan')).toHaveCount(7);await expect(page.locator('.teacher-key article')).toHaveCount(43);
+ await page.locator('.teacher-key summary').first().click();await expect(page.locator('.teacher-key article').first()).toBeVisible();
+ await page.goto(base+'computacao.html');await expect(page.locator('.compute-card')).toHaveCount(5);
+ for(const c of await page.locator('.compute-card').all()){await c.getByRole('button',{name:'Wolfram Language',exact:true}).click();await expect(c.locator('a[download]')).toHaveAttribute('href',/\.wl$/);await c.getByRole('button',{name:'Python',exact:true}).click();await expect(c.locator('a[download]')).toHaveAttribute('href',/\.py$/);}
+ for(const l of ['en','es','pt']){await page.locator('#lang').selectOption(l);await expect(page.locator('.compute-card')).toHaveCount(5);}
+ for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});for(const f of ['computacao.html','professores.html']){await page.goto(base+f);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);await page.screenshot({path:'test-results/'+f+'-'+w+'.png'});}}
+ expect(errors).toEqual([]);
+});
