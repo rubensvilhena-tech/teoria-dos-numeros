@@ -80,3 +80,15 @@ test('WEB-12 teacher and WEB-13 computing resources',async({page})=>{
  for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});for(const f of ['computacao.html','professores.html']){await page.goto(base+f);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);await page.screenshot({path:'test-results/'+f+'-'+w+'.png'});}}
  expect(errors).toEqual([]);
 });
+
+
+test('WEB-ORIGEM-03: founding art, original dimensions and responsive layout',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const routes=[['index.html',[['F01',1632,2176]]],['notebook.html#m1',[['F02',2304,1536],['F04',2304,1536],['F07',2304,1536],['F12',2304,1536]]],['computacao.html',[['F12',2304,1536]]]];
+ for(const [route,figures] of routes){await page.goto(base+route);
+  for(const [id,w,h] of figures){const fig=page.locator('[data-origin="'+id+'"]');await expect(fig).toHaveCount(1);await expect(fig).toBeVisible();await expect.poll(()=>fig.locator('img').evaluate(i=>[i.naturalWidth,i.naturalHeight])).toEqual([w,h]);await expect(fig.locator('a')).toHaveAttribute('target','_blank');}
+  for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});for(const [id] of figures){const fig=page.locator('[data-origin="'+id+'"]');await fig.scrollIntoViewIfNeeded();expect(await fig.evaluate(e=>e.scrollWidth<=e.clientWidth+2)).toBeTruthy();await page.screenshot({path:'test-results/origem-'+route.split('.')[0]+'-'+id+'-'+w+'.png'});}expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);}
+ }
+ await page.goto(base+'index.html');for(const lang of ['en','es','pt']){await page.locator('#lang').selectOption(lang);const fig=page.locator('[data-origin="F01"]');await expect(fig.locator('figcaption [lang="'+lang+'"]')).toBeVisible();await expect.poll(()=>fig.locator('img').evaluate(i=>i.alt===i.getAttribute('data-alt-'+document.documentElement.lang.slice(0,2)))).toBeTruthy();}
+ expect(errors).toEqual([]);
+});
