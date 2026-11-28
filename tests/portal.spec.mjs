@@ -92,3 +92,16 @@ test('WEB-ORIGEM-03: founding art, original dimensions and responsive layout',as
  await page.goto(base+'index.html');for(const lang of ['en','es','pt']){await page.locator('#lang').selectOption(lang);const fig=page.locator('[data-origin="F01"]');await expect(fig.locator('figcaption [lang="'+lang+'"]')).toBeVisible();await expect.poll(()=>fig.locator('img').evaluate(i=>i.alt===i.getAttribute('data-alt-'+document.documentElement.lang.slice(0,2)))).toBeTruthy();}
  expect(errors).toEqual([]);
 });
+
+
+test('WEB-ORIGEM-04: scientific and historical figures, credits and responsive layout',async({page})=>{
+ test.setTimeout(90000);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const figures=[['F03','m2',1565,806],['F05','m2',1565,690],['F06','m2',806,638],['F08','m3',1565,763],['F09','m3',1565,787],['F10','m4',1565,825],['F11','m5',1566,806]];
+ await page.goto(base+'notebook.html#m2');
+ for(const [id,m,w,h] of figures){const f=page.locator('#'+m+' [data-origin="'+id+'"]');await expect(f).toHaveCount(1);await expect(f).toBeVisible();await expect.poll(()=>f.locator('img').evaluate(i=>[i.naturalWidth,i.naturalHeight])).toEqual([w,h]);await expect(f.locator('a').first()).toHaveAttribute('href',/^fig-/);}
+ await expect(page.locator('[data-origin="F06"] [lang="pt"] a')).toHaveAttribute('href','https://commons.wikimedia.org/wiki/File:Coxcomb.jpg');
+ for(const lang of ['en','es','pt']){await page.locator('.lang-btn[data-lang="'+lang+'"]').click();for(const [id] of figures){const f=page.locator('[data-origin="'+id+'"]');await expect(f.locator('figcaption [lang="'+lang+'"]')).toBeVisible();await expect.poll(()=>f.locator('img').evaluate(i=>i.alt===i.getAttribute('data-alt-'+document.documentElement.lang.slice(0,2)))).toBeTruthy();}}
+ for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});for(const [id] of figures){const f=page.locator('[data-origin="'+id+'"]');await f.scrollIntoViewIfNeeded();await f.locator('img').evaluate(async i=>{await i.decode();if(!i.complete||!i.naturalWidth)throw Error('Image not decoded');});await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));expect(await f.evaluate(e=>e.scrollWidth<=e.clientWidth+2)).toBeTruthy();await page.screenshot({path:'test-results/origem-science-'+id+'-'+w+'.png'});}expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);}
+ expect(errors).toEqual([]);
+});
