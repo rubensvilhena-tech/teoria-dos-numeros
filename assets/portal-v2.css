@@ -8,3 +8,14 @@
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:1.3rem;padding-top:1.7rem}.hero h1{max-width:22ch;font-size:clamp(2rem,6vw,3rem)}.hero-art{max-width:620px;width:100%;margin:auto}.overview{margin-bottom:2rem}}
 @media(max-width:480px){.hero h1{font-size:2rem}.hero .actions{gap:.55rem}.hero .actions a{padding:.65rem .8rem;font-size:.9rem}.overview{grid-template-columns:1fr;gap:.7rem}.overview>div{padding:.1rem .7rem}.hero .author{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){.hero-art .lens{animation:none}}
+
+/* WEB-08 — illustrated learning gallery */
+.cards{gap:1.25rem;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{position:relative;padding:0;overflow:hidden;min-height:0;--tile-accent:#2dd4bf;--tile-ink:#087f75;border-top:3px solid var(--tile-accent);transition:transform .24s,border-color .24s,box-shadow .24s}
+.tile[data-art="0"]{--tile-accent:#fbbf24;--tile-ink:#925400}.tile[data-art="1"]{--tile-accent:#2dd4bf;--tile-ink:#087f75}.tile[data-art="2"]{--tile-accent:#38bdf8;--tile-ink:#075985}.tile[data-art="3"]{--tile-accent:#a78bfa;--tile-ink:#6d28d9}.tile[data-art="4"]{--tile-accent:#f472b6;--tile-ink:#9d174d}.tile[data-art="5"]{--tile-accent:#4ade80;--tile-ink:#166534}.tile[data-art="6"]{--tile-accent:#fb923c;--tile-ink:#9a3412}.tile[data-art="7"]{--tile-accent:#fbbf24;--tile-ink:#925400}
+.tile-art{aspect-ratio:340/160;background:radial-gradient(ellipse at 50% 45%,#19334b,#081426 85%);overflow:hidden;border-bottom:1px solid var(--line)}
+.tile-art svg{display:block;width:100%;height:100%}.art-subject{transform-origin:center;transform-box:fill-box;transition:transform .4s ease}
+.tile .num,.tile h3,.tile p,.tile .arrow{margin-inline:1rem}.tile .num{margin-top:1rem;color:var(--tile-accent)}.tile h3{margin-top:.45rem;margin-bottom:.45rem;font-size:1.08rem;line-height:1.35}.tile p{margin-bottom:1rem}.tile .arrow{margin-bottom:1rem;color:var(--tile-accent)}.tile:hover,.tile:focus-visible{border-color:var(--tile-accent);box-shadow:0 12px 28px #00102038}.tile:hover .art-subject,.tile:focus-visible .art-subject{transform:scale(1.06)}.tile:focus-visible{outline-offset:4px}.tile .arrow{transition:transform .24s}.tile:hover .arrow,.tile:focus-visible .arrow{transform:translateX(5px)}
+html[data-theme=light] .tile .num,html[data-theme=light] .tile .arrow{color:var(--tile-ink)}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.tile,.art-subject,.tile .arrow{transition:none!important;transform:none!important}}
