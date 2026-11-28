@@ -2007,7 +2007,7 @@ function renderAll() {
           </div>
           <h3 style="margin-top:0; color:#92400e;">${pageData.title}</h3>
           <p style="font-size:0.88rem; color:#78350f;">${pageData.caption}</p>
-          <div class="hq-svg-frame">${getHqSvg(currentHqPage, currentLang)}</div>
+          <div class="hq-svg-frame"><a href="plantao.html#pagina-${currentHqPage+1}" aria-label="Plantão dos Dados"><img src="hq-0${currentHqPage+1}.webp" alt="${pageData.title} — HQ (PT)" width="1296" height="1944" style="display:block;width:100%;max-width:810px;height:auto;margin:auto"></a><p style="text-align:center"><a href="plantao.html#pagina-${currentHqPage+1}">${({pt:'Abrir leitor original e os 14 desafios (PT)',en:'Open original reader and 14 challenges (Portuguese)',es:'Abrir lector original y 14 desafíos (portugués)'})[currentLang]}</a></p></div>
           <div class="hq-challenge-box">
             <div style="font-weight:700; color:#005596; margin-bottom:8px; font-size:0.92rem;">${pageData.challengeQ}</div>
             <div style="display:flex; flex-direction:column; gap:6px;">
