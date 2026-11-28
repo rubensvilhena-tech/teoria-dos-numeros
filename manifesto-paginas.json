@@ -1,0 +1,219 @@
+[
+  {
+    "name": "leitura-estudante-01.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "33e0a16dd22db3a5a386ab8e1a6eb360ac834f912004f9b1f72b05846dc87310",
+    "git_sha": "bb584eeae218c89d98471289e6c421af18c5a8ef"
+  },
+  {
+    "name": "leitura-estudante-02.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "645140d5f4c3645d910e8a38bb22868082e47d24ee608929d5a774279291059f",
+    "git_sha": "22fe1c1024f71533604f8e2c3cb7e4034f12e526"
+  },
+  {
+    "name": "leitura-estudante-03.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "934c7c4cc50cf2d993ae63a5e8abf2871e5c3e6a081005ca873115c1f7d7e35d",
+    "git_sha": "53a6f11b98bbf53b72810f704361046384a03450"
+  },
+  {
+    "name": "leitura-estudante-04.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "e1089abce8fdf5551944f5c2a2b0b1cde0ee29eb624e5b44b4c13294b22415b1",
+    "git_sha": "021af6bc84e589fd89b4b7ba42e6d4a1e739d476"
+  },
+  {
+    "name": "leitura-estudante-05.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "f7bba45be88762758e520dcd28fe48118b30d9e3cf84a8a72c62e98528f6ef22",
+    "git_sha": "bbb2536d947ffe7c1942644d4b7c77bff3ed5da8"
+  },
+  {
+    "name": "leitura-estudante-06.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "7b29e909846b4069ec3df765c59aa9dd19a98d15a0145d7abcc41ae796a87560",
+    "git_sha": "8aec5c7a9bc58398c9a38f36b75acba599027a9d"
+  },
+  {
+    "name": "leitura-estudante-07.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "f79796a1898ec47605cf23f5f54af9b3dbdae7802d0a450781be573b08f160f2",
+    "git_sha": "ad64a8f7dcb0acc16c90e54e5e104c787430a14b"
+  },
+  {
+    "name": "leitura-estudante-08.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "1ab301fb298b16b2d41ada62018c3eca74130f7954fecf4d9eda48f2cd8527cc",
+    "git_sha": "8092a53503d58e9391f3c717ee8221a631fc202b"
+  },
+  {
+    "name": "leitura-estudante-09.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "e8591ceabdd3ee3afa8b9a954e02d4ece8f24c8716e4d427b9d6893f07d0da2c",
+    "git_sha": "f0f5d40b3f584841cb8b01f4b2c6de85b82185a2"
+  },
+  {
+    "name": "leitura-estudante-10.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "9421735456530bb4f8b9a4ff6a090bcfc85b8c2a1f8579d796fceaf86ba87f1a",
+    "git_sha": "de8eb5010a7217a690d3f8580042bf9839219233"
+  },
+  {
+    "name": "leitura-estudante-11.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "77bb5d07d386301f53c2f23f420c4ade9628fc7eb245ef73cea58102de98d254",
+    "git_sha": "54d4cfa3f62d6921668d2cdc3c0c9803d11e789f"
+  },
+  {
+    "name": "leitura-estudante-12.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "fe26c0c3c15c3b649a5d3999b609044f4626bb8ef4282259dba1ee9abf690bd5",
+    "git_sha": "6216f42efbccb8f829e5c9901e6b1c35a4cda6a0"
+  },
+  {
+    "name": "leitura-estudante-13.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "a62910f4ba5ebf4a8bf6d849acb55dfd2d7fd7a0ad1a2b0a6f56e8a85d382683",
+    "git_sha": "ad258ce0a64059f8ee8d60f8357f89b4729508a7"
+  },
+  {
+    "name": "leitura-estudante-14.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "9dbfe76946e77fda493cd38530edfaf96948f1f87856522166b5cc9cb245ba37",
+    "git_sha": "9749d200823e771a8dc1e1f4d4f449d3a302ec01"
+  },
+  {
+    "name": "leitura-estudante-15.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "ae91e41b3e9b1df38b0056b04493c550b2b67c53f8c66cb343f92976fcc0d6bd",
+    "git_sha": "dfbfd16e24e65fcffa946e369117a66b8c4f6c4a"
+  },
+  {
+    "name": "leitura-estudante-16.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "f4fb0ddb3e9286f2d5b6d9a6d68b7e18162ea788a58c88458ca6d8b98bcde8a2",
+    "git_sha": "ea79ba7bb5d2a24f1c4a9f0686c02c53ea1692ed"
+  },
+  {
+    "name": "leitura-estudante-17.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "2681239f92b5be976e5e4a38480859c084e8cfdfba6051e5e372d6667b882223",
+    "git_sha": "76c69b2786f144bf09b0f746b3ecaa003963cadd"
+  },
+  {
+    "name": "leitura-estudante-18.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "277de6ab713f678ee8f8171221cff7c56d0b625e2990fbb3f2f2fa5a87ba4937",
+    "git_sha": "5ed90f56ae833f6e0587d751e75a499b5084263d"
+  },
+  {
+    "name": "leitura-estudante-19.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "e933df5f79bd37625f8b66eee5f31e27af72ee088ff51cd1e7b8378e760f0391",
+    "git_sha": "50c0d317499c8c4c9bf96caec57c3dc96d66e972"
+  },
+  {
+    "name": "leitura-estudante-20.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "bfc93450b4d3fb114f17c8fd1f4d2ac92f74b78fc7bd470246ed0577129ccff2",
+    "git_sha": "a416e509da3f10506b3c808584fa39273a6bc5c9"
+  },
+  {
+    "name": "leitura-estudante-21.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "8e12ffa0810d2cdf557a8d7d45aae4290d4bbb8c1facd6ff8b9660ba10cd24fa",
+    "git_sha": "048d0bc1a44a64402d8bf73a1edce7b1a843480d"
+  },
+  {
+    "name": "leitura-professor-01.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "6af81945c66de006b7b8afd12dd177b35f15e65295c5464320fb7915fc0b30e9",
+    "git_sha": "26441b781f96951bb12a9c9b85619eafffb6a41d"
+  },
+  {
+    "name": "leitura-professor-02.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "f9a69fc44c92820251d9dcd270ed81c5d1c11ab8d3240ad23780cf60785e7fba",
+    "git_sha": "8ef97c705db95034f08ad1fbd603bbbbef44224d"
+  },
+  {
+    "name": "leitura-professor-03.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "8a546fbc5fadf3051278e34e784730634061967828168b6cd1db030b074495d0",
+    "git_sha": "fa7da4cb9c44a74d6ad4934c3b855d820189a259"
+  },
+  {
+    "name": "leitura-professor-04.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "7e1514b9c3611b0c2a143ed4277facc3731c9e8b3fed3522ecaa1f991fb2cfea",
+    "git_sha": "1e21a4508c40fa975d567d144551fd0291652fe0"
+  },
+  {
+    "name": "leitura-professor-05.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "b51ac67409b147e3fa7c9add2b3fb21ff3daf843a138dd602fa2c199494aec9c",
+    "git_sha": "2d2983ca4ab83b90bd2c06a2726646e073f6e1bc"
+  },
+  {
+    "name": "leitura-professor-06.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "a26787f8b8c7c507ed34c7527fa6b7d7d8af9a366e50a76880e71c3eb81caf1d",
+    "git_sha": "d93d30b2d0515aee1397cacec13df7e18d43d77b"
+  },
+  {
+    "name": "leitura-professor-07.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "55cdd12fef51f09d2c7930d8b7a6d1275eb1b067b34223f7dadbaa05e3361a4b",
+    "git_sha": "3327fec924f2ed9e7e63709b8ec35e7d70a9e1b7"
+  },
+  {
+    "name": "leitura-professor-08.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "a2bde86921c816781a1555563abba96915ec5830f541788dd1d69f52bb719969",
+    "git_sha": "18a242da48627523cbb396f50e954cd8948efd9b"
+  },
+  {
+    "name": "leitura-professor-09.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "fd67765d415c55036f206205c65224ba1f574c326bbd791b973ab9bd6503a0ad",
+    "git_sha": "8bd255cb2aa8d91ece9746d2b1881d1670503e5b"
+  },
+  {
+    "name": "leitura-professor-10.webp",
+    "width": 1224,
+    "height": 1584,
+    "sha256": "38d89ac0cf13a7a5c06e83bcf92bef96e79f31f11e4fc0ec668f6935ad134cc4",
+    "git_sha": "eeab9a108ba5c7e5d1a4cc5b65562b70f2d90d74"
+  }
+]

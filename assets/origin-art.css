@@ -1,0 +1,11 @@
+/* WEB-ORIGEM-03 — additive, scoped to the original illustrations */
+.origin-art{box-sizing:border-box;max-width:760px;margin:1.25rem auto;padding:clamp(10px,2vw,20px);border:1px solid var(--border-light,#526b81);border-radius:16px;background:var(--bg-card,transparent);color:inherit;overflow-wrap:anywhere}
+.origin-art[hidden]{display:none!important}
+.origin-art a{display:block;max-width:100%;outline-offset:4px}
+.origin-art img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;border-radius:8px;margin:auto}
+.origin-art--cover img{max-width:300px}
+.origin-art figcaption{font-size:.9rem;line-height:1.5;margin-top:.65rem;color:inherit}
+.origin-art .origin-credit{display:block;font-size:.78rem;margin-top:.35rem}
+.origin-art [lang]{display:none}
+html:lang(pt) .origin-art [lang=pt],html:lang(en) .origin-art [lang=en],html:lang(es) .origin-art [lang=es]{display:block}
+@media(max-width:480px){.origin-art{margin:.85rem auto;padding:8px;border-radius:10px}}

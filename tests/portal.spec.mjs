@@ -80,3 +80,90 @@ test('WEB-12 teacher and WEB-13 computing resources',async({page})=>{
  for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});for(const f of ['computacao.html','professores.html']){await page.goto(base+f);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);await page.screenshot({path:'test-results/'+f+'-'+w+'.png'});}}
  expect(errors).toEqual([]);
 });
+
+
+test('WEB-ORIGEM-03: founding art, original dimensions and responsive layout',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const routes=[['index.html',[['F01',1632,2176]]],['notebook.html#m1',[['F02',2304,1536],['F04',2304,1536],['F07',2304,1536],['F12',2304,1536]]],['computacao.html',[['F12',2304,1536]]]];
+ for(const [route,figures] of routes){await page.goto(base+route);
+  for(const [id,w,h] of figures){const fig=page.locator('[data-origin="'+id+'"]');await expect(fig).toHaveCount(1);await expect(fig).toBeVisible();await expect.poll(()=>fig.locator('img').evaluate(i=>[i.naturalWidth,i.naturalHeight])).toEqual([w,h]);await expect(fig.locator('a')).toHaveAttribute('target','_blank');}
+  for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});for(const [id] of figures){const fig=page.locator('[data-origin="'+id+'"]');await fig.scrollIntoViewIfNeeded();await fig.locator('img').evaluate(async i=>{await i.decode();if(!i.complete||!i.naturalWidth)throw Error('Original image not decoded');});await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));expect(await fig.evaluate(e=>e.scrollWidth<=e.clientWidth+2)).toBeTruthy();await page.screenshot({path:'test-results/origem-'+route.split('.')[0]+'-'+id+'-'+w+'.png'});}expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);}
+ }
+ await page.goto(base+'index.html');for(const lang of ['en','es','pt']){await page.locator('#lang').selectOption(lang);const fig=page.locator('[data-origin="F01"]');await expect(fig.locator('figcaption [lang="'+lang+'"]')).toBeVisible();await expect.poll(()=>fig.locator('img').evaluate(i=>i.alt===i.getAttribute('data-alt-'+document.documentElement.lang.slice(0,2)))).toBeTruthy();}
+ expect(errors).toEqual([]);
+});
+
+
+test('WEB-ORIGEM-04: scientific and historical figures, credits and responsive layout',async({page})=>{
+ test.setTimeout(90000);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const figures=[['F03','m2',1565,806],['F05','m2',1565,690],['F06','m2',806,638],['F08','m3',1565,763],['F09','m3',1565,787],['F10','m4',1565,825],['F11','m5',1566,806]];
+ await page.goto(base+'notebook.html#m2');
+ for(const [id,m,w,h] of figures){const f=page.locator('#'+m+' [data-origin="'+id+'"]');await expect(f).toHaveCount(1);await expect(f).toBeVisible();await expect.poll(()=>f.locator('img').evaluate(i=>[i.naturalWidth,i.naturalHeight])).toEqual([w,h]);await expect(f.locator('a').first()).toHaveAttribute('href',/^fig-/);}
+ await expect(page.locator('[data-origin="F06"] [lang="pt"] a')).toHaveAttribute('href','https://commons.wikimedia.org/wiki/File:Coxcomb.jpg');
+ for(const lang of ['en','es','pt']){await page.locator('.lang-btn[data-lang="'+lang+'"]').click();for(const [id] of figures){const f=page.locator('[data-origin="'+id+'"]');await expect(f.locator('figcaption [lang="'+lang+'"]')).toBeVisible();await expect.poll(()=>f.locator('img').evaluate(i=>i.alt===i.getAttribute('data-alt-'+document.documentElement.lang.slice(0,2)))).toBeTruthy();}}
+ for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});for(const [id] of figures){const f=page.locator('[data-origin="'+id+'"]');await f.scrollIntoViewIfNeeded();await f.locator('img').evaluate(async i=>{await i.decode();if(!i.complete||!i.naturalWidth)throw Error('Image not decoded');});await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));expect(await f.evaluate(e=>e.scrollWidth<=e.clientWidth+2)).toBeTruthy();await page.screenshot({path:'test-results/origem-science-'+id+'-'+w+'.png'});}expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);}
+ expect(errors).toEqual([]);
+});
+
+
+test('WEB-ORIGEM-05: founding teacher manual, original coverage and responsive layout',async({page})=>{
+ test.setTimeout(90000);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base+'professores.html');
+ await expect(page.locator('.teacher-plan')).toHaveCount(7);
+ await expect(page.locator('.teacher-key article')).toHaveCount(43);
+ await page.locator('a[href="manual-professor.html"]').click();
+ await expect(page.locator('.manual-lesson')).toHaveCount(12);
+ await expect(page.locator('#principios ul:not(.manual-prep) li')).toHaveCount(8);
+ await expect(page.locator('.manual-mediation')).toHaveCount(6);
+ await expect(page.locator('.manual-inclusion')).toHaveCount(6);
+ await expect(page.locator('.manual-intervention')).toHaveCount(8);
+ await expect(page.locator('.manual-rubric')).toHaveCount(4);
+ await expect(page.locator('.manual-rubric dd')).toHaveCount(16);
+ await expect(page.locator('.manual-answer-group')).toHaveCount(6);
+ await expect(page.locator('.manual-answer')).toHaveCount(29);
+ await expect(page.locator('.manual-prep li')).toHaveCount(6);
+ await expect(page.locator('.manual-references li')).toHaveCount(10);
+ await expect(page.locator('.manual-references a')).toHaveCount(9);
+ for(const d of await page.locator('.manual-answer-group').all()){await d.locator('summary').click();await expect(d.locator('.manual-answer').first()).toBeVisible();}
+ await page.locator('#manual-theme').click();const theme=await page.locator('html').getAttribute('data-theme');await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+ for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});for(const id of ['principios','aulas','mediacao','inclusao','intervencoes','avaliacao','gabarito','fontes']){const f=page.locator('#'+id);await f.scrollIntoViewIfNeeded();await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));await page.screenshot({path:'test-results/manual-'+id+'-'+w+'.png'});if(id==='gabarito'){const g=page.locator('.manual-answer-group').first();await g.locator('summary').click();await g.locator('.manual-answer').first().scrollIntoViewIfNeeded();await page.screenshot({path:'test-results/manual-gabarito-expandido-'+w+'.png'});await g.locator('summary').click();}}expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);}
+ expect(errors).toEqual([]);
+});
+
+
+test('WEB-ORIGEM-06: founding library, catalogue, filters and resource links',async({page})=>{
+ test.setTimeout(90000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base);await expect(page.locator('#cards a')).toHaveCount(8);await page.locator('a[href="biblioteca.html"]').first().click();
+ await expect(page.locator('.bib-book')).toHaveCount(2);await expect(page.locator('.bib-figure')).toHaveCount(12);
+ for(const [cat,n] of [['Arte',5],['Ciência',6],['História',1],['Todas',12]]){await page.locator('#bib-filter').selectOption(cat);await expect(page.locator('.bib-figure:visible')).toHaveCount(n);await expect(page.locator('#bib-count')).toHaveText(n+' figuras');}
+ const cards=await page.locator('.bib-figure').all();for(const c of cards){await c.locator('img').evaluate(async i=>{await i.decode();if(!i.naturalWidth)throw Error('Missing figure');});const href=await c.locator('a').first().getAttribute('href');expect((await page.request.get(base+href)).ok()).toBeTruthy();}
+ await expect(page.locator('.bib-book a[href="notebook.html"]')).toHaveCount(1);await expect(page.locator('.bib-book a[href="manual-professor.html"]')).toHaveCount(1);
+ await page.locator('#bib-theme').click();const theme=await page.locator('html').getAttribute('data-theme');await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+ for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});for(const id of ['obras','acervo','genealogia']){const f=page.locator('#'+id);await f.scrollIntoViewIfNeeded();await f.locator('img').evaluateAll(async imgs=>Promise.all(imgs.map(i=>i.decode())));await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));await page.screenshot({path:'test-results/biblioteca-'+id+'-'+w+'.png'});}expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);}
+ expect(errors).toEqual([]);
+});
+
+
+test('WEB-ORIGEM-06C: paginated reading, zoom and actual PDF downloads',async({page})=>{
+ test.setTimeout(120000);
+ const crypto=await import('node:crypto'), fs=await import('node:fs/promises');
+ const manifestResponse=await page.request.get(base+'manifesto-paginas.json');
+ expect(manifestResponse.ok()).toBeTruthy();
+ const manifest=await manifestResponse.json();expect(manifest).toHaveLength(31);
+ const files=[['estudante','Lupa_nos_Dados_Ebook_do_Estudante_final.pdf',21,'a1ee69be925c98a4dc14c7e3e373567b71ab1317'],['professor','Lupa_nos_Dados_Manual_do_Professor_final.pdf',10,'f4f76f887aac3806f28b915c565a2fdda02d0c93']];
+ await page.goto(base+'biblioteca.html');await expect(page.locator('#acesso-gratuito')).toBeVisible();
+ for(const [id,file,n,sha] of files){
+ const response=await page.request.get(base+file);expect(response.ok()).toBeTruthy();const body=await response.body();expect(body.subarray(0,5).toString()).toBe('%PDF-');
+ const gitHash=b=>crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');expect(gitHash(body)).toBe(sha);
+ const card=page.locator('.bib-pdf[data-pdf="'+file+'"]');await expect(card.locator('.bib-read')).toBeVisible();
+ const [download]=await Promise.all([page.waitForEvent('download'),card.locator('.bib-download').click()]);expect(download.suggestedFilename()).toBe(file);expect(gitHash(await fs.readFile(await download.path()))).toBe(sha);
+ await card.locator('.bib-read').click();const img=page.locator('.bib-page-img'),sel=page.locator('.bib-page'),prev=page.locator('.bib-prev'),next=page.locator('.bib-next'),zoom=page.locator('.bib-zoom');
+ const verify=async p=>{const name='leitura-'+id+'-'+String(p).padStart(2,'0')+'.webp';const record=manifest.find(x=>x.name===name);expect(record).toBeTruthy();await expect(img).toHaveAttribute('src',name);await expect(img).toBeVisible();await expect(page.locator('.bib-page-status')).toHaveText('Página '+p+' de '+n);expect(await img.evaluate(i=>[i.naturalWidth,i.naturalHeight])).toEqual([record.width,record.height]);const resp=await page.request.get(base+name);expect(resp.ok()).toBeTruthy();expect(crypto.createHash('sha256').update(await resp.body()).digest('hex')).toBe(record.sha256);};
+ await verify(1);await expect(prev).toBeDisabled();await next.click();await verify(2);await prev.click();await verify(1);
+ for(let p=2;p<=n;p++){await sel.selectOption(String(p));await verify(p);}await expect(next).toBeDisabled();
+ for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});await sel.selectOption('1');await verify(1);await img.scrollIntoViewIfNeeded();await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await page.screenshot({path:'test-results/leitura-'+id+'-'+w+'.png'});await zoom.click();await expect(zoom).toHaveAttribute('aria-pressed','true');expect(await img.evaluate(i=>i.getBoundingClientRect().width)).toBeGreaterThan(1000);await zoom.click();await expect(zoom).toHaveAttribute('aria-pressed','false');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);}
+ await page.goto(base+'biblioteca.html');
+ }
+});
