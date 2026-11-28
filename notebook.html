@@ -973,7 +973,7 @@ const SITE_DATA = {
           { q: "1. Para os 12 tempos (8, 10, 10, 11, 12, 13, 13, 14, 15, 16, 17, 31), calcule média, mediana, moda e amplitude.", a: "Soma = 170; Média = 170/12 ≈ 14,17 min; Mediana = (13+13)/2 = 13 min; Modas = 10 e 13 min (bimodal); Amplitude = 31 − 8 = 23 min." },
           { q: "2. Calcule Q1, Q3 e IIQ pela convenção das metades e explique o que o IIQ informa.", a: "Metade inferior {8,10,10,11,12,13} → Q1 = 10,5 min. Metade superior {13,14,15,16,17,31} → Q3 = 15,5 min. IIQ = 15,5 − 10,5 = 5 min, indicando a largura onde se concentram os 50% valores centrais." },
           { q: "3. Se o último tempo fosse 19 em vez de 31, quais medidas mudariam e quais permaneceriam iguais?", a: "A nova soma é 158 e a média cai para 158/12 ≈ 13,17 min. A amplitude cai de 23 para 11 min e o desvio-padrão reduz para ≈ 3,21 min. Já a mediana (13), a moda (10 e 13) e os quartis (10,5 e 15,5) permanecem inalterados." },
-          { q: "4. Duas equipes têm média 13. Uma tem notas entre 10 e 16; outra entre 2 e 24. Qual é mais homogênea?", a: "A equipe com resultados entre 10 e 16 é muito mais homogênea (amplitude 6 contra 22). Para análise completa, convém verificar também o desvio-padrão e o IIQ." },
+          { q: "4. Duas equipes têm média 13. Uma tem notas entre 10 e 16; outra entre 2 e 24. Qual é mais homogênea?", a: "A primeira equipe tem menor amplitude (6 contra 22). Isso não garante menor desvio-padrão ou IIQ: para comparar outras medidas de dispersão, precisamos dos dados completos." },
           { q: "5. Um relatório diz que 'o tempo médio é 14,17 min, logo a maioria leva cerca de 14 min'. Por que essa afirmação é imprecisa?", a: "Porque a média é puxada pelo extremo 31. Na realidade, 7 das 12 pessoas (58,3%) levam 13 minutos ou menos." }
         ]
       },
@@ -1288,7 +1288,7 @@ const SITE_DATA = {
           { q: "1. For the 12 times (8, 10, 10, 11, 12, 13, 13, 14, 15, 16, 17, 31), compute mean, median, mode, and range.", a: "Sum = 170; Mean = 170/12 ≈ 14.17 min; Median = 13 min; Modes = 10 and 13 min; Range = 31 − 8 = 23 min." },
           { q: "2. Compute Q1, Q3, and IQR using halves and explain what IQR describes.", a: "Lower half {8,10,10,11,12,13} → Q1 = 10.5 min; Upper half {13,14,15,16,17,31} → Q3 = 15.5 min; IQR = 5 min, measuring the spread of the middle 50% of observations." },
           { q: "3. If 31 were replaced by 19, which measures would change and which would stay unchanged?", a: "New sum = 158, mean drops to 13.17 min, range drops to 11 min, and sample SD drops to ≈ 3.21 min. Median (13), modes (10, 13), and quartiles (10.5, 15.5) remain unchanged." },
-          { q: "4. Two teams average 13 points: Team A ranges from 10 to 16; Team B from 2 to 24. Which is more consistent?", a: "Team A (10–16) is far more consistent (range 6 vs. 22). Knowing standard deviation or IQR gives an even fuller picture." },
+          { q: "4. Two teams average 13 points: Team A ranges from 10 to 16; Team B from 2 to 24. Which is more consistent?", a: "Team A has a smaller range (6 vs. 22). This does not guarantee a smaller standard deviation or IQR; the complete data are needed." },
           { q: "5. A report claims 'the mean is 14.17 min, so most people take about 14 min'. Why is this flawed?", a: "The outlier 31 pulls the mean upward. In fact, 7 out of 12 people (58.3%) take 13 minutes or less." }
         ]
       },
@@ -1600,7 +1600,7 @@ const SITE_DATA = {
           { q: "1. Calcula media, mediana, moda y rango de los 12 tiempos.", a: "Media = 14.17 min; Mediana = 13 min; Modas = 10 y 13 min; Rango = 23 min." },
           { q: "2. Calcula Q1, Q3 y RIC por mitades y explica su significado.", a: "Q1 = 10.5 min, Q3 = 15.5 min, RIC = 5 min (amplitud del 50% central de los datos)." },
           { q: "3. Si 31 cambia a 19, ¿qué medidas cambian y cuáles no?", a: "La media baja a 13.17 min, el rango a 11 min y s a 3.21 min. Mediana, moda y cuartiles no cambian." },
-          { q: "4. Dos equipos promedian 13 puntos: uno entre 10 y 16; otro entre 2 y 24. ¿Cuál es más homogéneo?", a: "El equipo entre 10 y 16 (menor dispersión)." },
+          { q: "4. Dos equipos promedian 13 puntos: uno entre 10 y 16; otro entre 2 y 24. ¿Cuál es más homogéneo?", a: "El primer equipo tiene menor rango (6 frente a 22). No garantiza menor desviación estándar ni menor rango intercuartílico; se necesitan todos los datos." },
           { q: "5. ¿Por qué una media de 14.17 min no garantiza que la mayoría tarde 14 min?", a: "Porque el valor 31 eleva la media; 7 de 12 personas tardan 13 min o menos." }
         ]
       },
