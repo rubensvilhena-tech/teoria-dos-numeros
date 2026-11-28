@@ -29,3 +29,18 @@ test('notebook: HQ, answers, stats and graphs',async({page})=>{
 for(const width of [360,768,1440])test('layout '+width,async({page})=>{
  await page.setViewportSize({width,height:900});for(const file of ['index.html','notebook.html']){await page.goto(base+file);await expect(page.locator('h1')).toBeVisible();await page.evaluate(()=>document.fonts.ready);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+2);await page.screenshot({path:'test-results/'+file+'-'+width+'.png',fullPage:false});}
 });
+
+test('WEB-09 labs: controls, translations and mathematical invariants',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base);
+ await expect(page.locator('#cards .tile-art svg')).toHaveCount(8);
+ await page.locator('nav a[href="laboratorios.html"]').click();
+ await expect(page.locator('.experiment')).toHaveCount(4);
+ await page.locator('#last').fill('50');await expect(page.locator('#read-0')).toContainText('15,75');await expect(page.locator('#read-0')).toContainText('13');
+ await page.locator('#n').fill('100');await expect(page.locator('#read-1')).toContainText('0,05');
+ await page.locator('#bp').fill('0.5');await expect(page.locator('#read-2')).toContainText('Σ P(X=k) = 1');
+ await page.locator('#y').fill('9');await expect(page.locator('#read-3')).toContainText('0,5558');
+ await page.locator('.exp-question summary').first().click();await expect(page.locator('.exp-question').first()).toHaveAttribute('open','');
+ for(const l of ['en','es','pt']){await page.locator('#lang').selectOption(l);await expect(page.locator('.experiment')).toHaveCount(4);}
+ for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);await page.screenshot({path:'test-results/laboratorios-'+w+'.png'});}
+ expect(errors).toEqual([]);
+});
