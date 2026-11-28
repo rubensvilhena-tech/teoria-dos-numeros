@@ -15,7 +15,7 @@ test('portal: routes, themes, languages and all dispersion values',async({page})
 test('notebook: HQ, answers, stats and graphs',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'notebook.html#hq-section');
  await expect(page.locator('.mission-card')).toHaveCount(8);
- for(let i=0;i<6;i++){await page.locator('.hq-pill').nth(i).click();await expect(page.locator('.hq-progress')).toHaveText((i+1)+' / 6');await expect(page.locator('.hq-svg-frame svg')).toBeVisible();await page.locator('.hq-challenge-box button').first().click();await expect(page.locator('#hq-feedback')).not.toBeEmpty();}
+ for(let i=0;i<6;i++){await page.locator('.hq-pill').nth(i).click();await expect(page.locator('.hq-progress')).toHaveText((i+1)+' / 6');await expect(page.locator('.hq-svg-frame img')).toBeVisible();await expect.poll(()=>page.locator('.hq-svg-frame img').evaluate(x=>x.naturalWidth)).toBe(1296);await page.locator('.hq-challenge-box button').first().click();await expect(page.locator('#hq-feedback')).not.toBeEmpty();}
  await page.locator('#ymin-slider').fill('40');await expect(page.locator('#ymin-val')).toHaveText('40');await expect(page.locator('#scale-verdict')).toContainText('3:1');
  await page.locator('#m3 button[onclick="setTravelOutlier(19)"]').click();await expect(page.locator('#travel-stats-grid')).toContainText('3.21');
  for(const n of [100,1000,10000]){await page.locator('button[onclick="runDiceSim('+n+')"]').click();await expect(page.locator('#dice-sim-out svg rect')).toHaveCount(6);}
@@ -32,7 +32,7 @@ for(const width of [360,768,1440])test('layout '+width,async({page})=>{
 
 test('WEB-09 labs: controls, translations and mathematical invariants',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base);
- await expect(page.locator('#cards .tile-art svg')).toHaveCount(8);
+ await expect(page.locator('#cards .tile-art svg')).toHaveCount(7);await expect.poll(()=>page.locator('#cards .tile-art img').evaluate(x=>x.naturalWidth)).toBe(1296);
  await page.locator('nav a[href="laboratorios.html"]').click();
  await expect(page.locator('.experiment')).toHaveCount(4);
  await page.locator('#last').fill('50');await expect(page.locator('#read-0')).toContainText('15,75');await expect(page.locator('#read-0')).toContainText('13');
@@ -45,18 +45,15 @@ test('WEB-09 labs: controls, translations and mathematical invariants',async({pa
  expect(errors).toEqual([]);
 });
 
-test('WEB-10 reader: all challenges, persistence, languages and navigation',async({page})=>{
+test('WEB-HQ-02: original artwork, fourteen challenges and responsive reader',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base);
- await page.locator('#cards a[href="plantao.html"]').click();
- await expect(page.locator('#chapters button')).toHaveCount(6);
- await expect(page.locator('#prev')).toBeDisabled();
- const answers=[0,0,2,1,0,0];
- for(let i=0;i<6;i++){await page.locator('#chapters button').nth(i).click();await expect(page.locator('#art svg')).toBeVisible();await page.locator('#options button').nth((answers[i]+1)%3).click();await expect(page.locator('#feedback')).toHaveAttribute('data-result','wrong');await page.locator('#options button').nth(answers[i]).click();await expect(page.locator('#progress')).toHaveAttribute('value',String(i+1));}
- await expect(page.locator('#completion')).toBeVisible();await expect(page.locator('#next')).toBeDisabled();await page.reload();await expect(page.locator('#progress')).toHaveAttribute('value','6');await expect(page.locator('#page-count')).toContainText('6 / 6');
- for(const l of ['en','es','pt']){await page.locator('#lang').selectOption(l);await expect(page.locator('#progress')).toHaveAttribute('value','6');}
- await page.locator('#zoom').click();await expect(page.locator('#stage')).toHaveClass(/expanded/);await page.locator('#zoom').click();
- await page.locator('#page-title').focus();await page.keyboard.press('ArrowLeft');await expect(page.locator('#page-count')).toContainText('5 / 6');
- for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);await page.screenshot({path:'test-results/plantao-'+w+'.png'});}
+ await page.locator('#cards a[href="plantao.html"]').click();await expect(page.locator('#chapters button')).toHaveCount(6);
+ const answers=[[],[0,1,2,0],[0,1,2],[0,1,2],[0,1,2],[0]];let count=0;
+ for(let i=0;i<6;i++){await page.locator('#chapters button').nth(i).click();await expect.poll(()=>page.locator('#art').evaluate(x=>x.complete?x.naturalWidth:0)).toBe(1296);await expect(page.locator('.question')).toHaveCount(answers[i].length);
+ for(let j=0;j<answers[i].length;j++){const q=page.locator('.question').nth(j),a=answers[i][j];await q.locator('button').nth((a+1)%3).click();await expect(q.locator('.feedback')).toContainText('Tente novamente');await q.locator('button').nth(a).click();await expect(page.locator('#progress')).toHaveAttribute('value',String(++count));}}
+ await expect(page.locator('#done')).toBeVisible();await page.reload();await expect(page.locator('#progress')).toHaveAttribute('value','14');
+ await page.goto(base+'notebook.html#hq-section');await page.locator('.hq-pill').nth(3).click();await page.locator('.hq-svg-frame a').first().click();await expect(page.locator('#title')).toContainText('4 / 6');
+ for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});await page.locator('#chapters button').nth(1).click();await expect.poll(()=>page.locator('#art').evaluate(x=>x.complete?x.naturalWidth:0)).toBe(1296);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);await page.screenshot({path:'test-results/plantao-original-'+w+'.png'});await page.locator('#zoom').click();await expect(page.locator('#stage')).toHaveClass(/zoom/);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);await page.locator('#zoom').click();}
  page.once('dialog',d=>d.accept());await page.locator('#reset').click();await expect(page.locator('#progress')).toHaveAttribute('value','0');expect(errors).toEqual([]);
 });
 
