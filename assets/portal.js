@@ -9,6 +9,10 @@ keys.push('overviewPaths','overviewLang','overviewCode');
 words.pt.push('Missões científicas','Idiomas disponíveis','Computação científica');
 words.en.push('Scientific missions','Available languages','Scientific computing');
 words.es.push('Misiones científicas','Idiomas disponibles','Computación científica');
+keys.push('library','openLibrary');
+words.pt.push('Laboratórios','Explorar todos os laboratórios →');
+words.en.push('Labs','Explore all laboratories →');
+words.es.push('Laboratorios','Explorar todos los laboratorios →');
 const modules={
 pt:[['Plantão dos Dados','Uma aventura de Bioestatística em Parauapebas.'],['Investigar e amostrar','Transforme perguntas em dados.'],['Visualizar e escalas','Aprenda a mostrar sem enganar.'],['Centro e dispersão','Descubra o que é típico e quanto varia.'],['Acaso e curva normal','Explore probabilidades e simulações.'],['Correlação e causa','Investigue relações entre variáveis.'],['Laboratório computacional','Python, Colab e Wolfram Language.'],['Desafio final e fontes','Construa uma investigação ética.']],
 en:[['Data Watch','A biostatistics adventure in Parauapebas.'],['Investigate and sample','Turn questions into data.'],['Visualization and scales','Display data without misleading.'],['Center and spread','Discover what is typical and what varies.'],['Chance and normal curve','Explore probability and simulations.'],['Correlation and cause','Investigate relationships between variables.'],['Computational lab','Python, Colab and Wolfram Language.'],['Final challenge and sources','Build an ethical investigation.']],
