@@ -131,3 +131,16 @@ test('WEB-ORIGEM-05: founding teacher manual, original coverage and responsive l
  for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});for(const id of ['principios','aulas','mediacao','inclusao','intervencoes','avaliacao','gabarito','fontes']){const f=page.locator('#'+id);await f.scrollIntoViewIfNeeded();await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));await page.screenshot({path:'test-results/manual-'+id+'-'+w+'.png'});if(id==='gabarito'){const g=page.locator('.manual-answer-group').first();await g.locator('summary').click();await g.locator('.manual-answer').first().scrollIntoViewIfNeeded();await page.screenshot({path:'test-results/manual-gabarito-expandido-'+w+'.png'});await g.locator('summary').click();}}expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);}
  expect(errors).toEqual([]);
 });
+
+
+test('WEB-ORIGEM-06: founding library, catalogue, filters and resource links',async({page})=>{
+ test.setTimeout(90000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base);await expect(page.locator('#cards a')).toHaveCount(8);await page.locator('a[href="biblioteca.html"]').first().click();
+ await expect(page.locator('.bib-book')).toHaveCount(2);await expect(page.locator('.bib-figure')).toHaveCount(12);
+ for(const [cat,n] of [['Arte',5],['Ciência',6],['História',1],['Todas',12]]){await page.locator('#bib-filter').selectOption(cat);await expect(page.locator('.bib-figure:visible')).toHaveCount(n);await expect(page.locator('#bib-count')).toHaveText(n+' figuras');}
+ const cards=await page.locator('.bib-figure').all();for(const c of cards){await c.locator('img').evaluate(async i=>{await i.decode();if(!i.naturalWidth)throw Error('Missing figure');});const href=await c.locator('a').first().getAttribute('href');expect((await page.request.get(base+href)).ok()).toBeTruthy();}
+ await expect(page.locator('.bib-book a[href="notebook.html"]')).toHaveCount(1);await expect(page.locator('.bib-book a[href="manual-professor.html"]')).toHaveCount(1);
+ await page.locator('#bib-theme').click();const theme=await page.locator('html').getAttribute('data-theme');await page.reload();await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+ for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});for(const id of ['obras','acervo','genealogia']){const f=page.locator('#'+id);await f.scrollIntoViewIfNeeded();await f.locator('img').evaluateAll(async imgs=>Promise.all(imgs.map(i=>i.decode())));await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));await page.screenshot({path:'test-results/biblioteca-'+id+'-'+w+'.png'});}expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);}
+ expect(errors).toEqual([]);
+});
