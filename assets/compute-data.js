@@ -69,7 +69,7 @@ const COMPUTE_DATA = [
     ],
     "py": "import random, statistics as st\nfrom math import sqrt\n# Seeds ensure repeatability within Python, not across RNG implementations.\nfor n in (25,100):\n    rng = random.Random(2026)\n    props = [sum(rng.random()<0.5 for _ in range(n))/n for _ in range(500)]\n    print(f\"n={n}; theory={sqrt(.25/n):.6f}; simulated={st.pstdev(props):.6f}\")\nassert sqrt(.25/100)==sqrt(.25/25)/2\n",
     "wl": "(* Seeds ensure repeatability within Wolfram, not across languages. *)\nSeedRandom[2026];\nDo[props = RandomVariate[BinomialDistribution[n,1/2],500]/n;\n Print[n, \" ; \", N[Sqrt[1/(4 n)]], \" ; \", N[Sqrt[Mean[(props-Mean[props])^2]]]],\n {n,{25,100}}]\n",
-    "expected": "n=25; theory=0.100000\nn=100; theory=0.050000\nSimulated values vary by language."
+    "expected": "n=25; theory=0.100000; simulated=0.103472\nn=100; theory=0.050000; simulated=0.052685"
   },
   {
     "id": "05",
