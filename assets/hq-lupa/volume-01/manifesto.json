@@ -1,0 +1,137 @@
+{
+  "volume": 1,
+  "paginas": [
+    {
+      "pagina": 0,
+      "titulo": "Capa",
+      "arquivo": "capa.webp",
+      "origem": "lupa_nos_dados_volume_1_capa_final.png",
+      "largura": 1365,
+      "altura": 2048,
+      "sha256_png": "d54d155310ff5936a9b2fd27c36968536d87f5fa3ff45181e8a55575093a0837",
+      "sha256_webp": "dc1daef33acd27bce47d6d8bde89558434e9404b412076568c39d9f5da0fe7f9",
+      "bytes_webp": 3910430
+    },
+    {
+      "pagina": 1,
+      "titulo": "A manchete e as 18 respostas",
+      "arquivo": "pagina-01.webp",
+      "origem": "WEB-HQ-LUPA-03J_pagina_01_validada.png",
+      "largura": 1024,
+      "altura": 1536,
+      "sha256_png": "1066f4b2181f9527895e094d118254030f375d5973ce640e59f9c52d63e85258",
+      "sha256_webp": "f35f55cd6a0371de39754e66f4e8194ba1850f4ea6fc42d03251ad61949c796a",
+      "bytes_webp": 2315212
+    },
+    {
+      "pagina": 2,
+      "titulo": "População, amostra e censo",
+      "arquivo": "pagina-02.webp",
+      "origem": "a_colorful_comic_style_educational_infographic_po.png",
+      "largura": 1024,
+      "altura": 1536,
+      "sha256_png": "b36c8b84b40f8073c39c141e2bdc711592fa13d078919544b15792e92e28f7f7",
+      "sha256_webp": "00b5e431878a7c8157beada9115dfec17ad0f7ba1b0fd027b515630947dbaaf0",
+      "bytes_webp": 2192218
+    },
+    {
+      "pagina": 3,
+      "titulo": "Sorteio e estratificação",
+      "arquivo": "pagina-03.webp",
+      "origem": "lupa_nos_dados_volume_1_pagina_03.png",
+      "largura": 1365,
+      "altura": 2048,
+      "sha256_png": "990ccd5ce8c511465c9d1c98fddae0860e0f782a9e17251c437fbac5728e8b99",
+      "sha256_webp": "a47574f01880fe1c637858f708b3018bb5fc132d86d228b42b63f0d4a55cf3bf",
+      "bytes_webp": 3818184
+    },
+    {
+      "pagina": 4,
+      "titulo": "Métodos de amostragem",
+      "arquivo": "pagina-04.webp",
+      "origem": "WEB-HQ-LUPA-03L_pagina_04_validada.png",
+      "largura": 1984,
+      "altura": 2976,
+      "sha256_png": "97173ea6840546fae1f698228a82b48625962ee3abeeb0fa7550e5ceb8c2e962",
+      "sha256_webp": "719a927bc8eeeb69a293d5fc5f5d05009bd189a1d7417eaf063b24e8c6a77f34",
+      "bytes_webp": 6660290
+    },
+    {
+      "pagina": 5,
+      "titulo": "Variáveis e privacidade",
+      "arquivo": "pagina-05.webp",
+      "origem": "a_detailed_colorful_comic_style_educational_infogr.png",
+      "largura": 1024,
+      "altura": 1536,
+      "sha256_png": "70377bc976fcfdb69b1651b71f23b80e785d1d2332a285917eda666840e3a721",
+      "sha256_webp": "48f4f1c035882a90bcf75ed262c7e865e5b999fc4a2fa5264dced40789cc2aa7",
+      "bytes_webp": 2255086
+    },
+    {
+      "pagina": 6,
+      "titulo": "Perguntas investigáveis",
+      "arquivo": "pagina-06.webp",
+      "origem": "WEB-HQ-LUPA-03M_pagina_06_validada.png",
+      "largura": 1365,
+      "altura": 2048,
+      "sha256_png": "32e3cd5e385bda35a033d072193b2084b3197851dd4bd1c6a7d303cd3e5e3c7c",
+      "sha256_webp": "fecdee587432a3d74cbcde521110d106e12f7b43fd365f9c381b906991a309a1",
+      "bytes_webp": 3731054
+    },
+    {
+      "pagina": 7,
+      "titulo": "Frequências",
+      "arquivo": "pagina-07.webp",
+      "origem": "WEB-HQ-LUPA-03N_pagina_07_validada.png",
+      "largura": 2048,
+      "altura": 3072,
+      "sha256_png": "60ce3f21cf7fbe9e8d98f90f174203d89b13e398856f26f9e6e9aaa43d4a71a8",
+      "sha256_webp": "8560ae2ae4b6613ad87624704e2712f8b7ccf1aa4059761fd949f31ccf515452",
+      "bytes_webp": 5816382
+    },
+    {
+      "pagina": 8,
+      "titulo": "Escolha dos gráficos",
+      "arquivo": "pagina-08.webp",
+      "origem": "lupa_nos_dados_volume_1_pagina_08 (1).png",
+      "largura": 1365,
+      "altura": 2048,
+      "sha256_png": "a689dc242482d7d3f616d31a676c0e4a398ece6b834f9905275e796e7605eb2f",
+      "sha256_webp": "2814ec44b30ea53f3f473e5bbe652976dd8f2f39165271eae6ec26f737bfd54e",
+      "bytes_webp": 3804074
+    },
+    {
+      "pagina": 9,
+      "titulo": "Escalas honestas",
+      "arquivo": "pagina-09.webp",
+      "origem": "WEB-HQ-LUPA-03O_pagina_09_validada.png",
+      "largura": 2048,
+      "altura": 3072,
+      "sha256_png": "1f9ddd6391b086f2ae2129032a4b8414c114e8ab09b1d0625aebe40b7944d543",
+      "sha256_webp": "a5976398d292e89a1c9cbe8c017b6735644a16b036372df37dfb5f6e85ad47ad",
+      "bytes_webp": 6019592
+    },
+    {
+      "pagina": 10,
+      "titulo": "Gráficos de setores",
+      "arquivo": "pagina-10.webp",
+      "origem": "WEB-HQ-LUPA-03G_pagina_10_validada.png",
+      "largura": 2048,
+      "altura": 3072,
+      "sha256_png": "ff84542b7a6f9ed3c8522f9d5e22942f9b8ef331d532027420c64d1bc612829d",
+      "sha256_webp": "8f6f31bff1bd710268fcc9ebc7cf50060bf288aef9bbd5f7bf2ae1c0e531f24f",
+      "bytes_webp": 6417924
+    },
+    {
+      "pagina": 11,
+      "titulo": "Viés e margem de erro",
+      "arquivo": "pagina-11.webp",
+      "origem": "WEB-HQ-LUPA-03H_pagina_11_validada.png",
+      "largura": 2048,
+      "altura": 3072,
+      "sha256_png": "132434ff285a3dfbb2162a61a12549c721b7385a3e5cc630b682bc5a823af460",
+      "sha256_webp": "41b7d7fdc57c1efd99bacf4d558ecaa969764f61aab8483a0e00e346b3a0b037",
+      "bytes_webp": 6204576
+    }
+  ]
+}

@@ -167,3 +167,41 @@ test('WEB-ORIGEM-06C: paginated reading, zoom and actual PDF downloads',async({p
  await page.goto(base+'biblioteca.html');
  }
 });
+
+
+test('WEB-HQ-LUPA-07: integrity and all 12 pages',async({page})=>{
+ test.setTimeout(120000);
+ const crypto=await import('node:crypto');
+ const dir='assets/hq-lupa/volume-01/';
+ const m=await (await page.request.get(base+dir+'manifesto.json')).json();
+ expect(m.volume).toBe(1);expect(m.paginas).toHaveLength(12);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base+'hq-lupa-volume-01.html');const img=page.locator('#lupa-image'),sel=page.locator('#lupa-page');
+ await expect(sel.locator('option')).toHaveCount(12);await expect(page.locator('#lupa-prev')).toBeDisabled();
+ for(const [j,p] of m.paginas.entries()){
+ expect(p.pagina).toBe(j);expect(p.arquivo).toBe(j===0?'capa.webp':'pagina-'+String(j).padStart(2,'0')+'.webp');
+ const r=await page.request.get(base+dir+p.arquivo);expect(r.ok()).toBeTruthy();const b=await r.body();expect(b.length).toBe(p.bytes_webp);expect(crypto.createHash('sha256').update(b).digest('hex')).toBe(p.sha256_webp);
+ await sel.selectOption(String(j));await expect(img).toHaveAttribute('src',dir+p.arquivo);await expect(img).toBeVisible();await expect.poll(()=>img.evaluate(i=>[i.naturalWidth,i.naturalHeight])).toEqual([p.largura,p.altura]);await expect(page.locator('#lupa-progress')).toHaveJSProperty('value',j+1);
+ }
+ await expect(page.locator('#lupa-next')).toBeDisabled();await page.locator('#lupa-prev').click();await expect(sel).toHaveValue('10');await page.locator('#lupa-forward').click();await expect(sel).toHaveValue('11');await page.reload();await expect(sel).toHaveValue('11');await expect(img).toBeVisible();await page.locator('h1').click();await page.keyboard.press('ArrowLeft');await expect(sel).toHaveValue('10');expect(errors).toEqual([]);
+});
+for(const w of [360,768,1440])test('WEB-HQ-LUPA-07 reader layout '+w,async({page})=>{
+ test.setTimeout(120000);await page.setViewportSize({width:w,height:900});await page.goto(base+'hq-lupa-volume-01.html');const img=page.locator('#lupa-image'),sel=page.locator('#lupa-page'),zoom=page.locator('#lupa-zoom');
+ await expect(sel.locator('option')).toHaveCount(12);
+ for(let j=0;j<12;j++){await sel.selectOption(String(j));await expect(img).toBeVisible();await img.evaluate(i=>i.decode());await img.scrollIntoViewIfNeeded();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);await page.screenshot({path:'test-results/lupa-p'+j+'-'+w+'.png'});}
+ await zoom.click();await expect(zoom).toHaveAttribute('aria-pressed','true');expect(await img.evaluate(i=>i.getBoundingClientRect().width)).toBeGreaterThan(1000);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);await page.locator('#lupa-frame').scrollIntoViewIfNeeded();await page.screenshot({path:'test-results/lupa-zoom-'+w+'.png'});await zoom.click();await expect(zoom).toHaveAttribute('aria-pressed','false');
+ for(const id of ['lupa-trilhas','lupa-interesse']){await page.locator('#'+id).scrollIntoViewIfNeeded();await page.screenshot({path:'test-results/'+id+'-'+w+'.png'});}
+});
+test('WEB-HQ-LUPA-07 downloads and pedagogical routes',async({page})=>{
+ test.setTimeout(120000);const crypto=await import('node:crypto'),fs=await import('node:fs/promises');await page.goto(base+'hq-lupa-volume-01.html');await expect(page.locator('#lupa-page option')).toHaveCount(12);
+ for(const [file,sha] of [['Lupa_nos_Dados_HQ_Volume_01.pdf','1e3eea7bb7b3bbe98cc3e2c7034ffeae7020f60a'],['Manual_do_Professor_HQ_Volume_01.pdf','4f7dbbb038c37184ebab532a884ed350d210cafa']]){
+ const [d]=await Promise.all([page.waitForEvent('download'),page.locator('a[download][href="'+file+'"]').click()]);expect(d.suggestedFilename()).toBe(file);const b=await fs.readFile(await d.path());expect(b.subarray(0,5).toString()).toBe('%PDF-');expect(crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')).toBe(sha);}
+ await page.locator('[data-lupa-page="7"]').click();await expect(page.locator('#lupa-page')).toHaveValue('7');await page.locator('[data-lupa-page="1"]').click();await expect(page.locator('#lupa-page')).toHaveValue('1');
+ const link=page.locator('#lupa-interesse a');await expect(link).toHaveAttribute('href',/^https:\/\/github\.com\/rubensvilhena-tech\/teoria-dos-numeros\/issues\/new\?/);await expect(page.locator('#lupa-interesse')).toContainText('pública');
+ for(const route of ['index.html','biblioteca.html']){await page.goto(base+route);await expect(page.locator('#hq-lupa-v1')).toBeVisible();}
+ await page.goto(base+'professores.html#hq-lupa-docencia');await expect(page.locator('#hq-lupa-docencia')).toBeVisible();await page.goto(base+'laboratorios.html#lab-1');await expect(page.locator('#lab-1')).toBeVisible();await page.locator('a[href="hq-lupa-volume-01.html#pagina=11"]').click();await expect(page.locator('#lupa-page')).toHaveValue('11');
+});
+test('WEB-HQ-LUPA-07 fullscreen or explicit fallback',async({page})=>{
+ await page.goto(base+'hq-lupa-volume-01.html');await expect(page.locator('#lupa-image')).toBeVisible();const b=page.locator('#lupa-full');
+ if(await b.isEnabled()){await b.click();await expect.poll(()=>page.evaluate(()=>Boolean(document.fullscreenElement)||document.getElementById('lupa-status').textContent.includes('indisponível'))).toBeTruthy();if(await page.evaluate(()=>Boolean(document.fullscreenElement)))await b.click();}else expect(await page.evaluate(()=>typeof document.getElementById('lupa-reader').requestFullscreen)).toBe('undefined');
+});
