@@ -59,3 +59,16 @@ test('WEB-10 reader: all challenges, persistence, languages and navigation',asyn
  for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);await page.screenshot({path:'test-results/plantao-'+w+'.png'});}
  page.once('dialog',d=>d.accept());await page.locator('#reset').click();await expect(page.locator('#progress')).toHaveAttribute('value','0');expect(errors).toEqual([]);
 });
+
+test('WEB-11 arena: hints, independent answers, review and persistence',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base);await page.locator('nav a[href="arena.html"]').click();
+ await expect(page.locator('#challenge-list button')).toHaveCount(12);
+ await page.locator('#options button').nth(0).click();await expect(page.locator('#count-solved')).toHaveText('1 / 12');
+ await page.locator('#next').click();await page.locator('#hint').click();await expect(page.locator('#hints li')).toHaveCount(1);await page.locator('#options button').nth(1).click();await expect(page.locator('#count-assisted')).toHaveText('1 / 12');
+ await page.locator('#next').click();await page.locator('#solution').click();await expect(page.locator('#explanation')).toBeVisible();await page.locator('#options button').nth(2).click();await expect(page.locator('#count-solved')).toHaveText('1 / 12');await expect(page.locator('#count-viewed')).toHaveText('1 / 12');
+ await page.reload();await expect(page.locator('#count-attempted')).toHaveText('3 / 12');await expect(page.locator('#explanation')).toBeVisible();
+ await page.locator('#levels button').nth(3).click();await expect(page.locator('#challenge-list button')).toHaveCount(4);
+ for(const l of ['en','es','pt']){await page.locator('#lang').selectOption(l);await expect(page.locator('#challenge-list button')).toHaveCount(4);}
+ for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);await page.screenshot({path:'test-results/arena-'+w+'.png'});}
+ expect(errors).toEqual([]);
+});
