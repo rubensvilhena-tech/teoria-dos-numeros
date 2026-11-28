@@ -1,0 +1,1 @@
+document.addEventListener("click",e=>{const a=e.target.closest("[data-lupa-page]");if(!a)return;const s=document.getElementById("lupa-page");if(!s||s.disabled)return;e.preventDefault();s.value=a.dataset.lupaPage;s.dispatchEvent(new Event("change",{bubbles:true}));document.getElementById("lupa-reader").scrollIntoView();});
