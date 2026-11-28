@@ -739,7 +739,7 @@
 </div>
 
 <!-- Legal Modal -->
-<div class="modal-backdrop" id="legal-modal" onclick="if(event.target===this) closeLegalModal()">
+<div class="modal-backdrop" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="modal-legal-title" onclick="if(event.target===this) closeLegalModal()">
   <div class="modal-card">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h3 id="modal-legal-title" style="margin:0;">Aviso Oficial de Direitos Autorais</h3>
@@ -972,7 +972,7 @@ const SITE_DATA = {
         exercises: [
           { q: "1. Para os 12 tempos (8, 10, 10, 11, 12, 13, 13, 14, 15, 16, 17, 31), calcule média, mediana, moda e amplitude.", a: "Soma = 170; Média = 170/12 ≈ 14,17 min; Mediana = (13+13)/2 = 13 min; Modas = 10 e 13 min (bimodal); Amplitude = 31 − 8 = 23 min." },
           { q: "2. Calcule Q1, Q3 e IIQ pela convenção das metades e explique o que o IIQ informa.", a: "Metade inferior {8,10,10,11,12,13} → Q1 = 10,5 min. Metade superior {13,14,15,16,17,31} → Q3 = 15,5 min. IIQ = 15,5 − 10,5 = 5 min, indicando a largura onde se concentram os 50% valores centrais." },
-          { q: "3. Se o último tempo fosse 19 em vez de 31, quais medidas mudariam e quais permaneceriam iguais?", a: "A nova soma é 158 e a média cai para 158/12 ≈ 13,17 min. A amplitude cai de 23 para 11 min e o desvio-padrão reduz para ≈ 3,19 min. Já a mediana (13), a moda (10 e 13) e os quartis (10,5 e 15,5) permanecem inalterados." },
+          { q: "3. Se o último tempo fosse 19 em vez de 31, quais medidas mudariam e quais permaneceriam iguais?", a: "A nova soma é 158 e a média cai para 158/12 ≈ 13,17 min. A amplitude cai de 23 para 11 min e o desvio-padrão reduz para ≈ 3,21 min. Já a mediana (13), a moda (10 e 13) e os quartis (10,5 e 15,5) permanecem inalterados." },
           { q: "4. Duas equipes têm média 13. Uma tem notas entre 10 e 16; outra entre 2 e 24. Qual é mais homogênea?", a: "A equipe com resultados entre 10 e 16 é muito mais homogênea (amplitude 6 contra 22). Para análise completa, convém verificar também o desvio-padrão e o IIQ." },
           { q: "5. Um relatório diz que 'o tempo médio é 14,17 min, logo a maioria leva cerca de 14 min'. Por que essa afirmação é imprecisa?", a: "Porque a média é puxada pelo extremo 31. Na realidade, 7 das 12 pessoas (58,3%) levam 13 minutos ou menos." }
         ]
@@ -1017,7 +1017,7 @@ const SITE_DATA = {
         `,
         simLabels: {
           cellIn: "In[4] := Correlation[temperatura, vendas]",
-          btnNormalPts: "8 Observações Base (r = 0,956)",
+          btnNormalPts: "8 Observações Base (r = 0,959)",
           btnOutlierPts: "Adicionar Dia Atípico (32°C, 9 unid.)"
         },
         exercises: [
@@ -1287,7 +1287,7 @@ const SITE_DATA = {
         exercises: [
           { q: "1. For the 12 times (8, 10, 10, 11, 12, 13, 13, 14, 15, 16, 17, 31), compute mean, median, mode, and range.", a: "Sum = 170; Mean = 170/12 ≈ 14.17 min; Median = 13 min; Modes = 10 and 13 min; Range = 31 − 8 = 23 min." },
           { q: "2. Compute Q1, Q3, and IQR using halves and explain what IQR describes.", a: "Lower half {8,10,10,11,12,13} → Q1 = 10.5 min; Upper half {13,14,15,16,17,31} → Q3 = 15.5 min; IQR = 5 min, measuring the spread of the middle 50% of observations." },
-          { q: "3. If 31 were replaced by 19, which measures would change and which would stay unchanged?", a: "New sum = 158, mean drops to 13.17 min, range drops to 11 min, and sample SD drops to ≈ 3.19 min. Median (13), modes (10, 13), and quartiles (10.5, 15.5) remain unchanged." },
+          { q: "3. If 31 were replaced by 19, which measures would change and which would stay unchanged?", a: "New sum = 158, mean drops to 13.17 min, range drops to 11 min, and sample SD drops to ≈ 3.21 min. Median (13), modes (10, 13), and quartiles (10.5, 15.5) remain unchanged." },
           { q: "4. Two teams average 13 points: Team A ranges from 10 to 16; Team B from 2 to 24. Which is more consistent?", a: "Team A (10–16) is far more consistent (range 6 vs. 22). Knowing standard deviation or IQR gives an even fuller picture." },
           { q: "5. A report claims 'the mean is 14.17 min, so most people take about 14 min'. Why is this flawed?", a: "The outlier 31 pulls the mean upward. In fact, 7 out of 12 people (58.3%) take 13 minutes or less." }
         ]
@@ -1332,7 +1332,7 @@ const SITE_DATA = {
         `,
         simLabels: {
           cellIn: "In[4] := Correlation[temperature, sales]",
-          btnNormalPts: "8 Base Observations (r = 0.956)",
+          btnNormalPts: "8 Base Observations (r = 0.959)",
           btnOutlierPts: "Add Outlier Day (32°C, 9 units)"
         },
         exercises: [
@@ -1599,7 +1599,7 @@ const SITE_DATA = {
         exercises: [
           { q: "1. Calcula media, mediana, moda y rango de los 12 tiempos.", a: "Media = 14.17 min; Mediana = 13 min; Modas = 10 y 13 min; Rango = 23 min." },
           { q: "2. Calcula Q1, Q3 y RIC por mitades y explica su significado.", a: "Q1 = 10.5 min, Q3 = 15.5 min, RIC = 5 min (amplitud del 50% central de los datos)." },
-          { q: "3. Si 31 cambia a 19, ¿qué medidas cambian y cuáles no?", a: "La media baja a 13.17 min, el rango a 11 min y s a 3.19 min. Mediana, moda y cuartiles no cambian." },
+          { q: "3. Si 31 cambia a 19, ¿qué medidas cambian y cuáles no?", a: "La media baja a 13.17 min, el rango a 11 min y s a 3.21 min. Mediana, moda y cuartiles no cambian." },
           { q: "4. Dos equipos promedian 13 puntos: uno entre 10 y 16; otro entre 2 y 24. ¿Cuál es más homogéneo?", a: "El equipo entre 10 y 16 (menor dispersión)." },
           { q: "5. ¿Por qué una media de 14.17 min no garantiza que la mayoría tarde 14 min?", a: "Porque el valor 31 eleva la media; 7 de 12 personas tardan 13 min o menos." }
         ]
@@ -1640,7 +1640,7 @@ const SITE_DATA = {
         `,
         simLabels: {
           cellIn: "In[4] := Correlation[temperatura, ventas]",
-          btnNormalPts: "8 Observaciones Base (r = 0.956)",
+          btnNormalPts: "8 Observaciones Base (r = 0.959)",
           btnOutlierPts: "Añadir Día Atípico (32°C, 9 unid.)"
         },
         exercises: [
@@ -2184,7 +2184,7 @@ function renderExerciseList(list, prefix) {
   return `<div style="margin-top:18px;">` + list.map((ex, i) => `
     <div class="ex-item">
       <div class="ex-q">${ex.q}</div>
-      <button class="btn-sci outline" style="font-size:0.78rem; padding:4px 10px;" onclick="document.getElementById('${prefix}-ans-${i}').classList.toggle('open')">${lbl}</button>
+      <button class="btn-sci outline" style="font-size:0.78rem; padding:4px 10px;" aria-controls="${prefix}-ans-${i}" aria-expanded="false" onclick="this.setAttribute('aria-expanded',String(document.getElementById('${prefix}-ans-${i}').classList.toggle('open')))">${lbl}</button>
       <div class="ex-ans" id="${prefix}-ans-${i}">${ex.a}</div>
     </div>
   `).join('') + `</div>`;
@@ -2193,13 +2193,13 @@ function renderExerciseList(list, prefix) {
 function toggleAllAnswers() {
   const all = document.querySelectorAll('.ex-ans');
   const anyClosed = Array.from(all).some(el => !el.classList.contains('open'));
-  all.forEach(el => anyClosed ? el.classList.add('open') : el.classList.remove('open'));
+  all.forEach(el => {el.classList.toggle('open',anyClosed);const b=document.querySelector('[aria-controls="'+el.id+'"]');if(b)b.setAttribute('aria-expanded',String(anyClosed));});
 }
 
 function setLanguage(lang) {
   currentLang = lang;
   try { localStorage.setItem("lupa-lang",lang); } catch {}
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  document.querySelectorAll('.lang-btn').forEach(b => {b.classList.toggle('active', b.dataset.lang === lang);b.setAttribute('aria-pressed',String(b.dataset.lang===lang));});
   renderAll();
 }
 
@@ -2241,14 +2241,15 @@ function updateScaleSim(val) {
       <text x="50" y="25" text-anchor="end" font-size="12" font-family="Fira Code">50</text>
       <rect x="140" y="${180 - hSol}" width="90" height="${hSol}" fill="#008b8b" rx="4"/>
       <text x="185" y="${174 - hSol}" text-anchor="middle" font-weight="700" font-size="13">42</text>
-      <text x="185" y="198" text-anchor="middle" font-size="12" font-weight="600">Projeto Sol</text>
+      <text x="185" y="198" text-anchor="middle" font-size="12" font-weight="600">${({pt:"Projeto Sol",en:"Project Sun",es:"Proyecto Sol"})[currentLang]}</text>
       <rect x="330" y="${180 - hLua}" width="90" height="${hLua}" fill="#ef6b5b" rx="4"/>
       <text x="375" y="${174 - hLua}" text-anchor="middle" font-weight="700" font-size="13">46</text>
-      <text x="375" y="198" text-anchor="middle" font-size="12" font-weight="600">Projeto Lua</text>
+      <text x="375" y="198" text-anchor="middle" font-size="12" font-weight="600">${({pt:"Projeto Lua",en:"Project Moon",es:"Proyecto Luna"})[currentLang]}</text>
     </svg>
   `;
   const vBox = document.getElementById('scale-verdict');
-  vBox.textContent = yMinScale >= 35 ? L.verdictTricky : L.verdictHonest;
+  const ratio=((46-yMinScale)/(42-yMinScale)).toFixed(2);
+  vBox.textContent = yMinScale===0 ? L.verdictHonest : yMinScale===40 ? L.verdictTricky : ({pt:'Eixo truncado: razão visual das alturas = ',en:'Truncated axis: visual height ratio = ',es:'Eje truncado: razón visual de alturas = '})[currentLang]+ratio+':1';
   vBox.style.color = yMinScale >= 35 ? '#c8102e' : '#005596';
 }
 
@@ -2332,6 +2333,7 @@ function drawNormalCurve(sigmas) {
       <text x="${cx}" y="174" text-anchor="middle" font-size="12" font-family="Fira Code">μ</text>
       <text x="${cx - scaleX}" y="174" text-anchor="middle" font-size="11" font-family="Fira Code">-1σ</text>
       <text x="${cx + scaleX}" y="174" text-anchor="middle" font-size="11" font-family="Fira Code">+1σ</text>
+      <text x="${cx - 3*scaleX}" y="174" text-anchor="middle" font-size="11">-3σ</text><text x="${cx + 3*scaleX}" y="174" text-anchor="middle" font-size="11">+3σ</text>
       <text x="${cx - 2*scaleX}" y="174" text-anchor="middle" font-size="11" font-family="Fira Code">-2σ</text>
       <text x="${cx + 2*scaleX}" y="174" text-anchor="middle" font-size="11" font-family="Fira Code">+2σ</text>
     </svg>
@@ -2377,13 +2379,14 @@ function drawScatterPlot() {
   `;
 }
 
-function copyCode(type) {
-  navigator.clipboard.writeText(CODE_SNIPPETS[type]);
+async function copyCode(type) {
+  try { await navigator.clipboard.writeText(CODE_SNIPPETS[type]); } catch { alert(({pt:"Não foi possível copiar automaticamente. Selecione o código e use Ctrl+C.",en:"Automatic copy failed. Select the code and use Ctrl+C.",es:"No se pudo copiar. Selecciona el código y usa Ctrl+C."})[currentLang]); return; }
   alert(currentLang === 'pt' ? 'Código copiado para a área de transferência!' : (currentLang === 'en' ? 'Code copied to clipboard!' : '¡Código copiado al portapapeles!'));
 }
 
-function openLegalModal() { document.getElementById('legal-modal').classList.add('open'); }
-function closeLegalModal() { document.getElementById('legal-modal').classList.remove('open'); }
+function openLegalModal() { const m=document.getElementById('legal-modal');m.classList.add('open');m.querySelector('button').focus(); }
+function closeLegalModal() { document.getElementById('legal-modal').classList.remove('open');document.getElementById('ui-btn-legal').focus(); }
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('legal-modal').classList.contains('open'))closeLegalModal();});
 
 function updateClock() {
   const now = new Date();
