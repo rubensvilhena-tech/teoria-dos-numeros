@@ -144,3 +144,28 @@ test('WEB-ORIGEM-06: founding library, catalogue, filters and resource links',as
  for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});for(const id of ['obras','acervo','genealogia']){const f=page.locator('#'+id);await f.scrollIntoViewIfNeeded();await f.locator('img').evaluateAll(async imgs=>Promise.all(imgs.map(i=>i.decode())));await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));await page.screenshot({path:'test-results/biblioteca-'+id+'-'+w+'.png'});}expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);}
  expect(errors).toEqual([]);
 });
+
+
+test('WEB-ORIGEM-06B: authorized PDF access and reader controls',async({page})=>{
+ test.setTimeout(90000);
+ const files=[['estudante','Lupa_nos_Dados_Ebook_do_Estudante_final.pdf'],['professor','Lupa_nos_Dados_Manual_do_Professor_final.pdf']];
+ await page.goto(base+'biblioteca.html');
+ await expect(page.locator('#acesso-gratuito')).toBeVisible();
+ for(const [id,file] of files){
+ const response=await page.request.get(base+file);
+ expect(response.ok()).toBeTruthy();
+ expect((await response.body()).subarray(0,5).toString()).toBe('%PDF-');
+ const card=page.locator('.bib-pdf[data-pdf="'+file+'"]');
+ await expect(card.locator('.bib-read')).toBeVisible();
+ await expect(card.locator('.bib-download')).toHaveAttribute('download','');
+ await card.locator('.bib-read').click();
+ await expect(page.locator('.bib-reader')).toHaveAttribute('src',file);
+ await expect(page.locator('a[download]')).toHaveAttribute('href',file);
+ for(const w of [360,768,1440]){
+ await page.setViewportSize({width:w,height:900});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);
+ await page.screenshot({path:'test-results/leitura-'+id+'-'+w+'.png'});
+ }
+ await page.goto(base+'biblioteca.html');
+ }
+});
