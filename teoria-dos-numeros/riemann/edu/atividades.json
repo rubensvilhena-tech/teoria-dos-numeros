@@ -172,9 +172,10 @@
       "unidade": 4,
       "nivel": 2,
       "objetivo": "Contextualizar Riemann",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/16_ART-13.png"
+      "arte": "Artes/16_ART-13.png",
+      "url": "arena.html#art-13"
     },
     {
       "codigo": "ART-14",
@@ -182,9 +183,10 @@
       "unidade": 4,
       "nivel": 2,
       "objetivo": "Representar complexos",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/17_ART-14.png"
+      "arte": "Artes/17_ART-14.png",
+      "url": "arena.html#art-14"
     },
     {
       "codigo": "ART-15",
@@ -192,9 +194,10 @@
       "unidade": 4,
       "nivel": 2,
       "objetivo": "Interpretar zeros de funções",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/18_ART-15.png"
+      "arte": "Artes/18_ART-15.png",
+      "url": "arena.html#art-15"
     },
     {
       "codigo": "ART-16",
@@ -202,9 +205,10 @@
       "unidade": 4,
       "nivel": 3,
       "objetivo": "Classificar zeros da zeta",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/19_ART-16.png"
+      "arte": "Artes/19_ART-16.png",
+      "url": "arena.html#art-16"
     },
     {
       "codigo": "ART-17",
@@ -212,9 +216,10 @@
       "unidade": 4,
       "nivel": 3,
       "objetivo": "Localizar a faixa crítica",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/20_ART-17.png"
+      "arte": "Artes/20_ART-17.png",
+      "url": "arena.html#art-17"
     },
     {
       "codigo": "ART-18",
@@ -222,9 +227,10 @@
       "unidade": 4,
       "nivel": 3,
       "objetivo": "Distinguir evidência e prova",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/21_ART-18.png"
+      "arte": "Artes/21_ART-18.png",
+      "url": "arena.html#art-18"
     },
     {
       "codigo": "ART-19",
@@ -232,9 +238,10 @@
       "unidade": 4,
       "nivel": 3,
       "objetivo": "Interpretar a hipótese",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/22_ART-19.png"
+      "arte": "Artes/22_ART-19.png",
+      "url": "arena.html#art-19"
     },
     {
       "codigo": "ART-20",
