@@ -1,0 +1,42 @@
+name: ART-EDU-09 Python
+on:
+  push:
+    branches: [art-edu-ambiente]
+  workflow_dispatch:
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install matplotlib mpmath
+      - name: Execute twelve independent programs
+        env:
+          MPLBACKEND: Agg
+        run: |
+          set -e
+          cd teoria-dos-numeros/riemann/edu/python
+          for f in lab-*.py; do
+            echo "=== $f ==="
+            python "$f"
+          done
+          python laboratorios.py
+      - name: Check notebook and individual source consistency
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('teoria-dos-numeros/riemann/edu')
+          a=json.loads((p/'computacao-catalogo.json').read_text())
+          nb=json.loads((p/'python/ART-EDU.ipynb').read_text())
+          assert len(a)==12
+          cells=[c for c in nb['cells'] if c['cell_type']=='code']
+          assert len(cells)==12
+          for item,cell in zip(a,cells):
+              assert ''.join(cell['source'])==item['py']
+              for lang,folder in [('py','python'),('wl','wolfram')]:
+                  assert (p/f"{folder}/lab-{item['id']}.{lang}").read_text()==item[lang]
+          print('12 Python cells and 24 sources consistent')
+          PY
