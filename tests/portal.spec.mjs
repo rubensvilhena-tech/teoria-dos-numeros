@@ -5,7 +5,7 @@ test.beforeAll(async()=>{server=spawn('python3',['-m','http.server','8765','--bi
 test.afterAll(()=>server?.kill());
 const base='http://127.0.0.1:8765/';
 test('portal: routes, themes, languages and all dispersion values',async({page})=>{
- const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'estatistica.html');
  await expect(page.locator('#cards a')).toHaveCount(8);
  for(const lang of ['en','es','pt']){await page.locator('#lang').selectOption(lang);await expect(page.locator('html')).toHaveAttribute('lang',lang==='pt'?'pt-BR':lang);}
  for(const f of [0.5,1,2,3]){await page.locator('#spread').fill(String(f));await expect(page.locator('#mean')).toHaveText('10');const v=Number((await page.locator('#variance').textContent()).replace(',','.'));expect(v).toBeCloseTo(20*f*f/3,1);}
@@ -27,11 +27,11 @@ test('notebook: HQ, answers, stats and graphs',async({page})=>{
  expect(errors).toEqual([]);
 });
 for(const width of [360,768,1440])test('layout '+width,async({page})=>{
- await page.setViewportSize({width,height:900});for(const file of ['index.html','notebook.html']){await page.goto(base+file);await expect(page.locator('h1')).toBeVisible();await page.evaluate(()=>document.fonts.ready);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+2);await page.screenshot({path:'test-results/'+file+'-'+width+'.png',fullPage:false});}
+ await page.setViewportSize({width,height:900});for(const file of ['estatistica.html','notebook.html']){await page.goto(base+file);await expect(page.locator('h1')).toBeVisible();await page.evaluate(()=>document.fonts.ready);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+2);await page.screenshot({path:'test-results/'+file+'-'+width+'.png',fullPage:false});}
 });
 
 test('WEB-09 labs: controls, translations and mathematical invariants',async({page})=>{
- const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'estatistica.html');
  await expect(page.locator('#cards .tile-art svg')).toHaveCount(7);await expect.poll(()=>page.locator('#cards .tile-art img').evaluate(x=>x.naturalWidth)).toBe(1296);
  await page.locator('nav a[href="laboratorios.html"]').click();
  await expect(page.locator('.experiment')).toHaveCount(4);
@@ -46,7 +46,7 @@ test('WEB-09 labs: controls, translations and mathematical invariants',async({pa
 });
 
 test('WEB-HQ-02: original artwork, fourteen challenges and responsive reader',async({page})=>{
- const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'estatistica.html');
  await page.locator('#cards a[href="plantao.html"]').click();await expect(page.locator('#chapters button')).toHaveCount(6);
  const answers=[[],[0,1,2,0],[0,1,2],[0,1,2],[0,1,2],[0]];let count=0;
  for(let i=0;i<6;i++){await page.locator('#chapters button').nth(i).click();await expect.poll(()=>page.locator('#art').evaluate(x=>x.complete?x.naturalWidth:0)).toBe(1296);await expect(page.locator('.question')).toHaveCount(answers[i].length);
@@ -58,7 +58,7 @@ test('WEB-HQ-02: original artwork, fourteen challenges and responsive reader',as
 });
 
 test('WEB-11 arena: hints, independent answers, review and persistence',async({page})=>{
- const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base);await page.locator('nav a[href="arena.html"]').click();
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'estatistica.html');await page.locator('nav a[href="arena.html"]').click();
  await expect(page.locator('#challenge-list button')).toHaveCount(12);
  await page.locator('#options button').nth(0).click();await expect(page.locator('#count-solved')).toHaveText('1 / 12');
  await page.locator('#next').click();await page.locator('#hint').click();await expect(page.locator('#hints li')).toHaveCount(1);await page.locator('#options button').nth(1).click();await expect(page.locator('#count-assisted')).toHaveText('1 / 12');
@@ -71,7 +71,7 @@ test('WEB-11 arena: hints, independent answers, review and persistence',async({p
 });
 
 test('WEB-12 teacher and WEB-13 computing resources',async({page})=>{
- const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'estatistica.html');
  await page.locator('nav a[href="professores.html"]').click();await expect(page.locator('.teacher-plan')).toHaveCount(7);await expect(page.locator('.teacher-key article')).toHaveCount(43);
  await page.locator('.teacher-key summary').first().click();await expect(page.locator('.teacher-key article').first()).toBeVisible();
  await page.goto(base+'computacao.html');await expect(page.locator('.compute-card')).toHaveCount(5);
@@ -84,12 +84,12 @@ test('WEB-12 teacher and WEB-13 computing resources',async({page})=>{
 
 test('WEB-ORIGEM-03: founding art, original dimensions and responsive layout',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- const routes=[['index.html',[['F01',1632,2176]]],['notebook.html#m1',[['F02',2304,1536],['F04',2304,1536],['F07',2304,1536],['F12',2304,1536]]],['computacao.html',[['F12',2304,1536]]]];
+ const routes=[['estatistica.html',[['F01',1632,2176]]],['notebook.html#m1',[['F02',2304,1536],['F04',2304,1536],['F07',2304,1536],['F12',2304,1536]]],['computacao.html',[['F12',2304,1536]]]];
  for(const [route,figures] of routes){await page.goto(base+route);
   for(const [id,w,h] of figures){const fig=page.locator('[data-origin="'+id+'"]');await expect(fig).toHaveCount(1);await expect(fig).toBeVisible();await expect.poll(()=>fig.locator('img').evaluate(i=>[i.naturalWidth,i.naturalHeight])).toEqual([w,h]);await expect(fig.locator('a')).toHaveAttribute('target','_blank');}
   for(const w of [360,768,1440]){await page.setViewportSize({width:w,height:900});for(const [id] of figures){const fig=page.locator('[data-origin="'+id+'"]');await fig.scrollIntoViewIfNeeded();await fig.locator('img').evaluate(async i=>{await i.decode();if(!i.complete||!i.naturalWidth)throw Error('Original image not decoded');});await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));expect(await fig.evaluate(e=>e.scrollWidth<=e.clientWidth+2)).toBeTruthy();await page.screenshot({path:'test-results/origem-'+route.split('.')[0]+'-'+id+'-'+w+'.png'});}expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(w+2);}
  }
- await page.goto(base+'index.html');for(const lang of ['en','es','pt']){await page.locator('#lang').selectOption(lang);const fig=page.locator('[data-origin="F01"]');await expect(fig.locator('figcaption [lang="'+lang+'"]')).toBeVisible();await expect.poll(()=>fig.locator('img').evaluate(i=>i.alt===i.getAttribute('data-alt-'+document.documentElement.lang.slice(0,2)))).toBeTruthy();}
+ await page.goto(base+'estatistica.html');for(const lang of ['en','es','pt']){await page.locator('#lang').selectOption(lang);const fig=page.locator('[data-origin="F01"]');await expect(fig.locator('figcaption [lang="'+lang+'"]')).toBeVisible();await expect.poll(()=>fig.locator('img').evaluate(i=>i.alt===i.getAttribute('data-alt-'+document.documentElement.lang.slice(0,2)))).toBeTruthy();}
  expect(errors).toEqual([]);
 });
 
@@ -135,7 +135,7 @@ test('WEB-ORIGEM-05: founding teacher manual, original coverage and responsive l
 
 test('WEB-ORIGEM-06: founding library, catalogue, filters and resource links',async({page})=>{
  test.setTimeout(90000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(base);await expect(page.locator('#cards a')).toHaveCount(8);await page.locator('a[href="biblioteca.html"]').first().click();
+ await page.goto(base+'estatistica.html');await expect(page.locator('#cards a')).toHaveCount(8);await page.locator('a[href="biblioteca.html"]').first().click();
  await expect(page.locator('.bib-book')).toHaveCount(2);await expect(page.locator('.bib-figure')).toHaveCount(12);
  for(const [cat,n] of [['Arte',5],['Ciência',6],['História',1],['Todas',12]]){await page.locator('#bib-filter').selectOption(cat);await expect(page.locator('.bib-figure:visible')).toHaveCount(n);await expect(page.locator('#bib-count')).toHaveText(n+' figuras');}
  const cards=await page.locator('.bib-figure').all();for(const c of cards){await c.locator('img').evaluate(async i=>{await i.decode();if(!i.naturalWidth)throw Error('Missing figure');});const href=await c.locator('a').first().getAttribute('href');expect((await page.request.get(base+href)).ok()).toBeTruthy();}
@@ -198,7 +198,7 @@ test('WEB-HQ-LUPA-07 downloads and pedagogical routes',async({page})=>{
  const [d]=await Promise.all([page.waitForEvent('download'),page.locator('a[download][href="'+file+'"]').click()]);expect(d.suggestedFilename()).toBe(file);const b=await fs.readFile(await d.path());expect(b.subarray(0,5).toString()).toBe('%PDF-');expect(crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')).toBe(sha);}
  await page.locator('[data-lupa-page="7"]').click();await expect(page.locator('#lupa-page')).toHaveValue('7');await page.locator('[data-lupa-page="1"]').click();await expect(page.locator('#lupa-page')).toHaveValue('1');
  const link=page.locator('#lupa-interesse a');await expect(link).toHaveAttribute('href',/^https:\/\/github\.com\/rubensvilhena-tech\/teoria-dos-numeros\/issues\/new\?/);await expect(page.locator('#lupa-interesse')).toContainText('pública');
- for(const route of ['index.html','biblioteca.html']){await page.goto(base+route);await expect(page.locator('#hq-lupa-v1')).toBeVisible();}
+ for(const route of ['estatistica.html','biblioteca.html']){await page.goto(base+route);await expect(page.locator('#hq-lupa-v1')).toBeVisible();}
  await page.goto(base+'professores.html#hq-lupa-docencia');await expect(page.locator('#hq-lupa-docencia')).toBeVisible();await page.goto(base+'laboratorios.html#lab-1');await expect(page.locator('#lab-1')).toBeVisible();await page.locator('a[href="hq-lupa-volume-01.html#pagina=11"]').click();await expect(page.locator('#lupa-page')).toHaveValue('11');
 });
 test('WEB-HQ-LUPA-07 fullscreen or explicit fallback',async({page})=>{
