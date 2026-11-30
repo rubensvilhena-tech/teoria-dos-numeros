@@ -73,9 +73,10 @@
       "unidade": 2,
       "nivel": 1,
       "objetivo": "Calcular espaçamentos",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/07_ART-06.png"
+      "arte": "Artes/07_ART-06.png",
+      "url": "arena.html#art-06"
     },
     {
       "codigo": "ART-07",
@@ -83,9 +84,10 @@
       "unidade": 2,
       "nivel": 2,
       "objetivo": "Construir a função contadora",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/08_ART-07.png"
+      "arte": "Artes/08_ART-07.png",
+      "url": "arena.html#art-07"
     },
     {
       "codigo": "ART-08",
@@ -93,9 +95,10 @@
       "unidade": 2,
       "nivel": 2,
       "objetivo": "Distinguir infinitude de densidade",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/09_ART-08RF.png"
+      "arte": "Artes/09_ART-08RF.png",
+      "url": "arena.html#art-08"
     },
     {
       "codigo": "ART-09",
@@ -103,9 +106,10 @@
       "unidade": 2,
       "nivel": 2,
       "objetivo": "Interpretar estimativas",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/10_ART-09RFF.png"
+      "arte": "Artes/10_ART-09RFF.png",
+      "url": "arena.html#art-09"
     },
     {
       "codigo": "ART-10",
