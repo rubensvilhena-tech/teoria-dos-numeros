@@ -1,0 +1,578 @@
+[
+  {
+    "codigo": "HDF-00",
+    "arquivo": "HDF-00_CAPA_Minicurso_Geometria_de_Hausdorff.png",
+    "municipio": "Anajás / Afuá / Ponta de Pedras",
+    "intervencao": "sem alteração nesta inspeção",
+    "observacao": "Capa: título, subtítulo e público preservados; composição tripartida é interpretação artística, não fotografia documental.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "6392c13a42508f959a122fd6bab44d4b7e1a3b14955463e4dfed5bd6095f4c49",
+    "sha256_original": "b3eadd7909064dc19f5de18b37ec23a4cacb063d82037349ace919ceb10b4bac",
+    "sha256_reconstruido_anterior": "6392c13a42508f959a122fd6bab44d4b7e1a3b14955463e4dfed5bd6095f4c49",
+    "titulo": "Minicurso — A Geometria de Hausdorff",
+    "original": "CAPA"
+  },
+  {
+    "codigo": "HDF-01",
+    "arquivo": "HDF-01_GB-00_O_METODO_DAS_BOLINHAS.png",
+    "municipio": "Anajás",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restaurados os cinco exemplos geométricos e a sequência de refinamento da fonte; o triângulo retângulo havia sido substituído.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "d7fe37483609994c82b96ed68ce76359cdd5c4056b2861bae8032f7c07603e9c",
+    "sha256_original": "55bba422828990090662471793458c6704b017757bba2ede016e7d1b5fce42a2",
+    "sha256_reconstruido_anterior": "fcab9ebae08ac16293facd63dd4754449059321be2ce02a87c43ca809115b0af",
+    "titulo": "O método das bolinhas",
+    "original": "GB-00"
+  },
+  {
+    "codigo": "HDF-02",
+    "arquivo": "HDF-02_GB-01_COMO_MEDIR_UMA_FIGURA_SEM_USAR_FORMULAS.png",
+    "municipio": "Anajás",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restaurado o desenho de cobertura e o contorno da figura de referência.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "f8464df82fd8ae1312a2b0d6897b45b3749d8544906b73f821f77b65a6969b09",
+    "sha256_original": "4ee2cde9f778b9a1676c08d59068b00b2f961b8ff6e4254352bf311ab7079964",
+    "sha256_reconstruido_anterior": "73ed4d9d9f51bb3e19e7860c6a78b3cd5269c7912c4f621d401abac6b0b86a6e",
+    "titulo": "Como medir uma figura sem usar fórmulas?",
+    "original": "GB-01"
+  },
+  {
+    "codigo": "HDF-03",
+    "arquivo": "HDF-03_GB-02_A_INVASAO_DAS_BOLINHAS.png",
+    "municipio": "Anajás",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restaurados os quatro estágios de cobertura da mesma figura.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "d3dce2aa5dc307e4c1122ce69c7590b275260b41da0dd68a6f416f00ac43fb04",
+    "sha256_original": "9e9244bbb444102b42f0ffc4352207705635a1b81d9f965b72d0bc3799f33c0a",
+    "sha256_reconstruido_anterior": "519b1c5ebbb5ab18499c0f4f419dcb7e6b4bf16df3c7c77448898680a37951bb",
+    "titulo": "A invasão das bolinhas",
+    "original": "GB-02"
+  },
+  {
+    "codigo": "HDF-04",
+    "arquivo": "HDF-04_GB-03_BOLINHAS_GRANDES_OU_PEQUENAS.png",
+    "municipio": "Anajás",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restaurados os desenhos de comparação dos raios da fonte.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "29dbde6c9d8b61fd200b874f23a2c9b68b7f857c569850bc994a1cbcdf4e2e8f",
+    "sha256_original": "3d40cc53ddd8987a7c65e86814090384d34ec2187d46503e3de392af0e0ef92b",
+    "sha256_reconstruido_anterior": "2268c8d596dc629da265138b1f24db35a2c791a5fdff7ef8ca51fc1ce1b4f388",
+    "titulo": "Bolinhas grandes ou pequenas?",
+    "original": "GB-03"
+  },
+  {
+    "codigo": "HDF-05",
+    "arquivo": "HDF-05_GB-04_QUANDO_AS_BOLINHAS_ENCOLHEM.png",
+    "municipio": "Anajás",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restaurados os quatro estágios e a tabela original sem nova transcrição.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "b0be143b169432dce476406f34e169702f7640526c3ae04414a1d244795f666e",
+    "sha256_original": "153f3bd77a644501b4e80e33d14c801ff0e47f40a4477a383af230be3ab84886",
+    "sha256_reconstruido_anterior": "cc3b6e912b84352d2d02277097d878746afba41655c881b9599a48a4ac8428cd",
+    "titulo": "Quando as bolinhas encolhem",
+    "original": "GB-04"
+  },
+  {
+    "codigo": "HDF-06",
+    "arquivo": "HDF-06_GB-05_O_RETANGULO_EM_CENA.png",
+    "municipio": "Anajás",
+    "intervencao": "diagrama geométrico corrigido",
+    "observacao": "Restabelecida a proporção exata 6:4 do retângulo.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "dbdbdd3eefba40eee45ec3f1aa464236ed11d4154b72418a8059b6d7ed72dff8",
+    "sha256_original": "27734417f91e45053a652248c7d33a1ff670ea1fa640df698e6976ce3df1e54f",
+    "sha256_reconstruido_anterior": "1fb3f1dc29d6a6713f6616874bc360add05df9740ce2caea790bdc2411cfe665",
+    "titulo": "O retângulo entra em cena",
+    "original": "GB-05"
+  },
+  {
+    "codigo": "HDF-07",
+    "arquivo": "HDF-07_GB-06_A_PRIMEIRA_COBERTURA.png",
+    "municipio": "Anajás",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restaurada a cobertura ilustrativa original do retângulo.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "9a6b40d9b40742bc799c9ed94eab3d8ff44f1a2a8b1cb9934f154fa6c6c06f52",
+    "sha256_original": "4192847beaa0b0ebfc781ed9de59551d97d9b81e3b6cf1b877515d5101811a0d",
+    "sha256_reconstruido_anterior": "40a69602f9bf03dd6c76dc74b09fddebd216ed66ab7f617b000db30d28f26aa7",
+    "titulo": "A primeira cobertura",
+    "original": "GB-06"
+  },
+  {
+    "codigo": "HDF-08",
+    "arquivo": "HDF-08_GB-07_AS_BOLINHAS_COMECAM_A_ENCOLHER.png",
+    "municipio": "Anajás",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restaurada a comparação original das coberturas do retângulo.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "eaa7d56a9d423a71b7f26a5bea000eb7097b213abac3463f2597001a90c5edc7",
+    "sha256_original": "ae8f4c1e028bd2635c8b407283e8c453d61b0cb896e7d763602d515f37e76ca2",
+    "sha256_reconstruido_anterior": "e4dd195820c22d5389eec4359f7cc46737b32e08f5566b2e6ad949c747686813",
+    "titulo": "As bolinhas começam a encolher",
+    "original": "GB-07"
+  },
+  {
+    "codigo": "HDF-09",
+    "arquivo": "HDF-09_GB-08_CONTAR_PARA_DESCOBRIR.png",
+    "municipio": "Anajás",
+    "intervencao": "sem alteração nesta inspeção",
+    "observacao": "Valores preservados; legendas esquemáticas mantidas para distinguir desenho de contagem.",
+    "dimensoes": [
+      1670,
+      941
+    ],
+    "sha256": "39e52ee517294a75e371ca9433b7a4b99e3ac3ec2a5a47d93d315c23658aaa7d",
+    "sha256_original": "37ee51fdabdb7cb8762262641250cca8159b9efaf4982dcf0e5d296604c4c563",
+    "sha256_reconstruido_anterior": "39e52ee517294a75e371ca9433b7a4b99e3ac3ec2a5a47d93d315c23658aaa7d",
+    "titulo": "Contar para descobrir",
+    "original": "GB-08"
+  },
+  {
+    "codigo": "HDF-10",
+    "arquivo": "HDF-10_GB-09_O_QUE_OS_NUMEROS_REVELAM.png",
+    "municipio": "Anajás",
+    "intervencao": "sem alteração nesta inspeção",
+    "observacao": "Tabela e quatro valores preservados; sem alteração.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "e989d18d3236942540a6cedc857be1878d3562847486efed615053ca192852fb",
+    "sha256_original": "42c52abff3ad99662b5e64ab08a2ab0e1b0a2bf0c8938f850c381132edf4e901",
+    "sha256_reconstruido_anterior": "e989d18d3236942540a6cedc857be1878d3562847486efed615053ca192852fb",
+    "titulo": "O que os números revelam",
+    "original": "GB-09"
+  },
+  {
+    "codigo": "HDF-11",
+    "arquivo": "HDF-11_GB-10_A_DESCOBERTA_DA_AREA_24_UNIDADES_QUADRADAS.png",
+    "municipio": "Anajás",
+    "intervencao": "diagrama geométrico corrigido",
+    "observacao": "Malha refeita com 6 colunas e 4 linhas, células quadradas.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "53fba3aec24c88cd4dde9e9e1aa11fc2ad6ebe00476c8a16c861a0076c173fcc",
+    "sha256_original": "390df244422ebfcf3095fd69afae5c028c55f5588a3b523f76a066d170e48080",
+    "sha256_reconstruido_anterior": "4917fc9b88e29a70f8d0baa713a73c3595ca48c49b9cff7277ad70272337bd25",
+    "titulo": "A descoberta da área: 24 unidades quadradas",
+    "original": "GB-10"
+  },
+  {
+    "codigo": "HDF-12",
+    "arquivo": "HDF-12_GB-11_POR_QUE_BASE_X_ALTURA.png",
+    "municipio": "Anajás",
+    "intervencao": "diagrama geométrico corrigido",
+    "observacao": "Duas malhas refeitas com 6 colunas e 4 linhas, cores por linha e por coluna.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "8e6179e97331a48832b77f2898d73afd7876f1203013bf385563e3cb7f69c327",
+    "sha256_original": "c1432e624249662424a19411a18641d1fe7aa912f9cce5032b40cbd4b64558d3",
+    "sha256_reconstruido_anterior": "c198ff05b41a0161ebe7dc94517cbc65eaee91a79a00c4cf883b937a3c62ffa5",
+    "titulo": "Por que base × altura?",
+    "original": "GB-11"
+  },
+  {
+    "codigo": "HDF-13",
+    "arquivo": "HDF-13_GB-12_RETANGULOS_DIFERENTES_MESMA_AREA.png",
+    "municipio": "Afuá",
+    "intervencao": "diagrama geométrico corrigido",
+    "observacao": "Três malhas exatas 6×4, 8×3 e 12×2, na mesma escala unitária.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "750c72ff167b7f79339d1b6fe0aefdd0f5ecba09dd1c220eaa272a2ab036d529",
+    "sha256_original": "1b6c9a3d3457386d87da8e0ca83efb36fc2b97155626485585c147930b9e5341",
+    "sha256_reconstruido_anterior": "ddefbacd87325712fce1be829d8b7f91ead0b7d0543bcf6bd3db606e82accc46",
+    "titulo": "Retângulos diferentes, mesma área",
+    "original": "GB-12"
+  },
+  {
+    "codigo": "HDF-14",
+    "arquivo": "HDF-14_GB-13_O_QUE_ACONTECE_QUANDO_AMPLIAMOS.png",
+    "municipio": "Afuá",
+    "intervencao": "diagrama geométrico corrigido",
+    "observacao": "Quatro malhas exatas 6×4, 12×4, 6×8, 12×8, na mesma escala unitária.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "dfab2d2a215e694f252a222f9c096a6977f6aaf5d0f189c541c44274cc5f45ee",
+    "sha256_original": "65b3ee902a129ae9553d1bd188a1dffdfa4a7db90df1a8fa8b45ffeaa1439d5f",
+    "sha256_reconstruido_anterior": "81c41c5c82980023198da9ca975e39430b255851bfb0cbbd8d760e3575948bce",
+    "titulo": "O que acontece quando ampliamos?",
+    "original": "GB-13"
+  },
+  {
+    "codigo": "HDF-15",
+    "arquivo": "HDF-15_GB-14_O_DESAFIO_DO_RETANGULO.png",
+    "municipio": "Afuá",
+    "intervencao": "sem alteração nesta inspeção",
+    "observacao": "Enunciado e esquema preservados; a legenda sem escala é mantida.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "4594b6059aed27adfc59dfdd53f0a33b8d0bd69c6dc741c0c6aec2df2e39b7b5",
+    "sha256_original": "1cc1113836569e485d456aae53770fde5957d1efea6535cac31d1a91db654e7a",
+    "sha256_reconstruido_anterior": "4594b6059aed27adfc59dfdd53f0a33b8d0bd69c6dc741c0c6aec2df2e39b7b5",
+    "titulo": "O desafio do retângulo",
+    "original": "GB-14"
+  },
+  {
+    "codigo": "HDF-16",
+    "arquivo": "HDF-16_GB-15_O_QUADRADO_ENTRA_EM_CENA.png",
+    "municipio": "Afuá",
+    "intervencao": "diagrama geométrico corrigido",
+    "observacao": "Quadrado de lado 5 redesenhado sem deformação.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "e723bc1022a1388a2c88caeee424b7611a6bd2c039eb7c6b7b99ecac5114e7a5",
+    "sha256_original": "7acb40a6b47672af5892ec4794ca59c25151646f62c0be1370405bbb3a69ad77",
+    "sha256_reconstruido_anterior": "356a672dc10d8a429165387f139060f56e86483439607789f3c9c10d93a740fb",
+    "titulo": "O quadrado entra em cena",
+    "original": "GB-15"
+  },
+  {
+    "codigo": "HDF-17",
+    "arquivo": "HDF-17_GB-16_A_PRIMEIRA_COBERTURA_DO_QUADRADO.png",
+    "municipio": "Afuá",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restaurado o quadrado-alvo e seu esquema de cobertura original.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "bcea1ce2e7ba32f78d1b6c44cfde7a35ee48f7a0ae0da7038412e871d8f1d452",
+    "sha256_original": "6934fa3d40cc16ce627ff5d88057fd5cdc8f2742d9ae45c8b42499cdd3d574b7",
+    "sha256_reconstruido_anterior": "081cdaa38eb5caeee228fef0b06cfa59aab89620f22844be12d4a336d392da15",
+    "titulo": "A primeira cobertura do quadrado",
+    "original": "GB-16"
+  },
+  {
+    "codigo": "HDF-18",
+    "arquivo": "HDF-18_GB-17_AS_BOLINHAS_ENCOLHEM_NOVAMENTE.png",
+    "municipio": "Afuá",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restaurada a comparação original dos dois raios, sem substituir a disposição dos discos.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "f9d3fa10174a58bb196a8c997c2cd4521168fa5a97462127d7f388ead619a040",
+    "sha256_original": "ee6eeffac6f8cb8f29a12b576beb4f7d9942ad5eaecbd683583e0e29dc1759c8",
+    "sha256_reconstruido_anterior": "ba3306f25d1adf9e46d201f3b8fa301eb54128f59876ee3e50d48dfc8af16ff0",
+    "titulo": "As bolinhas encolhem novamente",
+    "original": "GB-17"
+  },
+  {
+    "codigo": "HDF-19",
+    "arquivo": "HDF-19_GB-18_CONTANDO_AS_BOLINHAS.png",
+    "municipio": "Afuá",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restauradas as legendas explicativas das três coberturas, ausentes na nova versão.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "7e66ceb2a45e61b992c2a8d77fa0106c3b73b0ae3ccafcc6010e9680655ccab7",
+    "sha256_original": "3ae5cdf7879fc605453a204d1b39ab262c4799ad8982ba99f1ccdae65ffa9fc9",
+    "sha256_reconstruido_anterior": "87742f06bec20af763b6afc2b45b66e4dd7ae8344fd0fa15d87bcc73a44176df",
+    "titulo": "Contando as bolinhas",
+    "original": "GB-18"
+  },
+  {
+    "codigo": "HDF-20",
+    "arquivo": "HDF-20_GB-19_PADROES_NUMERICOS_REVELAM_A_GEOMETRIA.png",
+    "municipio": "Afuá",
+    "intervencao": "sem alteração nesta inspeção",
+    "observacao": "Tabela e sequência preservadas; sem alteração.",
+    "dimensoes": [
+      1670,
+      941
+    ],
+    "sha256": "2adb66ef5e4ea60d815f8ce5ed82c7d44bf5d75d6b438eda11e3d0851badb310",
+    "sha256_original": "0d7fa376c701da6224a613a62a368c96a93de870cef0765bb541527a58685ab6",
+    "sha256_reconstruido_anterior": "2adb66ef5e4ea60d815f8ce5ed82c7d44bf5d75d6b438eda11e3d0851badb310",
+    "titulo": "Padrões numéricos revelam a geometria",
+    "original": "GB-19"
+  },
+  {
+    "codigo": "HDF-21",
+    "arquivo": "HDF-21_GB-20_A_DESCOBERTA_DA_AREA_DO_QUADRADO.png",
+    "municipio": "Afuá",
+    "intervencao": "diagrama geométrico corrigido",
+    "observacao": "Malha exata 5×5, com quadradinhos iguais.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "50e214b34acacb016c43e9769465b1b6b5856ec8dd20d3a9f05d6db5b692ab73",
+    "sha256_original": "ed954f82c4351b78661a628a1bef413cd2eeb88e31fa4e1c9a1ef665adaef70d",
+    "sha256_reconstruido_anterior": "6874182c19bde4f335ae5fe639d9cd7cb55ef2a4f4194aec7520cb79be1a4980",
+    "titulo": "A descoberta da área do quadrado",
+    "original": "GB-20"
+  },
+  {
+    "codigo": "HDF-22",
+    "arquivo": "HDF-22_GB-21_POR_QUE_LADO_VEZES_LADO.png",
+    "municipio": "Afuá",
+    "intervencao": "diagrama geométrico corrigido",
+    "observacao": "Duas malhas 5×5 refeitas; contagem por linhas e colunas preservada.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "b4de9920f48e16d2756b413be4445cca96e38686b452fa1390bdcd415ed389f3",
+    "sha256_original": "299540eb3a98dd854f9345b32c32e17b15fe0b6555c1ea669755b8ba7c7c0b18",
+    "sha256_reconstruido_anterior": "b953eac306f680d1607accec8a3b55f8962be08bab9d307214c15262558f6f5a",
+    "titulo": "Por que lado vezes lado?",
+    "original": "GB-21"
+  },
+  {
+    "codigo": "HDF-23",
+    "arquivo": "HDF-23_GB-22_O_QUADRADO_CRESCE.png",
+    "municipio": "Afuá",
+    "intervencao": "diagrama geométrico corrigido",
+    "observacao": "Malhas 5×5, 6×6 e 7×7 refeitas para coincidir com os rótulos.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "877328fd4ee7cbc4dbf077ed53bde61b4bcca23eda8010ee3cef459dc5471886",
+    "sha256_original": "ddfa78ff95cce148c06bbf768f5e9c344f4a192e2e0ac165926a4c6ba4858ada",
+    "sha256_reconstruido_anterior": "7398b73ed097d18d600419e50c785a36e4bc114621d7d628f42a1e2c187f6810",
+    "titulo": "O quadrado cresce",
+    "original": "GB-22"
+  },
+  {
+    "codigo": "HDF-24",
+    "arquivo": "HDF-24_GB-23_QUADRADOS_DENTRO_DE_QUADRADOS.png",
+    "municipio": "Afuá",
+    "intervencao": "diagrama geométrico corrigido",
+    "observacao": "Malhas 7×7 e 5×5 refeitas; molduras e cálculos preservados.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "9e86918d13a6b3a66a0ce2552397bbd4dca54a0b105bb01aa092de9edcb0f12d",
+    "sha256_original": "11c21fdbc827244098540b6772ee2302dfd73315a745d0b1deda1222a6454815",
+    "sha256_reconstruido_anterior": "6d85dd159cff296951f68c62b8e7fe113fe2110d44cbb826241bda9522735c67",
+    "titulo": "Quadrados dentro de quadrados",
+    "original": "GB-23"
+  },
+  {
+    "codigo": "HDF-25",
+    "arquivo": "HDF-25_GB-24_O_DESAFIO_DO_QUADRADO.png",
+    "municipio": "Ponta de Pedras",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restaurado o desenho original com pontos médios marcados nas duas inscrições.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "5cd7ebbd1705e3032571cf827e334dbbaf7ef70edda3bec1e487664dd55ddfa2",
+    "sha256_original": "eb8740ab551fba90c3cf4c002d319b84c27e20ac4da1e63f8288c59aec27f24c",
+    "sha256_reconstruido_anterior": "34932b698c8ef4864367f89a15d5a162f9ce021dbdbb9956c1c256c1366e8c4f",
+    "titulo": "O desafio do quadrado",
+    "original": "GB-24"
+  },
+  {
+    "codigo": "HDF-26",
+    "arquivo": "HDF-26_DEB-01_POR_QUE_BOLINHAS_SE_JA_TEMOS_QUADRADINHOS.png",
+    "municipio": "Ponta de Pedras",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restaurados os exemplos de malha favorável e desfavorável e os rótulos das unidades.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "36b181344305e366711fe4f320eafa15dd04f46be5d25a75baf881333645a99c",
+    "sha256_original": "203b701bdd65a12094635ecba130eaca88afe2d0403fe16e64d1656ef04276c5",
+    "sha256_reconstruido_anterior": "7dfe4a6b30e230c753d38f00c8519fed602c9c8b535e12aa951cbc602a409a7d",
+    "titulo": "Por que bolinhas se já temos quadradinhos?",
+    "original": "DEB-01"
+  },
+  {
+    "codigo": "HDF-27",
+    "arquivo": "HDF-27_DEB-02_UM_QUADRADO_DENTRO_DE_OUTRO.png",
+    "municipio": "Ponta de Pedras",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restaurado o painel da dedução pelo Teorema de Pitágoras; removida deformação do rótulo dos catetos.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "ab68cf0dea2fcac084fa9c102d1202d9286bceb3fd400091e54c5612b52c4f3e",
+    "sha256_original": "bda15b21e10772dfa39ce4e52a860356d20647184142fd43d518d81b24272d09",
+    "sha256_reconstruido_anterior": "744a1571326ab0815ba321ab2cf255835717b31b24fe94c6b793da0f018f5997",
+    "titulo": "Um quadrado dentro de outro",
+    "original": "DEB-02"
+  },
+  {
+    "codigo": "HDF-28",
+    "arquivo": "HDF-28_DEB-03_QUATRO_TRIANGULOS_DESAFIAM_A_QUADRICULA.png",
+    "municipio": "Ponta de Pedras",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restaurada a seção O que esta etapa mostra? e a comparação completa com a fonte.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "f70b8381e71aa2568468848c20828fbd5402682905234f49fcaf83c55219d921",
+    "sha256_original": "1210eb38460844e090860c9657535b04df6b47cefb7b4e1b0c2462b6d9f7b8ce",
+    "sha256_reconstruido_anterior": "3fc8daade9ddc10ecd8a601430670b7bdd09ee66fb60ea54ea3651d6c3ad99b7",
+    "titulo": "Quatro triângulos desafiam a quadrícula",
+    "original": "DEB-03"
+  },
+  {
+    "codigo": "HDF-29",
+    "arquivo": "HDF-29_DEB-04_QUADRADINHOS_CONTRA_BOLINHAS.png",
+    "municipio": "Ponta de Pedras",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restaurados os exemplos gráficos da comparação de instrumentos.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "6c702a2b607cb29ff4551893d374d3fa27a6a1977b23ee5ba93ae4144d9a70b9",
+    "sha256_original": "d7bb71a3d291a68e6a46bb500c5d5293d75004e18853406449795cee4cc01513",
+    "sha256_reconstruido_anterior": "7b08f63ed908716c7c67724621396de2acc32ea2cd849622620beb1e5ff0cdb8",
+    "titulo": "Quadradinhos contra bolinhas",
+    "original": "DEB-04"
+  },
+  {
+    "codigo": "HDF-30",
+    "arquivo": "HDF-30_DEB-05_A_CONTAGEM_DAS_BOLINHAS_E_A_AREA.png",
+    "municipio": "Ponta de Pedras",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restaurados os esquemas e as três estimativas experimentais da fonte.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "a53275263e99b6a294d75d8edca995ee46b9972e67be1858d56a4a3a0d1fab5c",
+    "sha256_original": "d2bde715255c826923f5885594f31fd05f59289238b2f6757bf479828fedd466",
+    "sha256_reconstruido_anterior": "a73c3e5f81c5b3abb5bfe3e7c723bfd22e88625cd8da4b2d5f25561ff2e04f84",
+    "titulo": "A contagem das bolinhas e a área",
+    "original": "DEB-05"
+  },
+  {
+    "codigo": "HDF-31",
+    "arquivo": "HDF-31_DEB-06_ONDE_ENTRA_REALMENTE_HAUSDORFF.png",
+    "municipio": "Ponta de Pedras",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restauradas as fórmulas, as quatro etapas e a síntese da exploração empírica.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "faffbbba4f11607290d9f86428cde11bbf3a2cbd2876ceecbe6cd47d578f6dc4",
+    "sha256_original": "65af66e079296ec53b9aa05ce269567c9db0190cba29d4c03d403cac9787202b",
+    "sha256_reconstruido_anterior": "6701f3ab5d5bce42b27249a2d8f3cfdfc539bbf836afd4e569f61543b3b26612",
+    "titulo": "Onde entra realmente Hausdorff?",
+    "original": "DEB-06"
+  },
+  {
+    "codigo": "HDF-32",
+    "arquivo": "HDF-32_DEB-07_E_QUANDO_GIRAMOS_A_FIGURA.png",
+    "municipio": "Ponta de Pedras",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restaurada a figura oblíqua original e sua comparação sob rotação; removida a troca por triângulo retângulo.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "3a2c5742b0f91b4daaff958fac075807e1d2ad230770b5ce61cfe83f849e7013",
+    "sha256_original": "1623cc4462b776f521e17e146dd118a138a617c78ac36c7f368ced08269949f6",
+    "sha256_reconstruido_anterior": "565bde188d9678716b0ee4a3c94c61c2a628c4a0b3ca74ea19f28f967511ef3e",
+    "titulo": "E quando giramos a figura?",
+    "original": "DEB-07"
+  },
+  {
+    "codigo": "HDF-33",
+    "arquivo": "HDF-33_DEB-08_QUANDO_A_GEOMETRIA_ENCONTRA_OS_FRACTAIS.png",
+    "municipio": "Ponta de Pedras",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restauradas as iterações originais de Koch e Sierpinski e os esquemas de malha.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "313f346c1da4985082b0ce3deda1df2f00a89c05f0b044b09e2b5856c77327b8",
+    "sha256_original": "df5a31f3274417bd0ffd4031ab978d12b2d73d00da0fdd06ba49e4919a5d1ac6",
+    "sha256_reconstruido_anterior": "fbdd92bcc9217b5f3becbe1091a214b1271faac20da288aa0d4d5ac73be2c1aa",
+    "titulo": "Quando a geometria encontra os fractais",
+    "original": "DEB-08"
+  },
+  {
+    "codigo": "HDF-34",
+    "arquivo": "HDF-34_DEB-09_O_QUE_O_METODO_GANHA_E_O_QUE_CUSTA.png",
+    "municipio": "Ponta de Pedras",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restaurada a expressão original do limite e ínfimo, sem substituir por outra formulação.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "7480f3b24a1e8df29563704a408ee624f8df6fd24c78cc820a5fc57b4106f704",
+    "sha256_original": "b979da43969b02acfc864c3fd00448cbae111cd437ebde726048ad2c4dd3986d",
+    "sha256_reconstruido_anterior": "809434b6faf3cf263db228ff556289a8407785413aee851dc0bbea6a3290f934",
+    "titulo": "O que o método ganha e o que custa?",
+    "original": "DEB-09"
+  },
+  {
+    "codigo": "HDF-35",
+    "arquivo": "HDF-35_DEB-10_O_VEREDITO_FICA_COM_A_MATEMATICA.png",
+    "municipio": "Ponta de Pedras",
+    "intervencao": "restauração de conteúdo original",
+    "observacao": "Restauradas as sínteses e a seção O que esta etapa mostra?, omitida na geração.",
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "sha256": "9ef9194a1403e473d5d1448b71238eeeac5a5950d34e973103be5045018b7042",
+    "sha256_original": "a9db3a66547669840a15cb8f90d9adb1fbd6445a0ad8ddd2d9148d0b1fda552a",
+    "sha256_reconstruido_anterior": "cf1c4386edf913227821df2e47d550eca4184e7fb308084454351aa2ebe93fe0",
+    "titulo": "O veredito fica com a Matemática",
+    "original": "DEB-10"
+  }
+]

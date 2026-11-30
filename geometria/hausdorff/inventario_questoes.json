@@ -1,0 +1,702 @@
+[
+  {
+    "code": "GB-00",
+    "title": "O método das bolinhas",
+    "obj": "Introduzir a ideia de cobertura.",
+    "alert": "Uma figura só está coberta quando todos os seus pontos pertencem à união dos discos.",
+    "qa": [
+      [
+        "Nove discos deixam um canto descoberto. É cobertura?",
+        "Não. Um ponto fora da união dos discos invalida a cobertura."
+      ],
+      [
+        "Calcule a soma das áreas de oito discos de raio 1.",
+        "Cada disco tem área π. O custo é 8π≈25,13 u²; não é necessariamente a área da figura, pois há sobreposições."
+      ],
+      [
+        "O raio cai para 1/2 e o número de discos sobe de 8 para 30. Compare os custos.",
+        "Inicial: 8π≈25,13; final: 30π/4=7,5π≈23,56. A segunda soma é menor; é preciso verificar que ambas cobrem a região."
+      ]
+    ]
+  },
+  {
+    "code": "GB-01",
+    "title": "Como medir uma figura sem usar fórmulas?",
+    "obj": "Distinguir área e custo de cobertura.",
+    "alert": "A soma dos discos é apenas limite superior quando a cobertura é válida.",
+    "qa": [
+      [
+        "Uma região está coberta por 12 discos de raio 1/2. Qual limite superior da área?",
+        "Área(E)≤12·π(1/2)²=3π≈9,42 u²."
+      ],
+      [
+        "Por que o valor 3π não precisa ser a área da região?",
+        "Há pontos fora da região cobertos por discos e sobreposições que entram repetidas vezes na soma."
+      ],
+      [
+        "Uma cobertura usa discos de raios 1/2, 1/4 e 1/4. Ache o custo.",
+        "π(1/4+1/16+1/16)=3π/8≈1,18 u². Se a cobertura é válida, área(E) não excede esse valor."
+      ]
+    ]
+  },
+  {
+    "code": "GB-02",
+    "title": "A invasão das bolinhas",
+    "obj": "Reconhecer sobreposição e transbordamento.",
+    "alert": "Discos com centros dentro da figura não garantem cobertura da borda.",
+    "qa": [
+      [
+        "Um disco pode ultrapassar a fronteira da figura?",
+        "Sim. O critério é cobrir todos os pontos da figura, não ficar totalmente dentro dela."
+      ],
+      [
+        "Dois discos de raio 1 têm centros separados por 1. Eles se sobrepõem?",
+        "Sim: 1 é menor que a soma dos raios, 2; as regiões têm interseção de área positiva."
+      ],
+      [
+        "Por que manter apenas discos contidos inteiramente na figura pode falhar?",
+        "Pontos da borda podem ficar descobertos. Cobertura por discos contidos é diferente de cobertura da região toda."
+      ]
+    ]
+  },
+  {
+    "code": "GB-03",
+    "title": "Bolinhas grandes ou pequenas?",
+    "obj": "Comparar o custo de coberturas em escalas diversas.",
+    "alert": "Mais discos não significa automaticamente melhor aproximação.",
+    "qa": [
+      [
+        "O raio de um disco é reduzido à metade. Qual o fator da área?",
+        "π(r/2)²=πr²/4: um quarto da área original."
+      ],
+      [
+        "Compare dez discos de raio 1 com 36 discos de raio 1/2.",
+        "Custos: 10π e 36π/4=9π. O segundo é 10% menor, se ambos forem coberturas válidas."
+      ],
+      [
+        "Explique por que discos iguais refinados não recuperam necessariamente a área.",
+        "Mesmo pequenos, discos iguais se sobrepõem ao cobrir o plano. A densidade mínima plana assintótica é 2π/√27≈1,2092, maior que 1."
+      ]
+    ]
+  },
+  {
+    "code": "GB-04",
+    "title": "Quando as bolinhas encolhem",
+    "obj": "Interpretar sequências e limites.",
+    "alert": "Poucos resultados não demonstram convergência.",
+    "qa": [
+      [
+        "Reduza r de 0,4 para 0,2. O que acontece com πr²?",
+        "A área de cada disco é multiplicada por (0,2/0,4)²=1/4."
+      ],
+      [
+        "Custos 34, 31, 30 provam limite igual a 24?",
+        "Não. Três valores não determinam o limite, e ainda é necessário verificar a regra e a validade das coberturas."
+      ],
+      [
+        "Por que usar discos de tamanhos diferentes é interessante?",
+        "Discos grandes podem tratar regiões amplas e discos pequenos, detalhes finos; a flexibilidade das coberturas é parte da definição geral de Hausdorff."
+      ]
+    ]
+  },
+  {
+    "code": "GB-05",
+    "title": "O retângulo entra em cena",
+    "obj": "Calcular a área exata e preparar a comparação.",
+    "alert": "Não confundir fórmula geométrica com custo de discos.",
+    "qa": [
+      [
+        "Área do retângulo 6×4?",
+        "A=6×4=24 u²."
+      ],
+      [
+        "Área do retângulo 3×8?",
+        "3×8=24 u², apesar da forma diferente."
+      ],
+      [
+        "Uma cobertura válida do retângulo 6×4 teria soma de áreas 23?",
+        "Impossível, pois área(E)≤soma das áreas dos discos. Como 24>23, haveria erro na cobertura ou no cálculo."
+      ]
+    ]
+  },
+  {
+    "code": "GB-06",
+    "title": "A primeira cobertura",
+    "obj": "Comparar partição por quadrados e cobertura por discos.",
+    "alert": "Figura ilustrativa não garante cobertura sem inspeção.",
+    "qa": [
+      [
+        "Quantos quadrados unitários cobrem o retângulo 6×4 exatamente?",
+        "6 colunas por 4 linhas: 24 quadrados de área 1, portanto área 24."
+      ],
+      [
+        "Qual o custo de 12 discos de raio 1?",
+        "12π≈37,70 u². A soma é maior que 24; o número não demonstra que os 12 discos cobrem o retângulo."
+      ],
+      [
+        "Por que quadradinhos alinhados e discos podem produzir somas diferentes?",
+        "Os quadrados formam uma partição sem sobreposição interna; discos podem se sobrepor e exceder a fronteira."
+      ]
+    ]
+  },
+  {
+    "code": "GB-07",
+    "title": "As bolinhas começam a encolher",
+    "obj": "Comparar Nπr² antes de interpretar dados.",
+    "alert": "É preciso registrar N e r em conjunto.",
+    "qa": [
+      [
+        "Se a área de cada disco cai para 1/4, qual multiplicação de N preserva o custo?",
+        "Multiplicar N por 4: 4N·(πr²/4)=Nπr²."
+      ],
+      [
+        "Compare os custos de 16 discos de raio 1 e 55 de raio 1/2.",
+        "16π≈50,27; 55π/4≈43,20. A segunda soma cai, mas ainda excede 24."
+      ],
+      [
+        "Qual é o papel da borda nas estimativas?",
+        "Discos grandes podem cobrir grande parte do exterior; o refinamento reduz a sobra de borda, mas não elimina necessariamente a sobreposição interna de discos iguais."
+      ]
+    ]
+  },
+  {
+    "code": "GB-08",
+    "title": "Contar para descobrir",
+    "obj": "Ler e calcular a tabela revisada do documento.",
+    "alert": "A tabela revisada difere da arte histórica GB-08.",
+    "qa": [
+      [
+        "Calcule o custo para r=1 e N=16.",
+        "Nπr²=16π≈50,27 u²."
+      ],
+      [
+        "Calcule o custo para r=1/2 e N=55 e a razão por 24.",
+        "55π/4≈43,20; razão ≈43,20/24=1,800."
+      ],
+      [
+        "Para r=1/4 e N=180, calcule custo e razão por 24.",
+        "180π/16=11,25π≈35,34; razão ≈1,473. São dados de uma cobertura, não uma prova de minimalidade."
+      ]
+    ]
+  },
+  {
+    "code": "GB-09",
+    "title": "O que os números revelam",
+    "obj": "Separar comportamento experimental de teorema.",
+    "alert": "Discos congruentes não têm custo assintótico igual à área.",
+    "qa": [
+      [
+        "Os custos 50,27; 43,20; 35,34; 32,10 crescem ou decrescem?",
+        "Decrescem; todos permanecem maiores que a área exata 24."
+      ],
+      [
+        "Calcule 24×2π/√27.",
+        "2π/√27≈1,2092, portanto o valor é ≈29,02 u²."
+      ],
+      [
+        "Por que 29,02 não é a área do retângulo?",
+        "É o custo assintótico mínimo de discos congruentes em escala pequena; a área geométrica permanece 24."
+      ]
+    ]
+  },
+  {
+    "code": "GB-10",
+    "title": "A descoberta da área: 24 unidades quadradas",
+    "obj": "Demonstrar área por decomposição.",
+    "alert": "O argumento exato é pela partição, não por discos iguais.",
+    "qa": [
+      [
+        "Quantos quadrados unitários há em 6 linhas de 4?",
+        "6×4=24 u²."
+      ],
+      [
+        "Área de um retângulo 2,5×4?",
+        "2,5×4=10 u²."
+      ],
+      [
+        "Por que uma soma de discos 32,10 não altera o valor exato?",
+        "Porque a área 24 é obtida por partição/fórmula; a soma dos discos conta sobreposições e partes exteriores."
+      ]
+    ]
+  },
+  {
+    "code": "GB-11",
+    "title": "Por que base × altura?",
+    "obj": "Explicar contagens organizadas.",
+    "alert": "A multiplicação pode ser justificada por subdivisão.",
+    "qa": [
+      [
+        "Quantos quadrados há em 4 fileiras de 6?",
+        "4×6=24."
+      ],
+      [
+        "Conte o mesmo retângulo por colunas.",
+        "6 colunas de 4: 6×4=24, mostrando comutatividade."
+      ],
+      [
+        "Justifique área do retângulo 3/2×2 usando quadrados de lado 1/2.",
+        "São 3 colunas e 4 linhas, 12 células de área 1/4; área total 12/4=3=(3/2)·2."
+      ]
+    ]
+  },
+  {
+    "code": "GB-12",
+    "title": "Retângulos diferentes, mesma área",
+    "obj": "Separar área e perímetro.",
+    "alert": "Igual área não exige perímetro igual.",
+    "qa": [
+      [
+        "Compare 6×4 e 8×3.",
+        "Ambos têm área 24 u²."
+      ],
+      [
+        "Área 24, base 12: qual altura?",
+        "24=12h, então h=2."
+      ],
+      [
+        "Compare perímetros 6×4 e 12×2.",
+        "2(6+4)=20; 2(12+2)=28. Mesma área, perímetros distintos."
+      ]
+    ]
+  },
+  {
+    "code": "GB-13",
+    "title": "O que acontece quando ampliamos?",
+    "obj": "Investigar mudanças de escala.",
+    "alert": "Duas dimensões dobradas quadruplicam área.",
+    "qa": [
+      [
+        "Qual a área de 12×4?",
+        "48 u²: dobrar só a base dobra a área do retângulo 6×4."
+      ],
+      [
+        "Qual a área de 12×8?",
+        "96 u²: dobrar ambas as dimensões quadruplica 24."
+      ],
+      [
+        "Escala 3/2 em todas as dimensões: nova área do 6×4?",
+        "Fator (3/2)²=9/4; área 24×9/4=54 u²."
+      ]
+    ]
+  },
+  {
+    "code": "GB-14",
+    "title": "O desafio do retângulo",
+    "obj": "Resolver dobradura por conservação de área.",
+    "alert": "Sem ponto de toque especificado, o problema inicial não tem solução única.",
+    "qa": [
+      [
+        "Qual a área de uma folha 20×15?",
+        "20×15=300 u²."
+      ],
+      [
+        "A região dobrada é um triângulo de catetos 17 e 10,2. Calcule a área.",
+        "(17×10,2)/2=86,7 u²."
+      ],
+      [
+        "Qual percentual da folha corresponde à região?",
+        "86,7/300=0,289, ou 28,9%. A dobra preserva área porque é uma isometria."
+      ]
+    ]
+  },
+  {
+    "code": "GB-15",
+    "title": "O quadrado entra em cena",
+    "obj": "Reconhecer quadrado e área.",
+    "alert": "Lado é unidade linear, área é quadrática.",
+    "qa": [
+      [
+        "Área do quadrado de lado 5?",
+        "5²=25 u²."
+      ],
+      [
+        "Perímetro 20: ache o lado e a área.",
+        "l=20/4=5; área=25 u²."
+      ],
+      [
+        "Área aumenta de 25 para 100: como muda o lado?",
+        "√25=5 e √100=10; lado dobra, área quadruplica."
+      ]
+    ]
+  },
+  {
+    "code": "GB-16",
+    "title": "A primeira cobertura do quadrado",
+    "obj": "Confrontar quadrícula exata e discos.",
+    "alert": "Soma das áreas suficiente não garante cobertura geométrica.",
+    "qa": [
+      [
+        "Quantos quadrados unitários formam um quadrado 5×5?",
+        "25 quadrados de área 1."
+      ],
+      [
+        "Nove discos de raio 1 têm soma maior que 25?",
+        "9π≈28,27, sim, mas isso não prova cobertura."
+      ],
+      [
+        "Por que 9π>25 não garante cobertura?",
+        "O posicionamento pode deixar lacunas. É necessário verificar ponto a ponto ou geometricamente que a união contém o quadrado."
+      ]
+    ]
+  },
+  {
+    "code": "GB-17",
+    "title": "As bolinhas encolhem novamente",
+    "obj": "Conferir os números corrigidos no documento.",
+    "alert": "Os discos descritos no texto são distintos dos antigos desenhos.",
+    "qa": [
+      [
+        "Custo de 6 discos de raio 1,55?",
+        "6π(1,55)²=14,415π≈45,29."
+      ],
+      [
+        "Custo de 16 discos de raio 0,90?",
+        "16π(0,90)²=12,96π≈40,72."
+      ],
+      [
+        "O que se conclui comparando com área 25?",
+        "As duas somas excedem 25; a segunda é menor, mas não é área exata nem garante cobertura ótima."
+      ]
+    ]
+  },
+  {
+    "code": "GB-18",
+    "title": "Contando as bolinhas",
+    "obj": "Interpretar tabela revisada.",
+    "alert": "Contagens no texto revisado não coincidem com ilustração antiga.",
+    "qa": [
+      [
+        "Custo para r=1, N=19?",
+        "19π≈59,69 u²."
+      ],
+      [
+        "Custo e razão por 25 para r=0,5, N=55?",
+        "55π/4≈43,20; 43,20/25≈1,728."
+      ],
+      [
+        "Custo para r=0,125, N=672?",
+        "672π/64=10,5π≈32,99; 32,99/25≈1,319."
+      ]
+    ]
+  },
+  {
+    "code": "GB-19",
+    "title": "Padrões numéricos revelam a geometria",
+    "obj": "Ler tendências de custo sem trocar medida.",
+    "alert": "Área do quadrado é 25, não limite de custo dos discos.",
+    "qa": [
+      [
+        "Ordene 2,388; 1,728; 1,461; 1,319.",
+        "Estão em ordem decrescente: o excesso cai nas coberturas estudadas."
+      ],
+      [
+        "Calcule 25×2π/√27.",
+        "≈30,23 u², custo assintótico congruente."
+      ],
+      [
+        "Por que a área real não é 30,23?",
+        "Área exata =5×5=25; 30,23 inclui redundâncias na cobertura por discos iguais."
+      ]
+    ]
+  },
+  {
+    "code": "GB-20",
+    "title": "A descoberta da área do quadrado",
+    "obj": "Formalizar A=l².",
+    "alert": "A fórmula geométrica independe de bolinhas.",
+    "qa": [
+      [
+        "Quadrado de lado 7: área?",
+        "7²=49 u²."
+      ],
+      [
+        "Quadrado de área 81: lado?",
+        "√81=9 unidades."
+      ],
+      [
+        "Quadrado de lado 2,5: área?",
+        "(2,5)²=6,25 u²."
+      ]
+    ]
+  },
+  {
+    "code": "GB-21",
+    "title": "Por que lado vezes lado?",
+    "obj": "Conectar multiplicação e partição.",
+    "alert": "Não confundir 5+5 com 5×5.",
+    "qa": [
+      [
+        "Quantas linhas e colunas há em um quadrado 5×5?",
+        "5 linhas de 5 células, ou 5 colunas de 5."
+      ],
+      [
+        "Escreva como soma repetida a área de lado 5.",
+        "5+5+5+5+5=25 u²."
+      ],
+      [
+        "Mostre (a+b)²=a²+2ab+b² por decomposição.",
+        "Um quadrado de lado a+b contém quadrados a² e b² e dois retângulos ab; somando, (a+b)²=a²+2ab+b²."
+      ]
+    ]
+  },
+  {
+    "code": "GB-22",
+    "title": "O quadrado cresce",
+    "obj": "Explorar diferenças de quadrados.",
+    "alert": "A diferença entre áreas consecutivas cresce.",
+    "qa": [
+      [
+        "Aumento de área do lado 5 para 6?",
+        "6²−5²=36−25=11."
+      ],
+      [
+        "Do lado 6 para 7?",
+        "7²−6²=49−36=13."
+      ],
+      [
+        "Generalize de n para n+1.",
+        "(n+1)²−n²=2n+1, sempre ímpar, correspondendo à faixa em L."
+      ]
+    ]
+  },
+  {
+    "code": "GB-23",
+    "title": "Quadrados dentro de quadrados",
+    "obj": "Calcular região entre duas figuras.",
+    "alert": "Subtrair áreas quando uma está contida na outra.",
+    "qa": [
+      [
+        "Qual área entre quadrados de lados 7 e 5?",
+        "7²−5²=49−25=24."
+      ],
+      [
+        "E para lados 10 e 6?",
+        "100−36=64."
+      ],
+      [
+        "Generalize para L>l.",
+        "Área da moldura =L²−l²=(L−l)(L+l)."
+      ]
+    ]
+  },
+  {
+    "code": "GB-24",
+    "title": "O desafio do quadrado",
+    "obj": "Investigação de quadrados inscritos por pontos médios.",
+    "alert": "Somar áreas aninhadas não é área da união.",
+    "qa": [
+      [
+        "Quadrado de lado 8: área?",
+        "8²=64."
+      ],
+      [
+        "Primeiro inscrito por pontos médios: área?",
+        "Quatro triângulos externos de base 4 e altura 4 têm 8 cada; 64−32=32."
+      ],
+      [
+        "Segundo inscrito e soma das três primeiras áreas?",
+        "Segundo: 32/2=16. Soma 64+32+16=112; união dos três permanece com área 64."
+      ]
+    ]
+  },
+  {
+    "code": "DEB-01",
+    "title": "Por que bolinhas se já temos quadradinhos?",
+    "obj": "Comparar instrumentos de medida honestamente.",
+    "alert": "Quadrículas também aproximam curvas e bordas oblíquas.",
+    "qa": [
+      [
+        "Vantagem dos quadrados unitários no retângulo alinhado 6×4?",
+        "Contagem exata de 24 unidades de área, sem sobreposições."
+      ],
+      [
+        "Por que discos são úteis em conjuntos irregulares?",
+        "A liberdade de posição e escala permite estudar coberturas gerais e introduz problemas de medida e dimensão."
+      ],
+      [
+        "É correto dizer que quadradinhos não medem curvas?",
+        "Não. Malhas refinadas e aproximações internas/externas permitem obter áreas rigorosas de muitas regiões curvas."
+      ]
+    ]
+  },
+  {
+    "code": "DEB-02",
+    "title": "Um quadrado dentro de outro",
+    "obj": "Estudar quadrados de vértices nos pontos médios.",
+    "alert": "O lado externo é √2 e a área 2.",
+    "qa": [
+      [
+        "Área do quadrado de lado √2?",
+        "(√2)²=2 u²."
+      ],
+      [
+        "Qual é o lado do inscrito nos pontos médios?",
+        "Distância entre pontos médios vizinhos: √[(√2/2)²+(√2/2)²]=1."
+      ],
+      [
+        "Quanto resta fora do inscrito?",
+        "Área 2−1=1 u²; quatro triângulos iguais de área 1/4."
+      ]
+    ]
+  },
+  {
+    "code": "DEB-03",
+    "title": "Quatro triângulos desafiam a quadrícula",
+    "obj": "Distinguir encaixe exato de medida por refinamento.",
+    "alert": "Não encaixar quadrados unitários não significa não medir.",
+    "qa": [
+      [
+        "Área de cada triângulo de canto no quadrado de lado √2?",
+        "Catetos √2/2: área (1/2)(√2/2)²=1/4."
+      ],
+      [
+        "Área das quatro regiões triangulares?",
+        "4×1/4=1 u²."
+      ],
+      [
+        "Por que quadrícula cada vez menor resolve a dificuldade das bordas?",
+        "Células interiores e exteriores delimitam a área; com refinamento de malha, a diferença pode tender a zero para a região poligonal."
+      ]
+    ]
+  },
+  {
+    "code": "DEB-04",
+    "title": "Quadradinhos contra bolinhas",
+    "obj": "Equilibrar instrumentos em situações distintas.",
+    "alert": "Não há exclusividade das bolinhas para curvas.",
+    "qa": [
+      [
+        "Qual método é mais imediato em retângulo 6×4 alinhado?",
+        "Quadrados unitários: 24 células e área 24."
+      ],
+      [
+        "Área de um círculo de raio 1?",
+        "πr²=π u², qualquer que seja o instrumento usado para aproximá-lo."
+      ],
+      [
+        "O que significa impor diâmetro máximo δ a uma cobertura?",
+        "Cada conjunto da cobertura deve ter diâmetro no máximo δ; isso controla a escala na construção da medida de Hausdorff."
+      ]
+    ]
+  },
+  {
+    "code": "DEB-05",
+    "title": "A contagem das bolinhas e a área",
+    "obj": "Distinguir soma, união e conjunto coberto.",
+    "alert": "Reduzir custo não torna a cobertura automaticamente ótima.",
+    "qa": [
+      [
+        "Uma região de área 1 é coberta com custo 1,8. Qual sua área?",
+        "Continua 1: o custo da cobertura não é a área do conjunto."
+      ],
+      [
+        "Uma segunda cobertura custa 1,4. Qual é preferível como limite superior?",
+        "A de 1,4, por ser menor, desde que cubra a mesma região."
+      ],
+      [
+        "Por que o menor de dois custos não define a medida de Hausdorff?",
+        "A definição otimiza sobre todas as coberturas admissíveis e toma limite quando a escala máxima δ tende a 0."
+      ]
+    ]
+  },
+  {
+    "code": "DEB-06",
+    "title": "Onde entra realmente Hausdorff?",
+    "obj": "Introduzir custo, ínfimo e limite.",
+    "alert": "Nπr² de discos congruentes não é a definição geral.",
+    "qa": [
+      [
+        "Diâmetro de um disco de raio r?",
+        "2r, a maior distância entre pontos do disco."
+      ],
+      [
+        "Diâmetros 1/2, 1/4, 1/4: some diâmetros e seus quadrados.",
+        "Soma dos diâmetros =1; soma de quadrados=1/4+1/16+1/16=3/8. Normalizações podem multiplicar essas quantidades."
+      ],
+      [
+        "O que fazem o ínfimo e o limite δ→0?",
+        "O ínfimo seleciona o menor custo possível entre todas as coberturas com peças pequenas. Ao impor δ cada vez menor, constrói-se a medida s-dimensional."
+      ]
+    ]
+  },
+  {
+    "code": "DEB-07",
+    "title": "E quando giramos a figura?",
+    "obj": "Verificar invariância por rotação.",
+    "alert": "Contagem em malha fixa pode depender da orientação.",
+    "qa": [
+      [
+        "Um quadrado de lado 2 gira 45°. Sua área muda?",
+        "Não. Área=4 u², preservada por isometria."
+      ],
+      [
+        "Por que muda o número de quadrículas tocadas após girar?",
+        "A fronteira cruza células diferentes da malha fixa; é um efeito da discretização."
+      ],
+      [
+        "Por que a medida de Hausdorff é invariante?",
+        "A rotação preserva diâmetros. Cada cobertura rotacionada conserva custo, bem como a inversa; ínfimos e limites são iguais."
+      ]
+    ]
+  },
+  {
+    "code": "DEB-08",
+    "title": "Quando a geometria encontra os fractais",
+    "obj": "Calcular dimensão de similaridade em exemplos clássicos.",
+    "alert": "A fórmula exige hipóteses de autossimilaridade adequadas.",
+    "qa": [
+      [
+        "Cantor: duas cópias de escala 1/3. Qual dimensão?",
+        "2(1/3)^d=1, assim d=ln2/ln3≈0,63093."
+      ],
+      [
+        "Koch: quatro cópias de escala 1/3. Qual dimensão?",
+        "4(1/3)^d=1, assim d=ln4/ln3≈1,26186."
+      ],
+      [
+        "Sierpinski: três cópias de escala 1/2. Qual dimensão?",
+        "3(1/2)^d=1, assim d=ln3/ln2≈1,58496."
+      ]
+    ]
+  },
+  {
+    "code": "DEB-09",
+    "title": "O que o método ganha e o que custa?",
+    "obj": "Avaliar pertinência e exigências conceituais.",
+    "alert": "Não substituir automaticamente os métodos escolares usuais.",
+    "qa": [
+      [
+        "Cite um ganho da linguagem de coberturas.",
+        "Permite discutir medidas e dimensões para conjuntos de formas complexas com uma estrutura conceitual geral."
+      ],
+      [
+        "Cite um custo didático da medida de Hausdorff.",
+        "Requer noções de ínfimo, limite e expoente que podem demandar mediação adicional."
+      ],
+      [
+        "Área de retângulo 3×7: qual instrumento escolher?",
+        "Base×altura=21 u² é mais simples e preciso; a cobertura pode ser usada para investigação, não é necessária ao cálculo."
+      ]
+    ]
+  },
+  {
+    "code": "DEB-10",
+    "title": "O veredito fica com a Matemática",
+    "obj": "Concluir o debate com critérios matemáticos.",
+    "alert": "Nenhum método tem superioridade absoluta por decreto.",
+    "qa": [
+      [
+        "Melhor forma de achar área de quadrado de lado 5?",
+        "A=l²=25 u², por partição/fórmula exata."
+      ],
+      [
+        "Como caracterizar dimensão do conjunto de Cantor?",
+        "d=ln2/ln3≈0,63093, que coincide com a dimensão de Hausdorff para o exemplo clássico."
+      ],
+      [
+        "Elabore síntese equilibrada de quadrados, discos e Hausdorff.",
+        "Quadrículas são práticas para figuras clássicas, discos tornam visível a ideia de cobertura, e Hausdorff oferece definição rigorosa por otimização e limites para conjuntos irregulares. Nenhum desenho isolado substitui demonstração."
+      ]
+    ]
+  }
+]
