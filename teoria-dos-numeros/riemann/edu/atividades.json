@@ -249,9 +249,10 @@
       "unidade": 5,
       "nivel": 4,
       "objetivo": "Relacionar zeros e contagem",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/23_ART-20.png"
+      "arte": "Artes/23_ART-20.png",
+      "url": "arena.html#art-20"
     },
     {
       "codigo": "ART-21",
@@ -259,9 +260,10 @@
       "unidade": 5,
       "nivel": 4,
       "objetivo": "Interpretar limites de erro",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/24_ART-21.png"
+      "arte": "Artes/24_ART-21.png",
+      "url": "arena.html#art-21"
     },
     {
       "codigo": "ART-22",
@@ -269,9 +271,10 @@
       "unidade": 5,
       "nivel": 2,
       "objetivo": "Encontrar contraexemplos",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/25_ART-22.png"
+      "arte": "Artes/25_ART-22.png",
+      "url": "arena.html#art-22"
     },
     {
       "codigo": "ART-23",
@@ -279,9 +282,10 @@
       "unidade": 6,
       "nivel": 4,
       "objetivo": "Investigar fontes datadas",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "mediacao",
-      "arte": "Artes/26_ART-23.png"
+      "arte": "Artes/26_ART-23.png",
+      "url": "arena.html#art-23"
     },
     {
       "codigo": "ART-24",
@@ -289,9 +293,10 @@
       "unidade": 6,
       "nivel": 4,
       "objetivo": "Distinguir prova e formalização",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "mediacao",
-      "arte": "Artes/27_ART-24.png"
+      "arte": "Artes/27_ART-24.png",
+      "url": "arena.html#art-24"
     },
     {
       "codigo": "ART-25",
@@ -299,9 +304,10 @@
       "unidade": 6,
       "nivel": 2,
       "objetivo": "Sintetizar a coleção",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/28_ART-25.png"
+      "arte": "Artes/28_ART-25.png",
+      "url": "arena.html#art-25"
     },
     {
       "codigo": "ART-25A",
@@ -309,9 +315,10 @@
       "unidade": 6,
       "nivel": 1,
       "objetivo": "Comunicar matemática",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "mediacao",
-      "arte": "Artes/29_ART-25A.png"
+      "arte": "Artes/29_ART-25A.png",
+      "url": "arena.html#art-25a"
     }
   ]
 }
