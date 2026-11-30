@@ -117,9 +117,10 @@
       "unidade": 3,
       "nivel": 3,
       "objetivo": "Relacionar fatoração e produto",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/11_ART-10.png"
+      "arte": "Artes/11_ART-10.png",
+      "url": "arena.html#art-10"
     },
     {
       "codigo": "ART-11",
@@ -127,9 +128,10 @@
       "unidade": 3,
       "nivel": 3,
       "objetivo": "Investigar convergência",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/12_ART-11.png"
+      "arte": "Artes/12_ART-11.png",
+      "url": "arena.html#art-11"
     },
     {
       "codigo": "ART-11A",
@@ -137,9 +139,10 @@
       "unidade": 3,
       "nivel": 3,
       "objetivo": "Investigar Basileia",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/13_ART-11A.png"
+      "arte": "Artes/13_ART-11A.png",
+      "url": "arena.html#art-11a"
     },
     {
       "codigo": "ART-12",
@@ -147,9 +150,10 @@
       "unidade": 3,
       "nivel": 3,
       "objetivo": "Comparar soma e produto",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/14_ART-12.png"
+      "arte": "Artes/14_ART-12.png",
+      "url": "arena.html#art-12"
     },
     {
       "codigo": "ART-12A",
@@ -157,9 +161,10 @@
       "unidade": 3,
       "nivel": 3,
       "objetivo": "Justificar o produto de Euler",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/15_ART-12A.png"
+      "arte": "Artes/15_ART-12A.png",
+      "url": "arena.html#art-12a"
     },
     {
       "codigo": "ART-13",
