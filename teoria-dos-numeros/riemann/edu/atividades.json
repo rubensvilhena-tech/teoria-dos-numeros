@@ -18,9 +18,10 @@
       "unidade": 1,
       "nivel": 1,
       "objetivo": "Fatorar em primos",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/02_ART-02.png"
+      "arte": "Artes/02_ART-02.png",
+      "url": "arena.html#art-02"
     },
     {
       "codigo": "ART-03",
@@ -28,9 +29,10 @@
       "unidade": 1,
       "nivel": 1,
       "objetivo": "Reconhecer primos",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/03_ART-03.png"
+      "arte": "Artes/03_ART-03.png",
+      "url": "arena.html#art-03"
     },
     {
       "codigo": "ART-04",
@@ -38,9 +40,10 @@
       "unidade": 1,
       "nivel": 1,
       "objetivo": "Argumentar sobre infinitude",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/04_ART-04.png"
+      "arte": "Artes/04_ART-04.png",
+      "url": "arena.html#art-04"
     },
     {
       "codigo": "ART-05",
@@ -48,9 +51,10 @@
       "unidade": 1,
       "nivel": 2,
       "objetivo": "Reconstruir a prova de Euclides",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/05_ART-05.png"
+      "arte": "Artes/05_ART-05.png",
+      "url": "arena.html#art-05"
     },
     {
       "codigo": "ART-05A",
@@ -58,9 +62,10 @@
       "unidade": 1,
       "nivel": 2,
       "objetivo": "Aplicar o critério do piso da raiz",
-      "status": "planejado",
+      "status": "implementado",
       "tipo": "atividade",
-      "arte": "Artes/06_ART-05A.png"
+      "arte": "Artes/06_ART-05A.png",
+      "url": "arena.html#art-05a"
     },
     {
       "codigo": "ART-06",
