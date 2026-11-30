@@ -1,5 +1,7 @@
 name: ART-EDU-09 Python
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [art-edu-ambiente]
   workflow_dispatch:
