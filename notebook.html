@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lupa nos Dados — Portal Científico UEPA | Prof. Dr. Rubens Vilhena Fonseca</title>
+  <title>Lupa nos Dados — Núcleo de Estatística · UEPA | Prof. Dr. Rubens Vilhena Fonseca | Biblioteca Digital de Matemática</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -656,7 +656,7 @@
     </div>
 
     <div class="header-controls">
-<a class="portal-control" id="portal-home" href="index.html">← Portal</a><button class="portal-control" id="notebook-theme" type="button">☀ / ☾</button>
+<a class="portal-control" id="portal-home" href="estatistica.html">← Estatística</a><a class="portal-control" href="index.html">BDM</a><button class="portal-control" id="notebook-theme" type="button">☀ / ☾</button>
       <div class="lang-switcher" role="group" aria-label="Idioma / Language">
         <button class="lang-btn active" data-lang="pt" onclick="setLanguage('pt')">PT</button>
         <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
@@ -723,7 +723,7 @@
 
 <footer class="copyright-footer">
   <div id="ui-footer-text"></div>
-</footer>
+<p><a href="index.html">Biblioteca Digital de Matemática</a> · Núcleo de Estatística</p></footer>
 
 <!-- Bottom System Tray -->
 <div class="status-tray">
@@ -2169,7 +2169,7 @@ ${renderExerciseList(M.m3.exercises, 'm3')}
     </section>
   `;
 
-  document.getElementById('portal-home').textContent=({pt:'← Portal',en:'← Home',es:'← Inicio'})[currentLang];
+  document.getElementById('portal-home').textContent=({pt:'← Estatística',en:'← Statistics',es:'← Estadística'})[currentLang];
   document.getElementById('notebook-theme').setAttribute('aria-label',({pt:'Alternar tema',en:'Toggle theme',es:'Cambiar tema'})[currentLang]);
   document.getElementById('code-python').textContent = CODE_SNIPPETS.python;
   document.getElementById('code-wolfram').textContent = CODE_SNIPPETS.wolfram;

@@ -1,0 +1,17 @@
+/* BDM-05: shared layout for future thematic nuclei. */
+.bdm-subpage .nucleus-hero{border-top:4px solid var(--accent)}
+.bdm-subpage .nucleus-hero svg{stroke:var(--accent);width:54px;height:54px;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+.bdm-subpage .nucleus-hero .eyebrow,.bdm-subpage .section-head .eyebrow{color:var(--accent)}
+.bdm-trail{font-size:.9rem;color:var(--muted);margin:0 0 18px}
+.bdm-trail ol{display:flex;flex-wrap:wrap;list-style:none;padding:0;margin:0;gap:6px 10px}
+.bdm-trail li+li:before{content:"/";margin-right:10px}
+.bdm-trail a{text-decoration:underline;text-underline-offset:3px}
+.bdm-trail [aria-current=page]{color:var(--ink)}
+.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.topic{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:18px}
+.topic h3{font-size:1.05rem;line-height:1.35;margin:0;overflow-wrap:anywhere}
+.empty-collection{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--surface)}
+.empty-collection h3{margin:0;font-size:1.25rem;color:var(--accent)}
+.empty-collection p{color:var(--muted);max-width:70ch}
+.empty-collection a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:560px){.topic-grid{grid-template-columns:1fr}.empty-collection{padding:16px}}
