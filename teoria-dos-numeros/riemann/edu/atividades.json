@@ -1,0 +1,296 @@
+{
+  "versao": 1,
+  "fonte": "Manual de Respostas ART e manifesto oficial; classificação pedagógica ART-EDU-01",
+  "entradas": [
+    {
+      "codigo": "ART-01",
+      "titulo": "Capa oficial",
+      "unidade": 0,
+      "nivel": 1,
+      "objetivo": "Apresentar a coleção",
+      "status": "planejado",
+      "tipo": "abertura",
+      "arte": "Artes/01_ART-01R.png"
+    },
+    {
+      "codigo": "ART-02",
+      "titulo": "Os ingredientes secretos dos números",
+      "unidade": 1,
+      "nivel": 1,
+      "objetivo": "Fatorar em primos",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/02_ART-02.png"
+    },
+    {
+      "codigo": "ART-03",
+      "titulo": "Afinal, quem são os números primos?",
+      "unidade": 1,
+      "nivel": 1,
+      "objetivo": "Reconhecer primos",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/03_ART-03.png"
+    },
+    {
+      "codigo": "ART-04",
+      "titulo": "Existe um último número primo?",
+      "unidade": 1,
+      "nivel": 1,
+      "objetivo": "Argumentar sobre infinitude",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/04_ART-04.png"
+    },
+    {
+      "codigo": "ART-05",
+      "titulo": "A ideia genial de Euclides",
+      "unidade": 1,
+      "nivel": 2,
+      "objetivo": "Reconstruir a prova de Euclides",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/05_ART-05.png"
+    },
+    {
+      "codigo": "ART-05A",
+      "titulo": "Como descobrir se um número é primo?",
+      "unidade": 1,
+      "nivel": 2,
+      "objetivo": "Aplicar o critério do piso da raiz",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/06_ART-05A.png"
+    },
+    {
+      "codigo": "ART-06",
+      "titulo": "A dança imprevisível dos primos",
+      "unidade": 2,
+      "nivel": 1,
+      "objetivo": "Calcular espaçamentos",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/07_ART-06.png"
+    },
+    {
+      "codigo": "ART-07",
+      "titulo": "O contador de números primos",
+      "unidade": 2,
+      "nivel": 2,
+      "objetivo": "Construir a função contadora",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/08_ART-07.png"
+    },
+    {
+      "codigo": "ART-08",
+      "titulo": "Os primos estão ficando raros?",
+      "unidade": 2,
+      "nivel": 2,
+      "objetivo": "Distinguir infinitude de densidade",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/09_ART-08RF.png"
+    },
+    {
+      "codigo": "ART-09",
+      "titulo": "Podemos prever quantos primos existem?",
+      "unidade": 2,
+      "nivel": 2,
+      "objetivo": "Interpretar estimativas",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/10_ART-09RFF.png"
+    },
+    {
+      "codigo": "ART-10",
+      "titulo": "A descoberta surpreendente de Euler",
+      "unidade": 3,
+      "nivel": 3,
+      "objetivo": "Relacionar fatoração e produto",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/11_ART-10.png"
+    },
+    {
+      "codigo": "ART-11",
+      "titulo": "A misteriosa função zeta",
+      "unidade": 3,
+      "nivel": 3,
+      "objetivo": "Investigar convergência",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/12_ART-11.png"
+    },
+    {
+      "codigo": "ART-11A",
+      "titulo": "O problema de Basileia",
+      "unidade": 3,
+      "nivel": 3,
+      "objetivo": "Investigar Basileia",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/13_ART-11A.png"
+    },
+    {
+      "codigo": "ART-12",
+      "titulo": "O segredo que Euler encontrou",
+      "unidade": 3,
+      "nivel": 3,
+      "objetivo": "Comparar soma e produto",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/14_ART-12.png"
+    },
+    {
+      "codigo": "ART-12A",
+      "titulo": "Por que o produto de Euler funciona?",
+      "unidade": 3,
+      "nivel": 3,
+      "objetivo": "Justificar o produto de Euler",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/15_ART-12A.png"
+    },
+    {
+      "codigo": "ART-13",
+      "titulo": "Um jovem chamado Bernhard Riemann",
+      "unidade": 4,
+      "nivel": 2,
+      "objetivo": "Contextualizar Riemann",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/16_ART-13.png"
+    },
+    {
+      "codigo": "ART-14",
+      "titulo": "Os números também podem navegar em duas direções",
+      "unidade": 4,
+      "nivel": 2,
+      "objetivo": "Representar complexos",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/17_ART-14.png"
+    },
+    {
+      "codigo": "ART-15",
+      "titulo": "Quando uma função desaparece",
+      "unidade": 4,
+      "nivel": 2,
+      "objetivo": "Interpretar zeros de funções",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/18_ART-15.png"
+    },
+    {
+      "codigo": "ART-16",
+      "titulo": "Os zeros triviais e os zeros misteriosos",
+      "unidade": 4,
+      "nivel": 3,
+      "objetivo": "Classificar zeros da zeta",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/19_ART-16.png"
+    },
+    {
+      "codigo": "ART-17",
+      "titulo": "A faixa crítica",
+      "unidade": 4,
+      "nivel": 3,
+      "objetivo": "Localizar a faixa crítica",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/20_ART-17.png"
+    },
+    {
+      "codigo": "ART-18",
+      "titulo": "A linha que intrigou gerações",
+      "unidade": 4,
+      "nivel": 3,
+      "objetivo": "Distinguir evidência e prova",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/21_ART-18.png"
+    },
+    {
+      "codigo": "ART-19",
+      "titulo": "Finalmente, a Hipótese de Riemann",
+      "unidade": 4,
+      "nivel": 3,
+      "objetivo": "Interpretar a hipótese",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/22_ART-19.png"
+    },
+    {
+      "codigo": "ART-20",
+      "titulo": "A canoa e as margens dos primos",
+      "unidade": 5,
+      "nivel": 4,
+      "objetivo": "Relacionar zeros e contagem",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/23_ART-20.png"
+    },
+    {
+      "codigo": "ART-21",
+      "titulo": "O que Riemann nos permite saber?",
+      "unidade": 5,
+      "nivel": 4,
+      "objetivo": "Interpretar limites de erro",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/24_ART-21.png"
+    },
+    {
+      "codigo": "ART-22",
+      "titulo": "Verificar exemplos não é demonstrar",
+      "unidade": 5,
+      "nivel": 2,
+      "objetivo": "Encontrar contraexemplos",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/25_ART-22.png"
+    },
+    {
+      "codigo": "ART-23",
+      "titulo": "Novembro de 2026: uma notícia extraordinária",
+      "unidade": 6,
+      "nivel": 4,
+      "objetivo": "Investigar fontes datadas",
+      "status": "planejado",
+      "tipo": "mediacao",
+      "arte": "Artes/26_ART-23.png"
+    },
+    {
+      "codigo": "ART-24",
+      "titulo": "Demonstrar, verificar, compreender",
+      "unidade": 6,
+      "nivel": 4,
+      "objetivo": "Distinguir prova e formalização",
+      "status": "planejado",
+      "tipo": "mediacao",
+      "arte": "Artes/27_ART-24.png"
+    },
+    {
+      "codigo": "ART-25",
+      "titulo": "Entre açaí, tacacá e números primos",
+      "unidade": 6,
+      "nivel": 2,
+      "objetivo": "Sintetizar a coleção",
+      "status": "planejado",
+      "tipo": "atividade",
+      "arte": "Artes/28_ART-25.png"
+    },
+    {
+      "codigo": "ART-25A",
+      "titulo": "O grande final",
+      "unidade": 6,
+      "nivel": 1,
+      "objetivo": "Comunicar matemática",
+      "status": "planejado",
+      "tipo": "mediacao",
+      "arte": "Artes/29_ART-25A.png"
+    }
+  ]
+}
