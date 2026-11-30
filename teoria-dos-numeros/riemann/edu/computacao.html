@@ -1,1 +1,199 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Ambiente de Investigação Matemática ART-EDU, coleção de Riemann com Açaí e Tacacá."><title>Laboratórios Computacionais | ART-EDU | Biblioteca Digital de Matemática</title><link rel="stylesheet" href="../../../assets/bdm.css"><link rel="stylesheet" href="assets/edu.css"></head><body class="edu"><a class="skip" href="#main">Ir ao conteúdo</a><header class="top"><a class="brand" href="../../../index.html">BDM <span>Biblioteca Digital de Matemática</span></a><nav aria-label="Navegação institucional"><a href="../../index.html">Teoria dos Números</a><a href="../index.html">Leitor digital ART</a><a href="index.html">ART-EDU</a></nav></header><main id="main"><nav class="trail" aria-label="Localização"><a href="index.html">ART-EDU</a> / <span aria-current="page">Laboratórios Computacionais</span></nav><section class="edu-panel"><p class="eyebrow">ART-EDU · EM PREPARAÇÃO</p><h1>Laboratórios Computacionais</h1><p>Python e Wolfram Language.</p><p>Esta página apresenta a estrutura do ambiente. As atividades e materiais ainda serão implementados e homologados; não estão disponíveis para avaliação.</p><a href="index.html">← Voltar ao ambiente ART-EDU</a></section></main><footer><a href="../../../index.html">Biblioteca Digital de Matemática</a><p>Prof. Dr. Rubens Vilhena Fonseca · UEPA</p></footer></body></html>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Ambiente de Investigação Matemática ART-EDU, coleção de Riemann com Açaí e Tacacá."><title>Laboratórios Computacionais | ART-EDU | Biblioteca Digital de Matemática</title><link rel="stylesheet" href="../../../assets/bdm.css"><link rel="stylesheet" href="assets/edu.css"><script defer src="assets/computacao.js"></script></head><body class="edu"><a class="skip" href="#main">Ir ao conteúdo</a><header class="top"><a class="brand" href="../../../index.html">BDM <span>Biblioteca Digital de Matemática</span></a><nav aria-label="Navegação institucional"><a href="../../index.html">Teoria dos Números</a><a href="../index.html">Leitor digital ART</a><a href="index.html">ART-EDU</a></nav></header><main id="main"><nav class="trail" aria-label="Localização"><a href="index.html">ART-EDU</a> / <span aria-current="page">Laboratórios Computacionais</span></nav><section class="edu-panel"><p class="eyebrow">ART-EDU · 12 EXPERIMENTOS EM DUAS LINGUAGENS</p><h1>Laboratórios Computacionais</h1><p>Python e Wolfram Language.</p><p><p>Execute os programas com os parâmetros originais antes de modificá-los. Os testes assert em Python e as expressões booleanas Wolfram referem-se aos valores de referência originais. Para os desafios, adapte também os testes.</p><p><a href="https://colab.research.google.com/github/rubensvilhena-tech/teoria-dos-numeros/blob/art-edu-ambiente/teoria-dos-numeros/riemann/edu/python/ART-EDU.ipynb">Abrir notebook no Google Colab</a> · <a download href="python/ART-EDU.ipynb">Baixar notebook</a> · <a download href="python/laboratorios.py">Pacote Python</a> · <a download href="wolfram/laboratorios.wl">Pacote Wolfram</a></p><p><a href="https://www.wolframcloud.com/">Abrir Wolfram Cloud</a>: crie um notebook e cole o código de um laboratório. A execução pode exigir conta. Não há execução remota automática nesta página.</p><p>Python: biblioteca padrão; matplotlib e mpmath opcionais. Wolfram: requer kernel Wolfram Language; códigos revisados, execução não confirmada.</p><p id="copy-status" role="status"></p></p><a href="index.html">← Voltar ao ambiente ART-EDU</a></section><nav class="edu-grid" aria-label="Sumário computacional"><a class="edu-card" href="#comp-01">LAB-ART-01 · Crivo de Eratóstenes</a><a class="edu-card" href="#comp-02">LAB-ART-02 · Teste de primalidade</a><a class="edu-card" href="#comp-03">LAB-ART-03 · Construção de Euclides</a><a class="edu-card" href="#comp-04">LAB-ART-04 · Espaçamentos entre primos</a><a class="edu-card" href="#comp-05">LAB-ART-05 · Função contadora de primos</a><a class="edu-card" href="#comp-06">LAB-ART-06 · Densidade e estimativas</a><a class="edu-card" href="#comp-07">LAB-ART-07 · Convergência de séries</a><a class="edu-card" href="#comp-08">LAB-ART-08 · Problema de Basileia</a><a class="edu-card" href="#comp-09">LAB-ART-09 · Produto de Euler</a><a class="edu-card" href="#comp-10">LAB-ART-10 · Plano complexo e zeros da zeta</a><a class="edu-card" href="#comp-11">LAB-ART-11 · Controle do erro</a><a class="edu-card" href="#comp-12">LAB-ART-12 · Contraexemplos matemáticos</a></nav><article class="edu-panel challenge" id="comp-01"><p class="eyebrow">LAB-ART-01</p><h2>Crivo de Eratóstenes</h2><p><a href="laboratorios.html#lab-art-01">Investigar no navegador</a></p><p><strong>Resultado esperado:</strong> 25 primos até 100; último 97.</p><p><strong>Desafio:</strong> Altere N para 200 e compare com a contagem até 100.</p><details><summary>Python</summary><button type="button" data-copy="code-01-py">Copiar código</button><a download href="python/lab-01.py">Baixar código</a><pre><code id="code-01-py"># LAB-ART-01 — Crivo de Eratóstenes
+def sieve(n):
+    # Elimina múltiplos a partir de p².
+    a = [True] * (n+1)
+    a[0:2] = [False, False]
+    for p in range(2, isqrt(n)+1):
+        if a[p]:
+            for j in range(p*p, n+1, p): a[j] = False
+    return [i for i in range(n+1) if a[i]]
+from math import isqrt
+p = sieve(100)
+print(p, len(p))
+assert len(p)==25 and p[-1]==97
+</code></pre></details><details><summary>Wolfram Language</summary><button type="button" data-copy="code-01-wl">Copiar código</button><a download href="wolfram/lab-01.wl">Baixar código</a><pre><code id="code-01-wl">(* LAB-ART-01 — Crivo de Eratóstenes *)
+(* Crivo explícito, não apenas PrimePi *)
+n = 100; a = ConstantArray[True, n + 1]; a[[1 ;; 2]] = {False, False};
+Do[If[a[[p + 1]], Do[a[[j + 1]] = False, {j, p^2, n, p}]], {p, 2, Floor[Sqrt[n]]}];
+pr = Flatten[Position[a, True]] - 1;
+Print[pr, " | ", Length[pr]];
+Print[Length[pr] == 25 &amp;&amp; Last[pr] == 97];
+</code></pre></details></article><article class="edu-panel challenge" id="comp-02"><p class="eyebrow">LAB-ART-02</p><h2>Teste de primalidade</h2><p><a href="laboratorios.html#lab-art-02">Investigar no navegador</a></p><p><strong>Resultado esperado:</strong> 97 e 223 primos; 111 e 289 compostos; limites 9,10,14,17.</p><p><strong>Desafio:</strong> Teste 211 e 1; explique o domínio do critério.</p><details><summary>Python</summary><button type="button" data-copy="code-02-py">Copiar código</button><a download href="python/lab-02.py">Baixar código</a><pre><code id="code-02-py"># LAB-ART-02 — Teste de primalidade
+from math import isqrt
+def prime(n):
+    return n &gt;= 2 and all(n%d for d in range(2,isqrt(n)+1))
+def trials(n):
+    # Apenas divisores primos até o piso exato.
+    assert n&gt;=2
+    return [(p,n%p) for p in range(2,isqrt(n)+1) if prime(p)]
+for n in [97,111,223,289]:
+    print(n,isqrt(n),trials(n),prime(n))
+assert [prime(n) for n in [97,111,223,289]] == [True,False,True,False]
+assert [isqrt(n) for n in [97,111,223,289]] == [9,10,14,17]
+</code></pre></details><details><summary>Wolfram Language</summary><button type="button" data-copy="code-02-wl">Copiar código</button><a download href="wolfram/lab-02.wl">Baixar código</a><pre><code id="code-02-wl">(* LAB-ART-02 — Teste de primalidade *)
+(* Teste por divisores primos *)
+Do[k = Floor[Sqrt[n]]; ps = Select[Range[2,k], PrimeQ]; Print[{n,k,Table[{p,Mod[n,p]},{p,ps}],AllTrue[ps,Mod[n,#]!=0&amp;]}],{n,{97,111,223,289}}];
+Print[PrimeQ /@ {97,111,223,289} == {True,False,True,False}];
+</code></pre></details></article><article class="edu-panel challenge" id="comp-03"><p class="eyebrow">LAB-ART-03</p><h2>Construção de Euclides</h2><p><a href="laboratorios.html#lab-art-03">Investigar no navegador</a></p><p><strong>Resultado esperado:</strong> 211 para k=4; 30031 = 59 × 509 para k=6.</p><p><strong>Desafio:</strong> Varie k de 1 a 6 e encontre o primeiro resultado composto.</p><details><summary>Python</summary><button type="button" data-copy="code-03-py">Copiar código</button><a download href="python/lab-03.py">Baixar código</a><pre><code id="code-03-py"># LAB-ART-03 — Construção de Euclides
+from math import prod,isqrt
+def factors(n):
+    a=[]; d=2
+    while d*d&lt;=n:
+        while n%d==0: a.append(d); n//=d
+        d+=1
+    return a+([n] if n&gt;1 else [])
+ps=[2,3,5,7,11,13]
+for k in range(1,7):
+    n=prod(ps[:k])+1
+    print(k,n,factors(n),[n%p for p in ps[:k]])
+    assert all(n%p==1 for p in ps[:k])
+assert factors(30031)==[59,509]
+</code></pre></details><details><summary>Wolfram Language</summary><button type="button" data-copy="code-03-wl">Copiar código</button><a download href="wolfram/lab-03.wl">Baixar código</a><pre><code id="code-03-wl">(* LAB-ART-03 — Construção de Euclides *)
+(* Produto acrescido de um e restos *)
+Do[ps=Prime[Range[k]]; n=Times@@ps+1; Print[{k,n,FactorInteger[n],Mod[n,ps]}],{k,1,6}];
+Print[FactorInteger[30031]=={{59,1},{509,1}}];
+</code></pre></details></article><article class="edu-panel challenge" id="comp-04"><p class="eyebrow">LAB-ART-04</p><h2>Espaçamentos entre primos</h2><p><a href="laboratorios.html#lab-art-04">Investigar no navegador</a></p><p><strong>Resultado esperado:</strong> 83,89,97; distâncias 6,8; média 7.</p><p><strong>Desafio:</strong> Compare 80–100 com 90–96; trate intervalos sem pares.</p><details><summary>Python</summary><button type="button" data-copy="code-04-py">Copiar código</button><a download href="python/lab-04.py">Baixar código</a><pre><code id="code-04-py"># LAB-ART-04 — Espaçamentos entre primos
+from math import isqrt
+def prime(n): return n&gt;=2 and all(n%d for d in range(2,isqrt(n)+1))
+a,b=80,100
+ps=[n for n in range(a,b+1) if prime(n)]
+g=[v-u for u,v in zip(ps,ps[1:])]
+print(ps,g, sum(g)/len(g) if g else None)
+assert ps==[83,89,97] and g==[6,8]
+</code></pre></details><details><summary>Wolfram Language</summary><button type="button" data-copy="code-04-wl">Copiar código</button><a download href="wolfram/lab-04.wl">Baixar código</a><pre><code id="code-04-wl">(* LAB-ART-04 — Espaçamentos entre primos *)
+(* Intervalo inclusivo *)
+ps=Select[Range[80,100],PrimeQ]; g=Differences[ps];
+Print[{ps,g,If[Length[g]&gt;0,Mean[g],Missing["Sem pares"]]}];
+Print[ps=={83,89,97} &amp;&amp; g=={6,8}];
+ListPlot[Thread[{ps,ConstantArray[0,Length[ps]]}],PlotRange-&gt;{{80,100},{-1,1}},AxesLabel-&gt;{"n",""}]
+</code></pre></details></article><article class="edu-panel challenge" id="comp-05"><p class="eyebrow">LAB-ART-05</p><h2>Função contadora de primos</h2><p><a href="laboratorios.html#lab-art-05">Investigar no navegador</a></p><p><strong>Resultado esperado:</strong> π(25)=9, π(40)=12, π(100)=25.</p><p><strong>Desafio:</strong> Mostre os saltos em 11 e 13 e amplie o gráfico.</p><details><summary>Python</summary><button type="button" data-copy="code-05-py">Copiar código</button><a download href="python/lab-05.py">Baixar código</a><pre><code id="code-05-py"># LAB-ART-05 — Função contadora de primos
+from math import isqrt
+def prime(n): return n&gt;=2 and all(n%d for d in range(2,isqrt(n)+1))
+N=100
+counts=[0]
+for n in range(1,N+1): counts.append(counts[-1]+int(prime(n)))
+print([counts[n] for n in (25,40,100)])
+assert [counts[n] for n in (25,40,100)]==[9,12,25]
+# Gráfico em degraus opcional: Colab inclui matplotlib.
+if __name__=="__main__":
+    try:
+        import matplotlib.pyplot as plt
+        plt.step(range(N+1),counts,where="post"); plt.xlabel("x"); plt.ylabel("π(x)"); plt.show()
+    except ImportError: pass
+</code></pre></details><details><summary>Wolfram Language</summary><button type="button" data-copy="code-05-wl">Copiar código</button><a download href="wolfram/lab-05.wl">Baixar código</a><pre><code id="code-05-wl">(* LAB-ART-05 — Função contadora de primos *)
+(* Degraus com continuidade à direita *)
+Print[PrimePi /@ {25,40,100}];
+Print[PrimePi /@ {25,40,100} == {9,12,25}];
+Plot[PrimePi[Floor[x]],{x,0,100},Exclusions-&gt;None,AxesLabel-&gt;{"x","π(x)"},PlotPoints-&gt;201]
+</code></pre></details></article><article class="edu-panel challenge" id="comp-06"><p class="eyebrow">LAB-ART-06</p><h2>Densidade e estimativas</h2><p><a href="laboratorios.html#lab-art-06">Investigar no navegador</a></p><p><strong>Resultado esperado:</strong> 4/10 < 5/11; erros 13,14% e 13,83%.</p><p><strong>Desafio:</strong> Compare x=10 e 11; depois 100 e 1000.</p><details><summary>Python</summary><button type="button" data-copy="code-06-py">Copiar código</button><a download href="python/lab-06.py">Baixar código</a><pre><code id="code-06-py"># LAB-ART-06 — Densidade e estimativas
+from math import isqrt,log
+N=1000000
+# Crivo e contagem cumulativa sem dependências.
+a=bytearray(b"\x01")*(N+1); a[0:2]=b"\x00\x00"
+for p in range(2,isqrt(N)+1):
+    if a[p]: a[p*p::p]=b"\x00"*((N-p*p)//p+1)
+for x in [10,11,100,1000,10000,100000,1000000]:
+    c=sum(a[:x+1]); est=x/log(x)
+    print(x,c,c/x,isqrt(x)/x,est,100*abs(c-est)/c)
+assert sum(a)==78498 and sum(a[:11])/10 &lt; sum(a[:12])/11
+</code></pre></details><details><summary>Wolfram Language</summary><button type="button" data-copy="code-06-wl">Copiar código</button><a download href="wolfram/lab-06.wl">Baixar código</a><pre><code id="code-06-wl">(* LAB-ART-06 — Densidade e estimativas *)
+(* Proporções e erro percentual em relação à contagem exata *)
+Do[c=PrimePi[x]; e=N[x/Log[x]]; Print[{x,c,N[c/x],N[Floor[Sqrt[x]]/x],e,100 Abs[c-e]/c}],{x,{10,11,100,1000,10000,100000,1000000}}];
+Print[PrimePi[1000000]==78498 &amp;&amp; PrimePi[10]/10&lt;PrimePi[11]/11];
+</code></pre></details></article><article class="edu-panel challenge" id="comp-07"><p class="eyebrow">LAB-ART-07</p><h2>Convergência de séries</h2><p><a href="laboratorios.html#lab-art-07">Investigar no navegador</a></p><p><strong>Resultado esperado:</strong> Geométrica q=1/2, N=20: 1−2⁻²⁰; harmônica cresce.</p><p><strong>Desafio:</strong> Altere q e s; compare somas, não apenas parcelas.</p><details><summary>Python</summary><button type="button" data-copy="code-07-py">Copiar código</button><a download href="python/lab-07.py">Baixar código</a><pre><code id="code-07-py"># LAB-ART-07 — Convergência de séries
+from math import fsum
+N,q,s=20,.5,2
+assert 0&lt;=q&lt;1 and s&gt;1 and N&gt;=1
+g=fsum(q**k for k in range(1,N+1))
+h=fsum(1/k for k in range(1,N+1))
+p=fsum(k**(-s) for k in range(1,N+1))
+print(g,h,p,q/(1-q),p+(N+1)**(1-s)/(s-1),p+N**(1-s)/(s-1))
+assert abs(g-(1-2**-20))&lt;1e-12
+</code></pre></details><details><summary>Wolfram Language</summary><button type="button" data-copy="code-07-wl">Copiar código</button><a download href="wolfram/lab-07.wl">Baixar código</a><pre><code id="code-07-wl">(* LAB-ART-07 — Convergência de séries *)
+(* Somas parciais e limites integrais *)
+nn=20; q=1/2; s=2;
+g=Sum[q^k,{k,1,nn}]; h=Sum[1/k,{k,1,nn}]; p=Sum[k^-s,{k,1,nn}];
+Print[N[{g,h,p,q/(1-q),p+(nn+1)^(1-s)/(s-1),p+nn^(1-s)/(s-1)}]];
+Print[g==1-2^-20];
+ListLinePlot[Table[Table[Sum[f,{k,1,j}],{j,1,nn}],{f,{q^k,1/k,k^-s}}],PlotLegends-&gt;{"Geométrica","Harmônica","p-série"}]
+</code></pre></details></article><article class="edu-panel challenge" id="comp-08"><p class="eyebrow">LAB-ART-08</p><h2>Problema de Basileia</h2><p><a href="laboratorios.html#lab-art-08">Investigar no navegador</a></p><p><strong>Resultado esperado:</strong> S5=5269/3600; S10=1968329/1270080.</p><p><strong>Desafio:</strong> Encontre N com cauda menor que 0,001 usando o limite teórico.</p><details><summary>Python</summary><button type="button" data-copy="code-08-py">Copiar código</button><a download href="python/lab-08.py">Baixar código</a><pre><code id="code-08-py"># LAB-ART-08 — Problema de Basileia
+from fractions import Fraction
+from math import pi,fsum
+def exact(n): return sum((Fraction(1,k*k) for k in range(1,n+1)),Fraction(0))
+for n in [5,10,100,1000]:
+    s=fsum(1/k**2 for k in range(1,n+1))
+    print(n,s,pi*pi/6-s,1/n)
+    assert 0&lt;pi*pi/6-s&lt;1/n
+assert exact(5)==Fraction(5269,3600)
+assert exact(10)==Fraction(1968329,1270080)
+print(exact(5),exact(10))
+</code></pre></details><details><summary>Wolfram Language</summary><button type="button" data-copy="code-08-wl">Copiar código</button><a download href="wolfram/lab-08.wl">Baixar código</a><pre><code id="code-08-wl">(* LAB-ART-08 — Problema de Basileia *)
+(* Aritmética racional exata *)
+ss[n_]:=Sum[1/k^2,{k,1,n}];
+Print[{ss[5],ss[10]}];
+Do[Print[{n,N[ss[n]],N[Pi^2/6-ss[n]],N[1/n]}],{n,{5,10,100,1000}}];
+Print[ss[5]==5269/3600 &amp;&amp; ss[10]==1968329/1270080];
+</code></pre></details></article><article class="edu-panel challenge" id="comp-09"><p class="eyebrow">LAB-ART-09</p><h2>Produto de Euler</h2><p><a href="laboratorios.html#lab-art-09">Investigar no navegador</a></p><p><strong>Resultado esperado:</strong> P(5)=25/16; P(29)≈1,633070.</p><p><strong>Desafio:</strong> Compare soma e produto para y=5,29,100.</p><details><summary>Python</summary><button type="button" data-copy="code-09-py">Copiar código</button><a download href="python/lab-09.py">Baixar código</a><pre><code id="code-09-py"># LAB-ART-09 — Produto de Euler
+from fractions import Fraction
+from math import isqrt,prod
+def prime(n): return n&gt;=2 and all(n%d for d in range(2,isqrt(n)+1))
+def product(y): return prod(Fraction(p*p,p*p-1) for p in range(2,y+1) if prime(p))
+for y in [5,7,11,13,17,19,23,29]:
+    print(y,float(product(y)))
+assert product(5)==Fraction(25,16)
+assert abs(float(product(29))-1.633070)&lt;.00000051
+</code></pre></details><details><summary>Wolfram Language</summary><button type="button" data-copy="code-09-wl">Copiar código</button><a download href="wolfram/lab-09.wl">Baixar código</a><pre><code id="code-09-wl">(* LAB-ART-09 — Produto de Euler *)
+(* Produto finito exato em s=2 *)
+pp[y_]:=Times@@((#^2/(#^2-1)&amp;)/@Select[Range[2,y],PrimeQ]);
+Do[Print[{y,N[pp[y],10]}],{y,{5,7,11,13,17,19,23,29}}];
+Print[pp[5]==25/16 &amp;&amp; Abs[N[pp[29]]-1.633070]&lt;0.00000051];
+</code></pre></details></article><article class="edu-panel challenge" id="comp-10"><p class="eyebrow">LAB-ART-10</p><h2>Plano complexo e zeros da zeta</h2><p><a href="laboratorios.html#lab-art-10">Investigar no navegador</a></p><p><strong>Resultado esperado:</strong> Quatro reflexões de 0,3+14i; zeros conhecidos aproximados.</p><p><strong>Desafio:</strong> Mude z para 0 e explique o argumento indefinido; compare reflexões.</p><details><summary>Python</summary><button type="button" data-copy="code-10-py">Copiar código</button><a download href="python/lab-10.py">Baixar código</a><pre><code id="code-10-py"># LAB-ART-10 — Plano complexo e zeros da zeta
+import cmath
+z=complex(.3,14)
+# Reflexões hipotéticas, não testes de zeros.
+pts={z,z.conjugate(),1-z,1-z.conjugate()}
+print(abs(z),cmath.phase(z) if z else None,pts)
+known=[14.134725141735,21.022039638772,25.010857580146]
+print([complex(.5,t) for t in known])
+assert len(pts)==4 and all(abs(abs(p.real-.5)-.2)&lt;1e-12 for p in pts)
+# Opcional: avaliação numérica, não certificação.
+try:
+    import mpmath as mp
+    mp.mp.dps=30
+    print([mp.zetazero(k) for k in range(1,4)])
+except ImportError: print("Instale mpmath para a extensão opcional.")
+</code></pre></details><details><summary>Wolfram Language</summary><button type="button" data-copy="code-10-wl">Copiar código</button><a download href="wolfram/lab-10.wl">Baixar código</a><pre><code id="code-10-wl">(* LAB-ART-10 — Plano complexo e zeros da zeta *)
+(* Reflexões hipotéticas e exemplos conhecidos *)
+z=3/10+14 I; pts=DeleteDuplicates[{z,Conjugate[z],1-z,1-Conjugate[z]}];
+Print[{N[Abs[z]],If[z==0,Missing["Indefinido"],N[Arg[z]]],pts}];
+Print[Length[pts]==4];
+known=Table[ZetaZero[k],{k,1,3}]; Print[N[known,15]];
+ListPlot[{{Re[#],Im[#]}&amp; /@ pts,{Re[#],Im[#]}&amp; /@ Join[known,Conjugate[known]]},PlotLegends-&gt;{"Hipotéticos","Conhecidos"},AxesLabel-&gt;{"Re","Im"}]
+</code></pre></details></article><article class="edu-panel challenge" id="comp-11"><p class="eyebrow">LAB-ART-11</p><h2>Controle do erro</h2><p><a href="laboratorios.html#lab-art-11">Investigar no navegador</a></p><p><strong>Resultado esperado:</strong> Li(1000)≈176,564494; π(1000)=168.</p><p><strong>Desafio:</strong> Compare os erros para 100 e 1000000; não infira uma constante universal.</p><details><summary>Python</summary><button type="button" data-copy="code-11-py">Copiar código</button><a download href="python/lab-11.py">Baixar código</a><pre><code id="code-11-py"># LAB-ART-11 — Controle do erro
+from math import log,exp,sqrt,isqrt
+def li(x):
+    # Simpson após t=exp(u), normalização integral de 2 a x.
+    a,b=log(2),log(x); n=2048; h=(b-a)/n
+    f=lambda u:exp(u)/u
+    return h/3*(f(a)+f(b)+sum((4 if j%2 else 2)*f(a+j*h) for j in range(1,n)))
+def prime(n): return n&gt;=2 and all(n%d for d in range(2,isqrt(n)+1))
+x=1000; c=sum(prime(n) for n in range(2,x+1)); l=li(x)
+print(c,l,abs(c-l),abs(c-l)/(sqrt(x)*log(x)))
+assert c==168 and abs(l-176.564494)&lt;1e-6
+</code></pre></details><details><summary>Wolfram Language</summary><button type="button" data-copy="code-11-wl">Copiar código</button><a download href="wolfram/lab-11.wl">Baixar código</a><pre><code id="code-11-wl">(* LAB-ART-11 — Controle do erro *)
+(* Normalização Li(x)=LogIntegral[x]-LogIntegral[2] *)
+Do[c=PrimePi[x]; l=N[LogIntegral[x]-LogIntegral[2],20]; Print[{x,c,l,Abs[c-l],Abs[c-l]/(Sqrt[x] Log[x])}],{x,{100,1000,1000000}}];
+Print[Abs[N[LogIntegral[1000]-LogIntegral[2]]-176.564494]&lt;10^-6];
+</code></pre></details></article><article class="edu-panel challenge" id="comp-12"><p class="eyebrow">LAB-ART-12</p><h2>Contraexemplos matemáticos</h2><p><a href="laboratorios.html#lab-art-12">Investigar no navegador</a></p><p><strong>Resultado esperado:</strong> P(0)…P(39) primos; P(40)=1681=41².</p><p><strong>Desafio:</strong> Procure outros valores compostos entre 41 e 100.</p><details><summary>Python</summary><button type="button" data-copy="code-12-py">Copiar código</button><a download href="python/lab-12.py">Baixar código</a><pre><code id="code-12-py"># LAB-ART-12 — Contraexemplos matemáticos
+from math import isqrt
+def prime(n): return n&gt;=2 and all(n%d for d in range(2,isqrt(n)+1))
+def P(n): return n*n+n+41
+for n in range(41): print(n,P(n),prime(P(n)))
+assert all(prime(P(n)) for n in range(40))
+assert P(40)==41**2 and not prime(P(40))
+</code></pre></details><details><summary>Wolfram Language</summary><button type="button" data-copy="code-12-wl">Copiar código</button><a download href="wolfram/lab-12.wl">Baixar código</a><pre><code id="code-12-wl">(* LAB-ART-12 — Contraexemplos matemáticos *)
+(* Um contraexemplo refuta uma afirmação universal *)
+p[n_]:=n^2+n+41;
+Print[Table[{n,p[n],PrimeQ[p[n]]},{n,0,40}]];
+Print[AllTrue[Range[0,39],PrimeQ[p[#]]&amp;] &amp;&amp; p[40]==41^2 &amp;&amp; !PrimeQ[p[40]]];
+</code></pre></details></article></main><footer><a href="../../../index.html">Biblioteca Digital de Matemática</a><p>Prof. Dr. Rubens Vilhena Fonseca · UEPA</p></footer></body></html>
