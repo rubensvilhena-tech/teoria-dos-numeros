@@ -1,0 +1,6 @@
+(function(root){'use strict';
+function sieve(n,k){if(!Number.isInteger(n)||n<2||n>200||!Number.isInteger(k)||k<0||k>6)throw RangeError('Parâmetros do crivo inválidos');const removed=new Set(),stages=[];for(let p=2;p*p<=n;p++){if(removed.has(p))continue;const crossed=[];for(let j=p*p;j<=n;j+=p)if(!removed.has(j)){removed.add(j);crossed.push(j);}stages.push({p,crossed});}const used=stages.slice(0,k),marked=new Set(used.flatMap(s=>s.crossed));return {stages,used,marked:[...marked],survivors:Array.from({length:n-1},(_,i)=>i+2).filter(v=>!marked.has(v)),complete:k>=stages.length};}
+function sample(n,min=1,max=80){if(!Number.isInteger(n)||n<min||!Number.isInteger(min)||!Number.isInteger(max)||max<2)throw RangeError('Amostra inválida');const count=Math.min(max,n-min+1);return [...new Set(Array.from({length:count},(_,i)=>min+Math.round(i*(n-min)/Math.max(1,count-1))))];}
+function gapStats(p){if(!Array.isArray(p)||p.some((v,i)=>!Number.isInteger(v)||(i&&v<=p[i-1])))throw Error('Lista crescente de inteiros esperada');const gaps=p.slice(1).map((v,i)=>v-p[i]);return {gaps,max:gaps.length?Math.max(...gaps):null,mean:gaps.length?gaps.reduce((a,b)=>a+b,0)/gaps.length:null};}
+const api={sieve,sample,gapStats};if(typeof module==='object'&&module.exports)module.exports=api;else root.ARTLabMath=api;
+})(globalThis);

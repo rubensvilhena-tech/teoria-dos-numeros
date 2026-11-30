@@ -1,0 +1,98 @@
+[
+  {
+    "id": "01",
+    "title": "Crivo de Eratóstenes",
+    "challenge": "Altere N para 200 e compare com a contagem até 100.",
+    "expected": "25 primos até 100; último 97.",
+    "py": "# LAB-ART-01 — Crivo de Eratóstenes\ndef sieve(n):\n    # Elimina múltiplos a partir de p².\n    a = [True] * (n+1)\n    a[0:2] = [False, False]\n    for p in range(2, isqrt(n)+1):\n        if a[p]:\n            for j in range(p*p, n+1, p): a[j] = False\n    return [i for i in range(n+1) if a[i]]\nfrom math import isqrt\np = sieve(100)\nprint(p, len(p))\nassert len(p)==25 and p[-1]==97\n",
+    "wl": "(* LAB-ART-01 — Crivo de Eratóstenes *)\n(* Crivo explícito, não apenas PrimePi *)\nModule[{n,a,p,j,pr},\nn = 100; a = ConstantArray[True, n + 1]; a[[1 ;; 2]] = {False, False};\nDo[If[a[[p + 1]], Do[a[[j + 1]] = False, {j, p^2, n, p}]], {p, 2, Floor[Sqrt[n]]}];\npr = Flatten[Position[a, True]] - 1;\nPrint[pr, \" | \", Length[pr]];\nPrint[Length[pr] == 25 && Last[pr] == 97];\n]\n"
+  },
+  {
+    "id": "02",
+    "title": "Teste de primalidade",
+    "challenge": "Teste 211 e 1; explique o domínio do critério.",
+    "expected": "97 e 223 primos; 111 e 289 compostos; limites 9,10,14,17.",
+    "py": "# LAB-ART-02 — Teste de primalidade\nfrom math import isqrt\ndef prime(n):\n    return n >= 2 and all(n%d for d in range(2,isqrt(n)+1))\ndef trials(n):\n    # Apenas divisores primos até o piso exato.\n    assert n>=2\n    return [(p,n%p) for p in range(2,isqrt(n)+1) if prime(p)]\nfor n in [97,111,223,289]:\n    print(n,isqrt(n),trials(n),prime(n))\nassert [prime(n) for n in [97,111,223,289]] == [True,False,True,False]\nassert [isqrt(n) for n in [97,111,223,289]] == [9,10,14,17]\n",
+    "wl": "(* LAB-ART-02 — Teste de primalidade *)\n(* Teste por divisores primos *)\nModule[{k,ps,n,p},\nDo[k = Floor[Sqrt[n]]; ps = Select[Range[2,k], PrimeQ]; Print[{n,k,Table[{p,Mod[n,p]},{p,ps}],AllTrue[ps,Mod[n,#]!=0&]}],{n,{97,111,223,289}}];\nPrint[(PrimeQ /@ {97,111,223,289}) == {True,False,True,False}];\n]\n"
+  },
+  {
+    "id": "03",
+    "title": "Construção de Euclides",
+    "challenge": "Varie k de 1 a 6 e encontre o primeiro resultado composto.",
+    "expected": "211 para k=4; 30031 = 59 × 509 para k=6.",
+    "py": "# LAB-ART-03 — Construção de Euclides\nfrom math import prod,isqrt\ndef factors(n):\n    a=[]; d=2\n    while d*d<=n:\n        while n%d==0: a.append(d); n//=d\n        d+=1\n    return a+([n] if n>1 else [])\nps=[2,3,5,7,11,13]\nfor k in range(1,7):\n    n=prod(ps[:k])+1\n    print(k,n,factors(n),[n%p for p in ps[:k]])\n    assert all(n%p==1 for p in ps[:k])\nassert factors(30031)==[59,509]\n",
+    "wl": "(* LAB-ART-03 — Construção de Euclides *)\n(* Produto acrescido de um e restos *)\nModule[{ps,n,k},\nDo[ps=Prime[Range[k]]; n=(Times@@ps)+1; Print[{k,n,FactorInteger[n],(Mod[n,#]& /@ ps)}],{k,1,6}];\nPrint[FactorInteger[30031]=={{59,1},{509,1}}];\n]\n"
+  },
+  {
+    "id": "04",
+    "title": "Espaçamentos entre primos",
+    "challenge": "Compare 80–100 com 90–96; trate intervalos sem pares.",
+    "expected": "83,89,97; distâncias 6,8; média 7.",
+    "py": "# LAB-ART-04 — Espaçamentos entre primos\nfrom math import isqrt\ndef prime(n): return n>=2 and all(n%d for d in range(2,isqrt(n)+1))\na,b=80,100\nps=[n for n in range(a,b+1) if prime(n)]\ng=[v-u for u,v in zip(ps,ps[1:])]\nprint(ps,g, sum(g)/len(g) if g else None)\nassert ps==[83,89,97] and g==[6,8]\n",
+    "wl": "(* LAB-ART-04 — Espaçamentos entre primos *)\n(* Intervalo inclusivo *)\nModule[{ps,g},\nps=Select[Range[80,100],PrimeQ]; g=Differences[ps];\nPrint[{ps,g,If[Length[g]>0,Mean[g],Missing[\"Sem pares\"]]}];\nPrint[ps=={83,89,97} && g=={6,8}];\nListPlot[Thread[{ps,ConstantArray[0,Length[ps]]}],PlotRange->{{80,100},{-1,1}},AxesLabel->{\"n\",\"\"}]\n]\n"
+  },
+  {
+    "id": "05",
+    "title": "Função contadora de primos",
+    "challenge": "Mostre os saltos em 11 e 13 e amplie o gráfico.",
+    "expected": "π(25)=9, π(40)=12, π(100)=25.",
+    "py": "# LAB-ART-05 — Função contadora de primos\nfrom math import isqrt\ndef prime(n): return n>=2 and all(n%d for d in range(2,isqrt(n)+1))\nN=100\ncounts=[0]\nfor n in range(1,N+1): counts.append(counts[-1]+int(prime(n)))\nprint([counts[n] for n in (25,40,100)])\nassert [counts[n] for n in (25,40,100)]==[9,12,25]\n# Gráfico em degraus opcional: Colab inclui matplotlib.\nif __name__==\"__main__\":\n    try:\n        import matplotlib.pyplot as plt\n        plt.step(range(N+1),counts,where=\"post\"); plt.xlabel(\"x\"); plt.ylabel(\"π(x)\"); plt.show()\n    except ImportError: pass\n",
+    "wl": "(* LAB-ART-05 — Função contadora de primos *)\n(* Degraus com continuidade à direita *)\nModule[{p},\nPrint[PrimePi /@ {25,40,100}];\nPrint[(PrimePi /@ {25,40,100}) == {9,12,25}];\nListLinePlot[Join[{{0,0}}, Flatten[Table[{{p,PrimePi[p]-1},{p,PrimePi[p]}},{p,Select[Range[2,100],PrimeQ]}],1], {{100,PrimePi[100]}}], AxesLabel->{\"x\",\"π(x)\"}]\n]\n"
+  },
+  {
+    "id": "06",
+    "title": "Densidade e estimativas",
+    "challenge": "Compare x=10 e 11; depois 100 e 1000.",
+    "expected": "4/10 < 5/11; erros 13,14% e 13,83%.",
+    "py": "# LAB-ART-06 — Densidade e estimativas\nfrom math import isqrt,log\nN=1000000\n# Crivo e contagem cumulativa sem dependências.\na=bytearray(b\"\\x01\")*(N+1); a[0:2]=b\"\\x00\\x00\"\nfor p in range(2,isqrt(N)+1):\n    if a[p]: a[p*p::p]=b\"\\x00\"*((N-p*p)//p+1)\nfor x in [10,11,100,1000,10000,100000,1000000]:\n    c=sum(a[:x+1]); est=x/log(x)\n    print(x,c,c/x,isqrt(x)/x,est,100*abs(c-est)/c)\nassert sum(a)==78498 and sum(a[:11])/10 < sum(a[:12])/11\n",
+    "wl": "(* LAB-ART-06 — Densidade e estimativas *)\n(* Proporções e erro percentual em relação à contagem exata *)\nModule[{c,e,x},\nDo[c=PrimePi[x]; e=N[x/Log[x]]; Print[{x,c,N[c/x],N[Floor[Sqrt[x]]/x],e,100 Abs[c-e]/c}],{x,{10,11,100,1000,10000,100000,1000000}}];\nPrint[PrimePi[1000000]==78498 && PrimePi[10]/10<PrimePi[11]/11];\n]\n"
+  },
+  {
+    "id": "07",
+    "title": "Convergência de séries",
+    "challenge": "Altere q e s; compare somas, não apenas parcelas.",
+    "expected": "Geométrica q=1/2, N=20: 1−2⁻²⁰; harmônica cresce.",
+    "py": "# LAB-ART-07 — Convergência de séries\nfrom math import fsum\nN,q,s=20,.5,2\nassert 0<=q<1 and s>1 and N>=1\ng=fsum(q**k for k in range(1,N+1))\nh=fsum(1/k for k in range(1,N+1))\np=fsum(k**(-s) for k in range(1,N+1))\nprint(g,h,p,q/(1-q),p+(N+1)**(1-s)/(s-1),p+N**(1-s)/(s-1))\nassert abs(g-(1-2**-20))<1e-12\n",
+    "wl": "(* LAB-ART-07 — Convergência de séries *)\n(* Somas parciais e limites integrais *)\nModule[{nn,q,s,g,h,p,k},\nnn=20; q=1/2; s=2;\ng=Sum[q^k,{k,1,nn}]; h=Sum[1/k,{k,1,nn}]; p=Sum[k^-s,{k,1,nn}];\nPrint[N[{g,h,p,q/(1-q),p+(nn+1)^(1-s)/(s-1),p+nn^(1-s)/(s-1)}]];\nPrint[g==1-2^-20];\nListLinePlot[Accumulate /@ {Table[q^k,{k,1,nn}],Table[1/k,{k,1,nn}],Table[k^-s,{k,1,nn}]},PlotLegends->{\"Geométrica\",\"Harmônica\",\"p-série\"}]\n]\n"
+  },
+  {
+    "id": "08",
+    "title": "Problema de Basileia",
+    "challenge": "Encontre N com cauda menor que 0,001 usando o limite teórico.",
+    "expected": "S5=5269/3600; S10=1968329/1270080.",
+    "py": "# LAB-ART-08 — Problema de Basileia\nfrom fractions import Fraction\nfrom math import pi,fsum\ndef exact(n): return sum((Fraction(1,k*k) for k in range(1,n+1)),Fraction(0))\nfor n in [5,10,100,1000]:\n    s=fsum(1/k**2 for k in range(1,n+1))\n    print(n,s,pi*pi/6-s,1/n)\n    assert 0<pi*pi/6-s<1/n\nassert exact(5)==Fraction(5269,3600)\nassert exact(10)==Fraction(1968329,1270080)\nprint(exact(5),exact(10))\n",
+    "wl": "(* LAB-ART-08 — Problema de Basileia *)\n(* Aritmética racional exata *)\nModule[{ss,n,k},\nss[n_]:=Sum[1/k^2,{k,1,n}];\nPrint[{ss[5],ss[10]}];\nDo[Print[{n,N[ss[n]],N[Pi^2/6-ss[n]],N[1/n]}],{n,{5,10,100,1000}}];\nPrint[ss[5]==5269/3600 && ss[10]==1968329/1270080];\n]\n"
+  },
+  {
+    "id": "09",
+    "title": "Produto de Euler",
+    "challenge": "Compare soma e produto para y=5,29,100.",
+    "expected": "P(5)=25/16; P(29)≈1,633070.",
+    "py": "# LAB-ART-09 — Produto de Euler\nfrom fractions import Fraction\nfrom math import isqrt,prod\ndef prime(n): return n>=2 and all(n%d for d in range(2,isqrt(n)+1))\ndef product(y): return prod(Fraction(p*p,p*p-1) for p in range(2,y+1) if prime(p))\nfor y in [5,7,11,13,17,19,23,29]:\n    print(y,float(product(y)))\nassert product(5)==Fraction(25,16)\nassert abs(float(product(29))-1.633070)<.00000051\n",
+    "wl": "(* LAB-ART-09 — Produto de Euler *)\n(* Produto finito exato em s=2 *)\nModule[{pp,y},\npp[y_]:=Times@@((#^2/(#^2-1)&)/@Select[Range[2,y],PrimeQ]);\nDo[Print[{y,N[pp[y],10]}],{y,{5,7,11,13,17,19,23,29}}];\nPrint[pp[5]==25/16 && Abs[N[pp[29]]-1.633070]<0.00000051];\n]\n"
+  },
+  {
+    "id": "10",
+    "title": "Plano complexo e zeros da zeta",
+    "challenge": "Mude z para 0 e explique o argumento indefinido; compare reflexões.",
+    "expected": "Quatro reflexões de 0,3+14i; zeros conhecidos aproximados.",
+    "py": "# LAB-ART-10 — Plano complexo e zeros da zeta\nimport cmath\nz=complex(.3,14)\n# Reflexões hipotéticas, não testes de zeros.\npts={z,z.conjugate(),1-z,1-z.conjugate()}\nprint(abs(z),cmath.phase(z) if z else None,pts)\nknown=[14.134725141735,21.022039638772,25.010857580146]\nprint([complex(.5,t) for t in known])\nassert len(pts)==4 and all(abs(abs(p.real-.5)-.2)<1e-12 for p in pts)\n# Opcional: avaliação numérica, não certificação.\ntry:\n    import mpmath as mp\n    mp.mp.dps=30\n    print([mp.zetazero(k) for k in range(1,4)])\nexcept ImportError: print(\"Instale mpmath para a extensão opcional.\")\n",
+    "wl": "(* LAB-ART-10 — Plano complexo e zeros da zeta *)\n(* Reflexões hipotéticas e exemplos conhecidos *)\nModule[{z,pts,known,k},\nz=3/10+14 I; pts=DeleteDuplicates[{z,Conjugate[z],1-z,1-Conjugate[z]}];\nPrint[{N[Abs[z]],If[z==0,Missing[\"Indefinido\"],N[Arg[z]]],pts}];\nPrint[Length[pts]==4];\nknown=Table[ZetaZero[k],{k,1,3}]; Print[N[known,15]];\nListPlot[{{Re[#],Im[#]}& /@ pts,{Re[#],Im[#]}& /@ Join[known,Conjugate[known]]},PlotLegends->{\"Hipotéticos\",\"Conhecidos\"},AxesLabel->{\"Re\",\"Im\"}]\n]\n"
+  },
+  {
+    "id": "11",
+    "title": "Controle do erro",
+    "challenge": "Compare os erros para 100 e 1000000; não infira uma constante universal.",
+    "expected": "Li(1000)≈176,564494; π(1000)=168.",
+    "py": "# LAB-ART-11 — Controle do erro\nfrom math import log,exp,sqrt,isqrt\ndef li(x):\n    # Simpson após t=exp(u), normalização integral de 2 a x.\n    a,b=log(2),log(x); n=2048; h=(b-a)/n\n    f=lambda u:exp(u)/u\n    return h/3*(f(a)+f(b)+sum((4 if j%2 else 2)*f(a+j*h) for j in range(1,n)))\ndef prime(n): return n>=2 and all(n%d for d in range(2,isqrt(n)+1))\nx=1000; c=sum(prime(n) for n in range(2,x+1)); l=li(x)\nprint(c,l,abs(c-l),abs(c-l)/(sqrt(x)*log(x)))\nassert c==168 and abs(l-176.564494)<1e-6\n",
+    "wl": "(* LAB-ART-11 — Controle do erro *)\n(* Normalização Li(x)=LogIntegral[x]-LogIntegral[2] *)\nModule[{c,l,x},\nDo[c=PrimePi[x]; l=N[LogIntegral[x]-LogIntegral[2],20]; Print[{x,c,l,Abs[c-l],Abs[c-l]/(Sqrt[x] Log[x])}],{x,{100,1000,1000000}}];\nPrint[Abs[N[LogIntegral[1000]-LogIntegral[2]]-176.564494]<10^-6];\n]\n"
+  },
+  {
+    "id": "12",
+    "title": "Contraexemplos matemáticos",
+    "challenge": "Procure outros valores compostos entre 41 e 100.",
+    "expected": "P(0)…P(39) primos; P(40)=1681=41².",
+    "py": "# LAB-ART-12 — Contraexemplos matemáticos\nfrom math import isqrt\ndef prime(n): return n>=2 and all(n%d for d in range(2,isqrt(n)+1))\ndef P(n): return n*n+n+41\nfor n in range(41): print(n,P(n),prime(P(n)))\nassert all(prime(P(n)) for n in range(40))\nassert P(40)==41**2 and not prime(P(40))\n",
+    "wl": "(* LAB-ART-12 — Contraexemplos matemáticos *)\n(* Um contraexemplo refuta uma afirmação universal *)\nModule[{p,n},\np[n_]:=n^2+n+41;\nPrint[Table[{n,p[n],PrimeQ[p[n]]},{n,0,40}]];\nPrint[AllTrue[Range[0,39],PrimeQ[p[#]]&] && p[40]==41^2 && !PrimeQ[p[40]]];\n]\n"
+  }
+]
