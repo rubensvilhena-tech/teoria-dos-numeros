@@ -1,0 +1,134 @@
+name: HDF-42 — Verificação tecnológica
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'geometria/hausdorff/**'
+      - 'geometria/index.html'
+      - 'index.html'
+      - '.github/workflows/hdf-42.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integridade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir inventário e arquivos
+        run: |
+          python - <<'PY'
+          import json, hashlib, pathlib
+          p=pathlib.Path('geometria/hausdorff')
+          a=json.loads((p/'inventario.json').read_text())
+          assert len(a)==36
+          assert [x['codigo'] for x in a]==[f'HDF-{i:02}' for i in range(36)]
+          for x in a:
+              assert hashlib.sha256((p/x['arquivo']).read_bytes()).hexdigest()==x['sha256'], x['codigo']
+              print(x['codigo'], 'SHA-256 OK')
+          assert len(list(p.glob('HDF-*.png')))==36
+          PY
+  navegador:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Testar leitura, navegação e responsividade
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          python - <<'PY'
+          import json, pathlib, threading, http.server, os
+          from playwright.sync_api import sync_playwright
+          p=pathlib.Path('geometria/hausdorff')
+          a=json.loads((p/'inventario.json').read_text())
+          s=http.server.ThreadingHTTPServer(('127.0.0.1',0),http.server.SimpleHTTPRequestHandler)
+          threading.Thread(target=s.serve_forever,daemon=True).start()
+          base=f'http://127.0.0.1:{s.server_port}/geometria/hausdorff/'
+          out=pathlib.Path('hdf-capturas');out.mkdir(exist_ok=True)
+          with sync_playwright() as pw:
+              b=getattr(pw,os.environ['BROWSER']).launch()
+              page=b.new_page(viewport={'width':1280,'height':900})
+              errors=[]
+              page.on('pageerror',lambda e:errors.append(str(e)))
+              for w in (1280,390,320):
+                  page.set_viewport_size({'width':w,'height':900})
+                  for path in ('index.html','apresentacao.html','leitor.html','biblioteca.html'):
+                      assert page.goto(base+path).ok
+                      assert page.locator('h1').count()==1
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (path,w)
+                      page.screenshot(path=str(out/f'{path}-{w}.png'))
+              page.goto(base+'leitor.html')
+              for i,x in enumerate(a):
+                  page.select_option('#sumario',str(i))
+                  page.wait_for_function('(name)=>{let im=document.querySelector("#arte");return im.getAttribute("src")===name&&im.complete&&im.naturalWidth>0}',arg=x['arquivo'])
+                  assert page.locator('#original').get_attribute('href')==x['arquivo']
+                  print(x['codigo'],'carregado')
+              assert page.locator('#next').is_disabled()
+              page.click('#prev')
+              assert page.locator('#sumario').input_value()=='34'
+              page.click('#next')
+              assert page.locator('#sumario').input_value()=='35'
+              page.select_option('#sumario','0')
+              assert page.locator('#prev').is_disabled()
+              page.click('#plus')
+              assert page.locator('#arte').evaluate('(x)=>x.style.width')=='125%'
+              page.click('#minus')
+              page.click('#reset')
+              assert page.locator('#arte').evaluate('(x)=>x.style.width')=='100%'
+              page.locator('summary').click()
+              page.locator('a[href="#card-15"]').click()
+              page.wait_for_function('document.querySelector("#sumario").value==="15"')
+              page.goto(base+'biblioteca.html')
+              for x in page.locator('a[download]').evaluate_all('(els)=>els.map(x=>x.getAttribute("href"))'):
+                  assert page.request.get(base+x).ok, x
+                  print(x,'HTTP OK')
+              assert not errors, errors
+              b.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hdf-capturas-${{ matrix.browser }}
+          path: hdf-capturas/
+  publico:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar publicação e integridade pública
+        run: |
+          python - <<'PY'
+          import urllib.request,json,hashlib,time,pathlib
+          base='https://rubensvilhena-tech.github.io/teoria-dos-numeros/'
+          folder='geometria/hausdorff/'
+          def get(path):
+              with urllib.request.urlopen(base+path,timeout=60) as r:
+                  assert r.status==200
+                  return r.read()
+          for attempt in range(12):
+              try:
+                  assert b'geometria/hausdorff/index.html' in get('index.html')
+                  assert b'hausdorff/index.html' in get('geometria/index.html')
+                  break
+              except Exception:
+                  if attempt==11: raise
+                  time.sleep(15)
+          for path in ('index.html','apresentacao.html','leitor.html','biblioteca.html','hdf.css','leitor.js'):
+              assert get(folder+path)
+          a=json.loads(pathlib.Path(folder+'inventario.json').read_text())
+          for x in a:
+              assert hashlib.sha256(get(folder+x['arquivo'])).hexdigest()==x['sha256'],x['codigo']
+              print(x['codigo'],'público SHA-256 OK')
+          for x in pathlib.Path(folder).iterdir():
+              if x.suffix in ('.docx','.pdf','.ipynb','.wl'):
+                  assert hashlib.sha256(get(folder+x.name)).digest()==hashlib.sha256(x.read_bytes()).digest(),x.name
+                  print(x.name,'público OK')
+          PY
