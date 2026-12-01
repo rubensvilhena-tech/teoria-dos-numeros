@@ -1,1 +1,15 @@
 *{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#111827;color:#f3f4f6;font:17px/1.65 system-ui,sans-serif}header,main,footer{max-width:1200px;margin:auto;padding:1.2rem}header{border-bottom:1px solid #475569}nav{display:flex;gap:1rem;flex-wrap:wrap}a{color:#f9d77c}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #7dd3fc;outline-offset:4px}h1,h2,h3{line-height:1.25}h1{font-size:clamp(2rem,4vw,3.4rem)}.hero,.panel{background:#1e293b;border:1px solid #475569;border-radius:18px;padding:clamp(1rem,3vw,2rem);margin:1rem 0}.hero{background:linear-gradient(130deg,#123c35,#272235)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}.hero img{width:100%;border-radius:10px}button,select{font:inherit;padding:.65rem .8rem;border-radius:8px;background:#243449;color:white;border:1px solid #94a3b8}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}.actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.reader{overflow:auto;background:#080f1c;padding:8px;border-radius:10px;text-align:center}.reader img{display:block;width:100%;max-width:none;height:auto;margin:auto}.reader:fullscreen{overflow:auto;display:block;padding:12px}.reader:fullscreen img{width:100%;max-height:100vh;object-fit:contain}.prose{max-width:82ch;margin:auto}.prose p{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%}td,th{border:1px solid #64748b;padding:.6rem;text-align:left}th{background:#263c4e}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:#111;padding:1rem}small{color:#cbd5e1}footer{border-top:1px solid #475569}details{margin:.5rem 0}summary{cursor:pointer} @media print{body{background:white;color:black}header,footer,.actions{display:none}a{color:black}.panel,.hero{background:white;color:black;border:0}}
+
+/* HDF-42: constrain native select intrinsic sizing in WebKit.
+   Keep intentional image zoom inside the scrollable reader only. */
+header,main,footer,.actions,.reader{min-width:0;max-inline-size:100%}
+header,main,footer{max-inline-size:1200px}
+.actions select{display:block;min-width:0;width:100%;max-width:100%;flex:0 1 36rem;text-overflow:ellipsis}
+.actions button,.actions a{max-width:100%;overflow-wrap:anywhere}
+.reader{width:100%;contain:inline-size}
+.reader img{max-width:none}
+@media(max-width:600px){
+  .actions select{flex:1 1 100%;width:100%}
+  h1,h2,h3,details li{overflow-wrap:anywhere}
+  .prose table{display:block;overflow-x:auto;max-width:100%}
+}
