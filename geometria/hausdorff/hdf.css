@@ -13,3 +13,16 @@ header,main,footer{max-inline-size:1200px}
   h1,h2,h3,details li{overflow-wrap:anywhere}
   .prose table{display:block;overflow-x:auto;max-width:100%}
 }
+
+/* Mobile reader: explicit grid tracks avoid native select/flex intrinsic overflow. */
+@media(max-width:600px){
+  main{width:100%;padding-inline:1rem}
+  .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:.5rem}
+  .actions:has(#sumario){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .actions label[for="sumario"]{grid-column:1/-1;grid-row:1}
+  .actions #sumario{grid-column:1/-1;grid-row:2;appearance:none;-webkit-appearance:none;min-inline-size:0;inline-size:100%;max-inline-size:100%;padding-inline:.5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,#f3f4f6 50%),linear-gradient(135deg,#f3f4f6 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:1.8rem}
+  .actions #prev,.actions #next{grid-row:3}
+  .actions button,.actions a{min-inline-size:0;max-inline-size:100%;white-space:normal}
+  .reader{display:block;min-inline-size:0;max-inline-size:100%;overflow:auto}
+  .reader img{max-inline-size:none}
+}
