@@ -12,7 +12,7 @@ permissions:
   contents: read
 jobs:
   integridade:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Conferir inventário e arquivos
@@ -29,7 +29,7 @@ jobs:
           assert len(list(p.glob('HDF-*.png')))==36
           PY
   navegador:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -100,7 +100,7 @@ jobs:
           name: hdf-capturas-${{ matrix.browser }}
           path: hdf-capturas/
   publico:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Verificar publicação e integridade pública
