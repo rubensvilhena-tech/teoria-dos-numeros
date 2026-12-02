@@ -77,7 +77,12 @@ if os.environ.get('BROWSER'):
             page.set_viewport_size({'width':w,'height':900})
             for cid in ('C00','C04A','C37','C50'):
                 choose(cid)
-                page.wait_for_function("document.querySelector('#art').complete && document.querySelector('#art').naturalWidth===1536")
+                expected=next(c['image'] for c in m['cards'] if c['id']==cid)
+                page.wait_for_function("(name)=>{const im=document.querySelector('#art');return im.getAttribute('src')===name&&im.complete&&im.naturalWidth===1536&&im.naturalHeight===1024&&!im.hidden}",arg=expected)
+                page.locator('#art').scroll_into_view_if_needed()
+                page.locator('#art').evaluate("(im)=>im.decode()")
+                page.evaluate("()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
+                page.locator('#art').screenshot(path=str(out/f'arte-{cid}-{w}.png'))
                 page.screenshot(path=str(out/f'{cid}-{w}.png'),full_page=True)
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(cid,w)
         assert not errors,errors
