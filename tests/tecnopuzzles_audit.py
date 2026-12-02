@@ -24,7 +24,12 @@ if os.environ.get('BROWSER'):
         page=b.new_page(viewport={'width':1280,'height':900},accept_downloads=True)
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
-        for w in (1280,390,320):
+        def choose(cid):
+            c=next(c for c in m['cards'] if c['id']==cid)
+            page.locator('#mission-buttons button').nth(c['mission']).click()
+            page.locator(f'#card-buttons button[data-card="{cid}"]').click()
+            assert page.locator('#reader').get_attribute('data-current')==cid
+        for w in (320,390,1280):
             page.set_viewport_size({'width':w,'height':900})
             assert page.goto(base+'index.html').ok
             page.locator('a[href="tecnopuzzles/index.html"]').click()
@@ -36,29 +41,29 @@ if os.environ.get('BROWSER'):
             print(overflow)
             assert overflow['scroll']<=overflow['width'],overflow
         for c in m['cards']:
-            page.select_option('#card',c['id'])
+            choose(c['id'])
             page.wait_for_function("(name)=>{const im=document.querySelector('#art');return im.getAttribute('src')===name&&im.complete&&im.naturalWidth===1536&&im.naturalHeight===1024}",arg=c['image'])
             assert page.locator('#download').get_attribute('href')==c['image']
             print(c['id'],'leitura OK')
         assert page.locator('#next').is_disabled()
         page.click('#prev')
-        assert page.locator('#card').input_value()=='C49'
+        assert page.locator('#reader').get_attribute('data-current')=='C49'
         page.click('#next')
-        page.select_option('#card','C00')
+        choose('C00')
         assert page.locator('#prev').is_disabled()
-        page.select_option('#card','C43')
+        choose('C43')
         page.fill('#answer','Investigação de teste')
         page.check('#done')
         page.click('#save')
         page.reload()
         page.wait_for_function("document.querySelector('#status').textContent.startsWith('Inventário carregado')")
-        page.select_option('#card','C43')
+        choose('C43')
         assert page.locator('#answer').input_value()=='Investigação de teste'
         assert page.locator('#done').is_checked()
         page.locator('#mission-buttons button').last.click()
-        assert page.locator('#card').input_value()=='C43'
+        assert page.locator('#reader').get_attribute('data-current')=='C43'
         for n in (100,1000,10000,100000):
-            page.select_option('#n',str(n))
+            page.locator(f'input[name="rounds"][value="{n}"]').check()
             page.click('#run')
         assert page.locator('#results tr').count()==4
         for row,n in zip(page.locator('#results tr').all(),(100,1000,10000,100000)):
@@ -68,5 +73,12 @@ if os.environ.get('BROWSER'):
         assert page.locator('#results tr').count()==0
         for r in m['resources']:
             assert page.request.get(base+'tecnopuzzles/'+r['path']).ok,r
+        for w in (320,390,1280):
+            page.set_viewport_size({'width':w,'height':900})
+            for cid in ('C00','C04A','C37','C50'):
+                choose(cid)
+                page.wait_for_function("document.querySelector('#art').complete && document.querySelector('#art').naturalWidth===1536")
+                page.screenshot(path=str(out/f'{cid}-{w}.png'),full_page=True)
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(cid,w)
         assert not errors,errors
         b.close()
