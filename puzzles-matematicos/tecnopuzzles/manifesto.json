@@ -1,0 +1,450 @@
+{
+  "version": 1,
+  "cards": [
+    {
+      "id": "C00",
+      "title": "TPZ-C00 — TecnoPuzzles — Desafios Matemáticos no Ritmo do Pará",
+      "mission": 0,
+      "image": "TPZ-C00.png",
+      "sha256": "d2a57f85156ded14aa8de59f9efe95e6fac0551d2fe50d7e418e06fd52fff1ee"
+    },
+    {
+      "id": "C01",
+      "title": "TPZ-C01 — Bem-vindo à Máquina do Mistério",
+      "mission": 1,
+      "image": "TPZ-C01.png",
+      "sha256": "4563bfca9b03f77f311acdeee60cbef9c88782c28caf4cbb63faf2550c9b87d1"
+    },
+    {
+      "id": "C02",
+      "title": "TPZ-C02 — A máquina que adivinha números",
+      "mission": 1,
+      "image": "TPZ-C02.png",
+      "sha256": "544c229bdb5e64e50c45c0412be626c2effdd7d7218f97f04599a3f4932eb8ad"
+    },
+    {
+      "id": "C03",
+      "title": "TPZ-C03 — Programe o resultado 11",
+      "mission": 1,
+      "image": "TPZ-C03.png",
+      "sha256": "aedbac58e7302917c6a1e166acfde1ec80b236dacb123b3427e5e1d9d6db3651"
+    },
+    {
+      "id": "C04",
+      "title": "TPZ-C04 — A máquina que repete a regra",
+      "mission": 1,
+      "image": "TPZ-C04.png",
+      "sha256": "b72741195073fc1b1b1a88d560b101c5ccf1e4a8f8d3f88bfacffdb3eb0b718d"
+    },
+    {
+      "id": "C04A",
+      "title": "TPZ-C04A — O mistério dos 83 pontos",
+      "mission": 1,
+      "image": "TPZ-C04A.png",
+      "sha256": "718ded2ad83e8039f31cd34c99b8ba826b3befd878e1f5a76fb1583a05b6ba0d"
+    },
+    {
+      "id": "C04B",
+      "title": "TPZ-C04B — A máquina que nunca para de dançar",
+      "mission": 1,
+      "image": "TPZ-C04B.png",
+      "sha256": "23478ff21b4e32c5f6b11683ba7337494689c5e6f65c8a5f1e012acc1de9f3d3"
+    },
+    {
+      "id": "C05",
+      "title": "TPZ-C05 — O segredo dos quadrados vizinhos",
+      "mission": 1,
+      "image": "TPZ-C05.png",
+      "sha256": "c5ce041df2045fe5e0411a9d800e42226e16c613db456e24f167268165dd5a60"
+    },
+    {
+      "id": "C06",
+      "title": "TPZ-C06 — O botão proibido da máquina",
+      "mission": 1,
+      "image": "TPZ-C06.png",
+      "sha256": "ddad38fe5fa4cf503255b77738cfa09aceb1f91da53112aeabd952ca74091e12"
+    },
+    {
+      "id": "C07",
+      "title": "TPZ-C07 — Crie sua própria programação",
+      "mission": 1,
+      "image": "TPZ-C07.png",
+      "sha256": "936e5b7c2b671da61a09e6fdaf882f9b8503a412b3f6ef303b0d65dda55d6a48"
+    },
+    {
+      "id": "C08",
+      "title": "TPZ-C08 — Entre no Império dos Números",
+      "mission": 2,
+      "image": "TPZ-C08.png",
+      "sha256": "6944dfd0137335e7b02e255214cd89b3d70ed1364523204efe03445add98d462"
+    },
+    {
+      "id": "C09",
+      "title": "TPZ-C09 — Sete painéis, um único total",
+      "mission": 2,
+      "image": "TPZ-C09.png",
+      "sha256": "777636c6a3efd20662ed245ee59477dc406fa5aa9f7c335a811d38fa84aa5d7a"
+    },
+    {
+      "id": "C10",
+      "title": "TPZ-C10 — Cinco números desaparecidos",
+      "mission": 2,
+      "image": "TPZ-C10.png",
+      "sha256": "1a8757614ac371fe85f0ae13dc3ffe7eabaa56d6e6063d32a28c505ed65f402d"
+    },
+    {
+      "id": "C11",
+      "title": "TPZ-C11 — O duelo entre pares e ímpares",
+      "mission": 2,
+      "image": "TPZ-C11.png",
+      "sha256": "f25f5bae698bc658cebc35a215db69c0f3b572550d4405d90f47f77c7c75cbcf"
+    },
+    {
+      "id": "C12",
+      "title": "TPZ-C12 — O código secreto de 2208",
+      "mission": 2,
+      "image": "TPZ-C12.png",
+      "sha256": "7d32e350df89efea7c476f4df407c9a66e07a9cfd7abf84a0941912650e9dcf0"
+    },
+    {
+      "id": "C13",
+      "title": "TPZ-C13 — Seis frequências consecutivas",
+      "mission": 2,
+      "image": "TPZ-C13.png",
+      "sha256": "c9686727579b3d7152cb4ff79667c6c1bd66794297a35575e6ae3630c61009d5"
+    },
+    {
+      "id": "C14",
+      "title": "TPZ-C14 — O dominó que transmite mensagens",
+      "mission": 2,
+      "image": "TPZ-C14.png",
+      "sha256": "d13b4c3f3235d738aa7402a28862f8a47f485f8a9c341920699d70c2c68d844a"
+    },
+    {
+      "id": "C15",
+      "title": "TPZ-C15 — A máquina do calendário",
+      "mission": 3,
+      "image": "TPZ-C15.png",
+      "sha256": "6c9de18386303def7931b9fd2bcab7cb85705b4805f6581272a9a32550843366"
+    },
+    {
+      "id": "C16",
+      "title": "TPZ-C16 — O ano que ganhou um dia",
+      "mission": 3,
+      "image": "TPZ-C16.png",
+      "sha256": "f28c854f579986ff06c9167e22a5a5b326065ca603b81f68a7250bb59f74bef3"
+    },
+    {
+      "id": "C17",
+      "title": "TPZ-C17 — Em que dia caiu o Dia do Pi?",
+      "mission": 3,
+      "image": "TPZ-C17.png",
+      "sha256": "010a8866aa76d528c74b66e892ff8f635434aeca9321ddbb464beba32ca6cc4f"
+    },
+    {
+      "id": "C18",
+      "title": "TPZ-C18 — Uma semana vale quanto?",
+      "mission": 3,
+      "image": "TPZ-C18.png",
+      "sha256": "9bad1ad22e01e322682a624fe2a51a233eac0aa05a0ba27fd603db43cb67cefd"
+    },
+    {
+      "id": "C19",
+      "title": "TPZ-C19 — O quadrado secreto do calendário",
+      "mission": 3,
+      "image": "TPZ-C19.png",
+      "sha256": "2387b004f04a5abec225dd8a67625451c9f801ec20e24bce9340d931560c5b14"
+    },
+    {
+      "id": "C20",
+      "title": "TPZ-C20 — A semana dos 147 pontos",
+      "mission": 3,
+      "image": "TPZ-C20.png",
+      "sha256": "a27ee584c1a6e49be26821af71eb9e364fd73b9d4780037c499a663e6a1736e0"
+    },
+    {
+      "id": "C21",
+      "title": "TPZ-C21 — Uma viagem ao calendário de 1500",
+      "mission": 3,
+      "image": "TPZ-C21.png",
+      "sha256": "b11ad1a3bfabf84a9fe5d0024b5d9a666279f3530b1dae2e9ee3ae643a1502bc"
+    },
+    {
+      "id": "C22",
+      "title": "TPZ-C22 — O grande giro das frequências",
+      "mission": 4,
+      "image": "TPZ-C22.png",
+      "sha256": "5c21b3f9991aa29b60f0c6a6fe1f57a99323ec721695954a2286efc49aadaab1"
+    },
+    {
+      "id": "C23",
+      "title": "TPZ-C23 — Dez passos em sentidos contrários",
+      "mission": 4,
+      "image": "TPZ-C23.png",
+      "sha256": "2b83a27ecef6aabd520ee3b32d435a2ee2f98f4419b3e8ebfe29de28f55d6311"
+    },
+    {
+      "id": "C24",
+      "title": "TPZ-C24 — Quando o truque deixa de funcionar",
+      "mission": 4,
+      "image": "TPZ-C24.png",
+      "sha256": "e1965b914ecca9ab86759d91cb2b8af007dcedf14cc81fa41e827c88e6c1726b"
+    },
+    {
+      "id": "C25",
+      "title": "TPZ-C25 — A máquina dos mil giros",
+      "mission": 4,
+      "image": "TPZ-C25.png",
+      "sha256": "a90b0a581fc4d4833de2ffabd364bccc435d3f3ad2aeb6953ad689c254f264c4"
+    },
+    {
+      "id": "C26",
+      "title": "TPZ-C26 — A corrida dos ponteiros",
+      "mission": 4,
+      "image": "TPZ-C26.png",
+      "sha256": "fd17ba601b8c79dfe92c7b959069cdaadf118342a3196434787bf1ed3ab91b8d"
+    },
+    {
+      "id": "C27",
+      "title": "TPZ-C27 — Programe seu próprio relógio",
+      "mission": 4,
+      "image": "TPZ-C27.png",
+      "sha256": "4a5fafb4a0f07b3fa005157f027131270ef59509ff03a091466b31857f5d1745"
+    },
+    {
+      "id": "C28",
+      "title": "TPZ-C28 — O mistério das posições escondidas",
+      "mission": 4,
+      "image": "TPZ-C28.png",
+      "sha256": "afe03b3ebf3c0de060b9a3948db93ab18a56d466c097391fdcd99956ece1a6ad"
+    },
+    {
+      "id": "C29",
+      "title": "TPZ-C29 — Bem-vindo à Arena das Possibilidades",
+      "mission": 5,
+      "image": "TPZ-C29.png",
+      "sha256": "e2b733943583d0f642a63c6b8a7e9a50a4a473a78374183de30f93756935d9cb"
+    },
+    {
+      "id": "C30",
+      "title": "TPZ-C30 — O duelo das somas",
+      "mission": 5,
+      "image": "TPZ-C30.png",
+      "sha256": "502d02f01047dc54aab966a361763285747c44ee6796c0cf993e2fbf6616e80e"
+    },
+    {
+      "id": "C31",
+      "title": "TPZ-C31 — Azul contra Coral",
+      "mission": 5,
+      "image": "TPZ-C31.png",
+      "sha256": "c8e9f59dc02c49813c60e285459f77f4f0eabcabaf22db632f8b06569cba5681"
+    },
+    {
+      "id": "C32",
+      "title": "TPZ-C32 — A torre dos dados misteriosos",
+      "mission": 5,
+      "image": "TPZ-C32.png",
+      "sha256": "9aae444246fadc958c9689e79bbfd015e6bb6f283301df32c40a3abd7a644fc0"
+    },
+    {
+      "id": "C33",
+      "title": "TPZ-C33 — O dominó que mudou de posição",
+      "mission": 5,
+      "image": "TPZ-C33.png",
+      "sha256": "797f83943c45b0ecfd9892a3be3ef0e85abf543211015f467fb887e43ec6661c"
+    },
+    {
+      "id": "C34",
+      "title": "TPZ-C34 — A roleta dos oito setores",
+      "mission": 5,
+      "image": "TPZ-C34.png",
+      "sha256": "4a1a50cbbd062d7c87276646eb0a54c44ad8be5f5f739ee8c8bab1feba02004d"
+    },
+    {
+      "id": "C35",
+      "title": "TPZ-C35 — Sorte ou matemática?",
+      "mission": 5,
+      "image": "TPZ-C35.png",
+      "sha256": "30f54f4faa2b225f1232085152eaa7b666b15d86888af75d48bfcf42ba65623f"
+    },
+    {
+      "id": "C36",
+      "title": "TPZ-C36 — Entre na Usina das Ilusões",
+      "mission": 6,
+      "image": "TPZ-C36.png",
+      "sha256": "f8ad795ada4e25d3effb1d0b0b0d387ea49c1787acb83ab32f65932501d97fad"
+    },
+    {
+      "id": "C37",
+      "title": "TPZ-C37 — De onde surgiu uma unidade quadrada?",
+      "mission": 6,
+      "image": "TPZ-C37.png",
+      "sha256": "ff687c3c3eb02fad7f6d1218ec93151d38730e135a3053ff44d3baf18be93e4e"
+    },
+    {
+      "id": "C38",
+      "title": "TPZ-C38 — As duas inclinações misteriosas",
+      "mission": 6,
+      "image": "TPZ-C38.png",
+      "sha256": "fd96a0316246098f36f49f15678dcd447b17c21cfc97ad9357ea312f66310e06"
+    },
+    {
+      "id": "C39",
+      "title": "TPZ-C39 — O segredo dos recortes",
+      "mission": 6,
+      "image": "TPZ-C39.png",
+      "sha256": "77e94148080df3964ec96fe8844b48039fa26fd42621c6dc8dc3b5ed13a9f6c3"
+    },
+    {
+      "id": "C40",
+      "title": "TPZ-C40 — O desaparecimento do décimo segundo segmento",
+      "mission": 6,
+      "image": "TPZ-C40.png",
+      "sha256": "96299ddd8ab1f0265696fe7d849404f7ae5a558614ce42ce48931f62fee3b8d0"
+    },
+    {
+      "id": "C41",
+      "title": "TPZ-C41 — As linhas realmente desapareceram?",
+      "mission": 6,
+      "image": "TPZ-C41.png",
+      "sha256": "ec9cb3a18e447ecfcc3d062e1d251b3a012d1d60848974553b5c7d13e1f0f1eb"
+    },
+    {
+      "id": "C42",
+      "title": "TPZ-C42 — Construa sua própria ilusão",
+      "mission": 6,
+      "image": "TPZ-C42.png",
+      "sha256": "54809e02e674d284407fb816ea55b188b534351e2584fd1fb05b63d3f889a928"
+    },
+    {
+      "id": "C43",
+      "title": "TPZ-C43 — O último truque da máquina",
+      "mission": 7,
+      "image": "TPZ-C43.png",
+      "sha256": "0113f238c3b0fe41fbd61916717d2ee3a5d9a66fb04f45c1cd4e1708833ced2c"
+    },
+    {
+      "id": "C44",
+      "title": "TPZ-C44 — O placar das seis frequências",
+      "mission": 7,
+      "image": "TPZ-C44.png",
+      "sha256": "41561043f2628dff4cce71c52f2c9062c8e0e3d12bbfa15787e408cfdef00aba"
+    },
+    {
+      "id": "C45",
+      "title": "TPZ-C45 — O segredo de 29 de fevereiro",
+      "mission": 7,
+      "image": "TPZ-C45.png",
+      "sha256": "a1f9a09b42f64aaef27c08d819f5e8ec9fe803f41bd29de323612089769b5b11"
+    },
+    {
+      "id": "C46",
+      "title": "TPZ-C46 — Dois caminhos, uma revelação",
+      "mission": 7,
+      "image": "TPZ-C46.png",
+      "sha256": "e47dc0a0ee607d73ff6326134457ca20ad00e66897581d3ea818fcd535d0f700"
+    },
+    {
+      "id": "C47",
+      "title": "TPZ-C47 — O grande duelo das equipes",
+      "mission": 7,
+      "image": "TPZ-C47.png",
+      "sha256": "5b09413a3690435a24fe2a328fc945ec828fddeca4be739f30d8881209b0b61f"
+    },
+    {
+      "id": "C48",
+      "title": "TPZ-C48 — O retângulo impossível",
+      "mission": 7,
+      "image": "TPZ-C48.png",
+      "sha256": "7a024575b18ffcc00c3d403124c5a58f6c552dd9a789e27d0dc50f890b6b9852"
+    },
+    {
+      "id": "C49",
+      "title": "TPZ-C49 — Seja o inventor do próximo puzzle",
+      "mission": 7,
+      "image": "TPZ-C49.png",
+      "sha256": "cad902f458fdfc8bb67f476ba7057628e522232b03dda92a8b1a0bef116b2b0e"
+    },
+    {
+      "id": "C50",
+      "title": "TPZ-C50 — Cem mil lançamentos provam alguma coisa?",
+      "mission": 7,
+      "image": "TPZ-C50.png",
+      "sha256": "702fabc2f5fc07ab8e5c5eb1df0d14ec1ee66d4c7673b61c267940d948c36f75"
+    }
+  ],
+  "resources": [
+    {
+      "title": "Manual do Professor — Word editável",
+      "path": "TPZ-14_Manual_do_Professor.docx"
+    },
+    {
+      "title": "Laboratórios — pacote Python e Wolfram Language",
+      "path": "TPZ-14_Laboratorios.zip"
+    },
+    {
+      "title": "Inventário das 53 artes",
+      "path": "inventario.csv"
+    },
+    {
+      "title": "Errata C37",
+      "path": "ERRATA_C37.txt"
+    },
+    {
+      "title": "LAB-01 — Python",
+      "path": "LAB-01.py"
+    },
+    {
+      "title": "LAB-01 — Wolfram Language",
+      "path": "LAB-01.wl"
+    },
+    {
+      "title": "LAB-02 — Python",
+      "path": "LAB-02.py"
+    },
+    {
+      "title": "LAB-02 — Wolfram Language",
+      "path": "LAB-02.wl"
+    },
+    {
+      "title": "LAB-03 — Python",
+      "path": "LAB-03.py"
+    },
+    {
+      "title": "LAB-03 — Wolfram Language",
+      "path": "LAB-03.wl"
+    },
+    {
+      "title": "LAB-04 — Python",
+      "path": "LAB-04.py"
+    },
+    {
+      "title": "LAB-04 — Wolfram Language",
+      "path": "LAB-04.wl"
+    },
+    {
+      "title": "LAB-05 — Python",
+      "path": "LAB-05.py"
+    },
+    {
+      "title": "LAB-05 — Wolfram Language",
+      "path": "LAB-05.wl"
+    },
+    {
+      "title": "LAB-06 — Python",
+      "path": "LAB-06.py"
+    },
+    {
+      "title": "LAB-06 — Wolfram Language",
+      "path": "LAB-06.wl"
+    },
+    {
+      "title": "LAB-07 — Python",
+      "path": "LAB-07.py"
+    },
+    {
+      "title": "LAB-07 — Wolfram Language",
+      "path": "LAB-07.wl"
+    }
+  ]
+}

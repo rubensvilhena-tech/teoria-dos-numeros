@@ -1,0 +1,42 @@
+name: TPZ-15C — Auditoria tecnológica
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'puzzles-matematicos/**'
+      - 'tests/tecnopuzzles_audit.py'
+      - '.github/workflows/tpz-15c.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integridade:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python tests/tecnopuzzles_audit.py
+  navegador:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: python tests/tecnopuzzles_audit.py
+        env:
+          BROWSER: ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tpz-capturas-${{ matrix.browser }}
+          path: tpz-capturas/
