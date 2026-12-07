@@ -1,0 +1,108 @@
+name: ALG - Verificação do leitor digital
+on:
+  pull_request:
+    paths:
+      - 'algebra/**'
+      - '.github/workflows/algebra-check.yml'
+      - 'index.html'
+  push:
+    branches: [algebra-integracao]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verificar manifesto, hashes e dimensões
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, hashlib, struct
+          p=pathlib.Path('algebra/escada-dos-numeros')
+          m=json.loads((p/'manifesto.json').read_text())
+          assert len(m['laminas'])==m['total']==47
+          assert len({x['codigo'] for x in m['laminas']})==47
+          assert {str(x.relative_to(p)) for x in (p/'laminas').glob('*.png')} == {x['arquivo'] for x in m['laminas']}
+          for x in m['laminas']:
+              b=(p/x['arquivo']).read_bytes()
+              assert hashlib.sha256(b).hexdigest()==x['sha256'], x['codigo']
+              assert b[:8]==b'\x89PNG\r\n\x1a\n'
+              assert struct.unpack('>II',b[16:24])==(1536,1024), x['codigo']
+              assert len(b)==x['bytes'], x['codigo']
+          for s in m['estacoes']:
+              assert sum(x['estacao']==s['titulo'] for x in m['laminas'])==s['total']
+          print('47 PNGs: hashes, dimensões, tamanho e estações conferidos.')
+          PY
+          node --check algebra/escada-dos-numeros/assets/leitor.js
+      - name: Instalar navegador
+        run: |
+          npm install --no-save playwright@1.51.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Testar leitor
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/algebra-server.log 2>&1 &
+          node <<'JS'
+          const pw=require('playwright'), assert=require('node:assert/strict'), fs=require('node:fs');
+          (async()=>{
+            const browser=await pw[process.env.BROWSER].launch();
+            try {
+              const base='http://127.0.0.1:8765/', path='algebra/escada-dos-numeros/';
+              const m=JSON.parse(fs.readFileSync(path+'manifesto.json','utf8'));
+              const page=await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true});
+              const errors=[];page.on('pageerror',e=>errors.push(e.message));
+              await page.goto(base);
+              await page.locator('a.nucleus.active[href="algebra/index.html"]').click();
+              await page.getByRole('link',{name:'Explorar coleção'}).click();
+              assert.equal(await page.locator('.stations a').count(),8);
+              await page.getByRole('link',{name:'Começar a leitura'}).click();
+              const art=page.locator('#art');
+              async function verify(x){
+                await page.waitForFunction(c=>document.querySelector('#title').textContent.startsWith(c+' — '),x.codigo);
+                await page.waitForFunction(f=>{const i=document.querySelector('#art');return i.getAttribute('src')===f&&i.complete&&i.naturalWidth===1536&&i.naturalHeight===1024},x.arquivo);
+                assert.equal(await page.locator('#download').getAttribute('href'),x.arquivo);
+              }
+              await verify(m.laminas[0]);
+              assert(await page.locator('#prev').isDisabled());
+              await page.locator('#viewer').focus();
+              await page.keyboard.press('ArrowRight');await verify(m.laminas[1]);
+              await page.keyboard.press('ArrowLeft');await verify(m.laminas[0]);
+              for(const [i,x] of m.laminas.entries()){
+                await verify(x);
+                if(i<46)await page.locator('#next').click();
+              }
+              assert(await page.locator('#next').isDisabled());
+              for(const s of m.estacoes){
+                await page.locator('#station').selectOption(s.titulo);
+                await verify(m.laminas.find(x=>x.estacao===s.titulo));
+              }
+              await page.locator('#slide').selectOption('ALG-38C');await verify(m.laminas[46]);
+              for(let i=0;i<8;i++)await page.locator('#plus').click();
+              assert.equal(await art.evaluate(i=>i.style.width),'300%');
+              await page.locator('#reset').click();
+              assert.equal(await art.evaluate(i=>i.style.width),'100%');
+              const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#download').click()]);
+              assert.equal(download.suggestedFilename(),'ALG-38C.png');
+              await page.screenshot({path:'algebra-desktop.png',fullPage:true});
+              await page.setViewportSize({width:390,height:844});
+              await page.goto(base+path+'leitor.html#ALG-33');await verify(m.laminas.find(x=>x.codigo==='ALG-33'));
+              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+              await page.screenshot({path:'algebra-mobile.png',fullPage:true});
+              assert.deepEqual(errors,[]);
+              console.log('Navegação, 47 imagens, estações, teclado, zoom, download e layout móvel: OK');
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: algebra-${{ matrix.browser }}
+          path: algebra-*.png

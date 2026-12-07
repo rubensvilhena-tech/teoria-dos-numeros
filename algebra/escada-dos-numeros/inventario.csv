@@ -1,0 +1,48 @@
+﻿codigo;titulo;estacao;arquivo;largura;altura;bytes;sha256;origem
+ALG-00;A Escada dos Números;Capa;laminas/ALG-00.png;1536;1024;2623246;54a2a36915d54bb9b5c443075351b6251a8ad4db755dd713aa04ba87da3dd6ff;cover_check.png — ajuste localizado de legenda, eixo e assinatura
+ALG-01;Quando precisamos de novos números;I — Sistemas numéricos e propriedades elementares;laminas/ALG-01.png;1536;1024;2231368;5744694416d459197cd2e1b23fb7ce4c45e8a657ddf233e5a9cd25a72c5e0e31;ALG-01_corrigida_anchor.png
+ALG-02A;Três leis das operações;I — Sistemas numéricos e propriedades elementares;laminas/ALG-02A.png;1536;1024;2147551;ced42d720c5a3b5ba805f61b147993eaaddd81b45b3ce4eb239134b01b02d47d;ALG-01-02AB_Revisadas.zip
+ALG-02B;Neutros, opostos e inversos: onde cada lei vale?;I — Sistemas numéricos e propriedades elementares;laminas/ALG-02B.png;1536;1024;2092342;917b8fdacae8726e26f0d3925f90126e4205a1904688f5eebc9a5262eee07236;ALG-01-02AB_Revisadas.zip
+ALG-03;Da reta para o plano complexo;II — Números complexos;laminas/ALG-03.png;1536;1024;1988496;2a12f316ca531774397fe53b4ccdad7e53607beef053f8486d85308a5e8c4770;ALG-03-06_Revisadas.zip
+ALG-04;Multiplicar também significa girar;II — Números complexos;laminas/ALG-04.png;1536;1024;1745170;b0d65bd0a3fe8ba486b354c139818bdfd3aa907fb00c8a261563468be17d7f7c;ALG-03-06_Revisadas.zip
+ALG-05;A surpreendente regra dos módulos;II — Números complexos;laminas/ALG-05.png;1536;1024;1794791;ccefac6cfd35a2ab3d3bbb865f753aa53d256ba07483898110eb70cf9e75174b;ALG-03-06_Revisadas.zip
+ALG-06;Por que não dá para ordenar ℂ?;II — Números complexos;laminas/ALG-06.png;1536;1024;1953538;7b12234dbd3d5e7b21e4ce6e7b45202d45bd5739f8a5a9071617cc22038ef65e;ALG-03-06_Revisadas.zip
+ALG-07;O problema que desafiou Hamilton;III — Quatérnios;laminas/ALG-07.png;1536;1024;2714953;5712655fc4738b2bda9cb287d20cc22f538de3b23a7c8960ad5bc4b17656151e;ALG-07-11_Bloco1_Corrigido.zip
+ALG-08;Um número com quatro componentes;III — Quatérnios;laminas/ALG-08.png;1536;1024;2545084;3db32ab2c732afc2e2ec3b2674e46388da04b1b984452c5109668e19bdc88c25;ALG-07-11_Bloco1_Corrigido.zip
+ALG-09;As regras fundamentais dos quatérnios;III — Quatérnios;laminas/ALG-09.png;1536;1024;2615634;722cea1230424aa221ad5d3a052e71fa0e1771f7033686a29c161f24b8ed5a4b;ALG-07-11_Bloco1_Corrigido.zip
+ALG-10A;A ordem importa;III — Quatérnios;laminas/ALG-10A.png;1536;1024;2652078;30666476737dd3216f5eb0a5746687f5c3c14d423ed3197163ae42ce3de1f0f7;ALG-07-11_Bloco1_Corrigido.zip
+ALG-10B;Girar em ordens diferentes;III — Quatérnios;laminas/ALG-10B.png;1536;1024;2314796;a010622667b2417b1307f596d7a7ece5eafe562fd8b044e7db70e8c1cc410c52;ALG-07-11_Bloco1_Corrigido.zip
+ALG-11;A bússola da multiplicação;III — Quatérnios;laminas/ALG-11.png;1536;1024;2678153;8718c13a005955cf7bc33d3c71cd54511e8d047230133ec0406be64cc33dcabf;ALG-07-11_Bloco1_Corrigido.zip
+ALG-12A;Conjugado e módulo;III — Quatérnios;laminas/ALG-12A.png;1536;1024;2315715;2b77adcd02cce9614f06c9b711da99b680ff03aceb229902e46a4b71dacc31ab;ALG-12A-14B_Bloco2_Final.zip
+ALG-12B;Módulo do produto e inverso;III — Quatérnios;laminas/ALG-12B.png;1536;1024;2150832;204550b293236aaa0720d2fced6fae5bfa0022dd80b87d34fa80fe7c8faee487;ALG-12A-14B_Bloco2_Final.zip
+ALG-13A;A fórmula da rotação;III — Quatérnios;laminas/ALG-13A.png;1536;1024;1906679;15447d79ccc0429d1b3125088a921d82576cc6ff3eb894fd0c3d5949bf839af9;ALG-12A-14B_Bloco2_Final.zip
+ALG-13B;Um giro de 90°, passo a passo;III — Quatérnios;laminas/ALG-13B.png;1536;1024;2225589;ca3be63a005019897a704aae3a78a6bd07322825b9f8928508f6428f67b7e9a1;ALG-12A-14B_Bloco2_Final.zip
+ALG-14A;Onde os quatérnios trabalham hoje;III — Quatérnios;laminas/ALG-14A.png;1536;1024;2765519;fbdcb9ad365a460e2ae7e036ce858337252f26b6ce9d9ca9d364a3f9fe1a6060;ALG-12A-14B_Bloco2_Final.zip
+ALG-14B;Por que quatérnios e não ângulos de Euler?;III — Quatérnios;laminas/ALG-14B.png;1536;1024;1988919;3e07e1bd6b2d651a215db1ba0560ea2b0c794b573f1f33111dbe4c8c8f351dc6;ALG-12A-14B_Bloco2_Final.zip
+ALG-15;A descoberta dos números de oito dimensões;IV — Octônios;laminas/ALG-15.png;1536;1024;1888297;b48095f4dbac1dce16df957b2f95a396c22ee05b43f938e04b0989a6216ba916;ALG-15-22AB_Revisao_Editorial.zip
+ALG-16;Conhecendo as sete unidades imaginárias;IV — Octônios;laminas/ALG-16.png;1536;1024;2152571;ab1e419a7c0334d3e0d240321b16ca0f96c6ceb8b89ceea4215f4e3ee10d21b3;ALG-15-22AB_Revisao_Editorial.zip
+ALG-17;O fascinante plano de Fano;IV — Octônios;laminas/ALG-17.png;1536;1024;1509219;cd8702222ed70345da6001b9c122e4680fc5d96c142d9d205bbdca65f71aa979;ALG-15-22AB_Revisao_Editorial.zip
+ALG-18;Aprendendo a multiplicar octônios;IV — Octônios;laminas/ALG-18.png;1536;1024;1179594;a2bec934dfd299d4a313172c14ea979bf17d547923197217282e121a187a9165;ALG-15-22AB_Revisao_Editorial.zip
+ALG-19;Quando os parênteses mudam o resultado;IV — Octônios;laminas/ALG-19.png;1536;1024;1917759;817900c457edc41f8b2b8046a1ad1a282954c527da2df7bc29834c81eeffaeaa;ALG-15-22AB_Revisao_Editorial.zip
+ALG-20;O que permanece verdadeiro nos octônios;IV — Octônios;laminas/ALG-20.png;1536;1024;1810334;435dfd014431435611b6f40dd0c75b47c6df543ed996a26c65b72f71625722da;ALG-15-22AB_Revisao_Editorial.zip
+ALG-21;A extraordinária identidade dos oito quadrados;IV — Octônios;laminas/ALG-21.png;1536;1024;1672841;bab0070597cd5c7c1356aa3640c3be0c07773fdf3868f036a5aa54f9b09be564;ALG-15-22AB_Revisao_Editorial.zip
+ALG-22A;Os octônios na matemática;IV — Octônios;laminas/ALG-22A.png;1536;1024;1261008;9f36076c36a721aa8958728c3f0a548d697310f1d55ffd8d4f3d4d38927a1672;ALG-15-22AB_Revisao_Editorial.zip
+ALG-22B;Os octônios na física teórica;IV — Octônios;laminas/ALG-22B.png;1536;1024;1422683;c3c0052d3ffeedec8c755cd5488778e13d5a2e7f69214bddd7d05dfc57d711f0;ALG-15-22AB_Revisao_Editorial.zip
+ALG-23;A construção de Cayley–Dickson;V — Sedênios e construção de Cayley–Dickson;laminas/ALG-23.png;1536;1024;2351589;e9450a5ac765f279bd06448f2c9cd62cac02afcb2f9140361dbcbcfe9210864a;ALG-23-28_Estacao_V_Revisao_Editorial.zip
+ALG-24;Os sedênios: números de dezesseis dimensões;V — Sedênios e construção de Cayley–Dickson;laminas/ALG-24.png;1536;1024;2411814;c103ec90c18e14648f0a4e87e9f39c839f66ca7b0effd339243832dcabe0fea3;ALG-23-28_Estacao_V_Revisao_Editorial.zip
+ALG-25;Divisores de zero;V — Sedênios e construção de Cayley–Dickson;laminas/ALG-25.png;1536;1024;2256496;fe87ef9dece221286ae8cc729caf6daa8a2497667a2f7557d5712cdc27ba5651;ALG-23-28_Estacao_V_Revisao_Editorial.zip
+ALG-26;O que se perde nos sedênios;V — Sedênios e construção de Cayley–Dickson;laminas/ALG-26.png;1536;1024;2338323;32940eb78b869da80910a7429d2d9dc8a9357e053d06a3cef3166ff983c59c95;ALG-23-28_Estacao_V_Revisao_Editorial.zip
+ALG-27;Os sedênios e a física;V — Sedênios e construção de Cayley–Dickson;laminas/ALG-27.png;1536;1024;2411946;5f529063605a5b9b1d28bdb2bbea3820885a0b81561e5eca53050428daf02532;ALG-23-28_Estacao_V_Revisao_Editorial.zip
+ALG-28;A escada continua… mas perdendo propriedades;V — Sedênios e construção de Cayley–Dickson;laminas/ALG-28.png;1536;1024;2176296;f2d0329edda32a145d0929b19d82330ae3c200d4765b0e0b61209225b60950ac;ALG-23-28_Estacao_V_Revisao_Editorial.zip
+ALG-29;Por que justamente 1, 2, 4 e 8?;VI — Os quatro mundos especiais;laminas/ALG-29.png;1536;1024;2088398;06822a65653b641f422c5a8eb9b2fe4d0907c4b07c0007d867d1403c190c9724;ALG-29-32_Estacao_VI_Revisada.zip
+ALG-30;O desafio da bola cabeluda;VI — Os quatro mundos especiais;laminas/ALG-30.png;1536;1024;1553674;0db0196e8dddc52e04e2ad1149b18b1844030018c6296203a980bdfe6922897c;ALG-29-32_Estacao_VI_Revisada.zip
+ALG-31;Por que Hamilton não conseguiu?;VI — Os quatro mundos especiais;laminas/ALG-31.png;1536;1024;1331056;726a75b3b31c9c6716a7cbc2bbb48a4ceb855e010c307c4af71a32ba39fdda05;ALG-29-32_Estacao_VI_Revisada.zip
+ALG-32;1, 2, 4, 8: quatro esferas especiais;VI — Os quatro mundos especiais;laminas/ALG-32.png;1536;1024;1819245;41289a40f583d40cdce73df811da1dca39d53ea58480714cdb83561614df2ba8;ALG-29-32_Estacao_VI_Revisada.zip
+ALG-33;Grassmann e o produto exterior;VII — Álgebra de Grassmann;laminas/ALG-33.png;1536;1024;2776705;3c84440737a624ba700040e3b6c6741ae2b08a24d9e32572e8cdd64e9acf11d5;pôster_ornamental_sobre_álgebra_de_grassmann.png
+ALG-34;Bivetor: área com orientação;VII — Álgebra de Grassmann;laminas/ALG-34.png;1536;1024;2404693;96354674c5fa4501f94beee5a24ff22b3121fe793d2369696e0b3f79e63d6f04;pôster_ornamental_de_álgebra_de_grassmann.png
+ALG-35;Trivetor: volume com orientação;VII — Álgebra de Grassmann;laminas/ALG-35.png;1536;1024;2442200;7fe034a813d7b5279153adeeb40a2eadd4573c4f7d27e9f29904e8250a41e04f;trivetor_volume_com_orientação.png
+ALG-36;A álgebra exterior completa;VII — Álgebra de Grassmann;laminas/ALG-36.png;1536;1024;2770895;d2c78cd3532689a01e3d67233af7f56092b5c60e0e33c282e258f4d6ee955968;pôster_dourado_da_álgebra_exterior.png
+ALG-37;Férmions: quando a álgebra encontra a física;VII — Álgebra de Grassmann;laminas/ALG-37.png;1536;1024;2688378;4896b2641c020e6fbb7cad98824aae2d9529a1da4db815f707fec6c5a1232512;férmions_sob_arcos_dourados.png
+ALG-38A;A escada das álgebras;VIII — A grande síntese;laminas/ALG-38A.png;1536;1024;2921012;349f8c5d7e6e8f3a91c41c54073802392eab1a65551dfb0ad6e12e365320b55c;a_escada_das_álgebras_ao_entardecer.png
+ALG-38B;O que se perde a cada degrau;VIII — A grande síntese;laminas/ALG-38B.png;1536;1024;2366212;60e02430364c3b967b963d2434b65ebd416b949668d958660fbf1816d7aa181a;a_escada_dos_números_síntese_algébrica.png — símbolos do cabeçalho corrigidos
+ALG-38C;Lições da viagem;VIII — A grande síntese;laminas/ALG-38C.png;1536;1024;2721115;8d756624d15ebf3cdf5c48a8022a9adc1ba342a35dd72bcb28f4156c7aecc70f;lições_da_viagem_algébrica.png

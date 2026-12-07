@@ -1,0 +1,572 @@
+{
+  "colecao": "A Escada dos Números",
+  "nucleo": "Álgebra",
+  "autor": "Prof. Dr. Rubens Vilhena Fonseca/UEPA",
+  "total": 47,
+  "estacoes": [
+    {
+      "id": 0,
+      "titulo": "Capa",
+      "total": 1
+    },
+    {
+      "id": 1,
+      "titulo": "I — Sistemas numéricos e propriedades elementares",
+      "total": 3
+    },
+    {
+      "id": 2,
+      "titulo": "II — Números complexos",
+      "total": 4
+    },
+    {
+      "id": 3,
+      "titulo": "III — Quatérnios",
+      "total": 12
+    },
+    {
+      "id": 4,
+      "titulo": "IV — Octônios",
+      "total": 9
+    },
+    {
+      "id": 5,
+      "titulo": "V — Sedênios e construção de Cayley–Dickson",
+      "total": 6
+    },
+    {
+      "id": 6,
+      "titulo": "VI — Os quatro mundos especiais",
+      "total": 4
+    },
+    {
+      "id": 7,
+      "titulo": "VII — Álgebra de Grassmann",
+      "total": 5
+    },
+    {
+      "id": 8,
+      "titulo": "VIII — A grande síntese",
+      "total": 3
+    }
+  ],
+  "laminas": [
+    {
+      "codigo": "ALG-00",
+      "titulo": "A Escada dos Números",
+      "estacao": "Capa",
+      "arquivo": "laminas/ALG-00.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2623246,
+      "sha256": "54a2a36915d54bb9b5c443075351b6251a8ad4db755dd713aa04ba87da3dd6ff",
+      "origem": "cover_check.png — ajuste localizado de legenda, eixo e assinatura"
+    },
+    {
+      "codigo": "ALG-01",
+      "titulo": "Quando precisamos de novos números",
+      "estacao": "I — Sistemas numéricos e propriedades elementares",
+      "arquivo": "laminas/ALG-01.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2231368,
+      "sha256": "5744694416d459197cd2e1b23fb7ce4c45e8a657ddf233e5a9cd25a72c5e0e31",
+      "origem": "ALG-01_corrigida_anchor.png"
+    },
+    {
+      "codigo": "ALG-02A",
+      "titulo": "Três leis das operações",
+      "estacao": "I — Sistemas numéricos e propriedades elementares",
+      "arquivo": "laminas/ALG-02A.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2147551,
+      "sha256": "ced42d720c5a3b5ba805f61b147993eaaddd81b45b3ce4eb239134b01b02d47d",
+      "origem": "ALG-01-02AB_Revisadas.zip"
+    },
+    {
+      "codigo": "ALG-02B",
+      "titulo": "Neutros, opostos e inversos: onde cada lei vale?",
+      "estacao": "I — Sistemas numéricos e propriedades elementares",
+      "arquivo": "laminas/ALG-02B.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2092342,
+      "sha256": "917b8fdacae8726e26f0d3925f90126e4205a1904688f5eebc9a5262eee07236",
+      "origem": "ALG-01-02AB_Revisadas.zip"
+    },
+    {
+      "codigo": "ALG-03",
+      "titulo": "Da reta para o plano complexo",
+      "estacao": "II — Números complexos",
+      "arquivo": "laminas/ALG-03.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 1988496,
+      "sha256": "2a12f316ca531774397fe53b4ccdad7e53607beef053f8486d85308a5e8c4770",
+      "origem": "ALG-03-06_Revisadas.zip"
+    },
+    {
+      "codigo": "ALG-04",
+      "titulo": "Multiplicar também significa girar",
+      "estacao": "II — Números complexos",
+      "arquivo": "laminas/ALG-04.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 1745170,
+      "sha256": "b0d65bd0a3fe8ba486b354c139818bdfd3aa907fb00c8a261563468be17d7f7c",
+      "origem": "ALG-03-06_Revisadas.zip"
+    },
+    {
+      "codigo": "ALG-05",
+      "titulo": "A surpreendente regra dos módulos",
+      "estacao": "II — Números complexos",
+      "arquivo": "laminas/ALG-05.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 1794791,
+      "sha256": "ccefac6cfd35a2ab3d3bbb865f753aa53d256ba07483898110eb70cf9e75174b",
+      "origem": "ALG-03-06_Revisadas.zip"
+    },
+    {
+      "codigo": "ALG-06",
+      "titulo": "Por que não dá para ordenar ℂ?",
+      "estacao": "II — Números complexos",
+      "arquivo": "laminas/ALG-06.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 1953538,
+      "sha256": "7b12234dbd3d5e7b21e4ce6e7b45202d45bd5739f8a5a9071617cc22038ef65e",
+      "origem": "ALG-03-06_Revisadas.zip"
+    },
+    {
+      "codigo": "ALG-07",
+      "titulo": "O problema que desafiou Hamilton",
+      "estacao": "III — Quatérnios",
+      "arquivo": "laminas/ALG-07.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2714953,
+      "sha256": "5712655fc4738b2bda9cb287d20cc22f538de3b23a7c8960ad5bc4b17656151e",
+      "origem": "ALG-07-11_Bloco1_Corrigido.zip"
+    },
+    {
+      "codigo": "ALG-08",
+      "titulo": "Um número com quatro componentes",
+      "estacao": "III — Quatérnios",
+      "arquivo": "laminas/ALG-08.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2545084,
+      "sha256": "3db32ab2c732afc2e2ec3b2674e46388da04b1b984452c5109668e19bdc88c25",
+      "origem": "ALG-07-11_Bloco1_Corrigido.zip"
+    },
+    {
+      "codigo": "ALG-09",
+      "titulo": "As regras fundamentais dos quatérnios",
+      "estacao": "III — Quatérnios",
+      "arquivo": "laminas/ALG-09.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2615634,
+      "sha256": "722cea1230424aa221ad5d3a052e71fa0e1771f7033686a29c161f24b8ed5a4b",
+      "origem": "ALG-07-11_Bloco1_Corrigido.zip"
+    },
+    {
+      "codigo": "ALG-10A",
+      "titulo": "A ordem importa",
+      "estacao": "III — Quatérnios",
+      "arquivo": "laminas/ALG-10A.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2652078,
+      "sha256": "30666476737dd3216f5eb0a5746687f5c3c14d423ed3197163ae42ce3de1f0f7",
+      "origem": "ALG-07-11_Bloco1_Corrigido.zip"
+    },
+    {
+      "codigo": "ALG-10B",
+      "titulo": "Girar em ordens diferentes",
+      "estacao": "III — Quatérnios",
+      "arquivo": "laminas/ALG-10B.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2314796,
+      "sha256": "a010622667b2417b1307f596d7a7ece5eafe562fd8b044e7db70e8c1cc410c52",
+      "origem": "ALG-07-11_Bloco1_Corrigido.zip"
+    },
+    {
+      "codigo": "ALG-11",
+      "titulo": "A bússola da multiplicação",
+      "estacao": "III — Quatérnios",
+      "arquivo": "laminas/ALG-11.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2678153,
+      "sha256": "8718c13a005955cf7bc33d3c71cd54511e8d047230133ec0406be64cc33dcabf",
+      "origem": "ALG-07-11_Bloco1_Corrigido.zip"
+    },
+    {
+      "codigo": "ALG-12A",
+      "titulo": "Conjugado e módulo",
+      "estacao": "III — Quatérnios",
+      "arquivo": "laminas/ALG-12A.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2315715,
+      "sha256": "2b77adcd02cce9614f06c9b711da99b680ff03aceb229902e46a4b71dacc31ab",
+      "origem": "ALG-12A-14B_Bloco2_Final.zip"
+    },
+    {
+      "codigo": "ALG-12B",
+      "titulo": "Módulo do produto e inverso",
+      "estacao": "III — Quatérnios",
+      "arquivo": "laminas/ALG-12B.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2150832,
+      "sha256": "204550b293236aaa0720d2fced6fae5bfa0022dd80b87d34fa80fe7c8faee487",
+      "origem": "ALG-12A-14B_Bloco2_Final.zip"
+    },
+    {
+      "codigo": "ALG-13A",
+      "titulo": "A fórmula da rotação",
+      "estacao": "III — Quatérnios",
+      "arquivo": "laminas/ALG-13A.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 1906679,
+      "sha256": "15447d79ccc0429d1b3125088a921d82576cc6ff3eb894fd0c3d5949bf839af9",
+      "origem": "ALG-12A-14B_Bloco2_Final.zip"
+    },
+    {
+      "codigo": "ALG-13B",
+      "titulo": "Um giro de 90°, passo a passo",
+      "estacao": "III — Quatérnios",
+      "arquivo": "laminas/ALG-13B.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2225589,
+      "sha256": "ca3be63a005019897a704aae3a78a6bd07322825b9f8928508f6428f67b7e9a1",
+      "origem": "ALG-12A-14B_Bloco2_Final.zip"
+    },
+    {
+      "codigo": "ALG-14A",
+      "titulo": "Onde os quatérnios trabalham hoje",
+      "estacao": "III — Quatérnios",
+      "arquivo": "laminas/ALG-14A.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2765519,
+      "sha256": "fbdcb9ad365a460e2ae7e036ce858337252f26b6ce9d9ca9d364a3f9fe1a6060",
+      "origem": "ALG-12A-14B_Bloco2_Final.zip"
+    },
+    {
+      "codigo": "ALG-14B",
+      "titulo": "Por que quatérnios e não ângulos de Euler?",
+      "estacao": "III — Quatérnios",
+      "arquivo": "laminas/ALG-14B.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 1988919,
+      "sha256": "3e07e1bd6b2d651a215db1ba0560ea2b0c794b573f1f33111dbe4c8c8f351dc6",
+      "origem": "ALG-12A-14B_Bloco2_Final.zip"
+    },
+    {
+      "codigo": "ALG-15",
+      "titulo": "A descoberta dos números de oito dimensões",
+      "estacao": "IV — Octônios",
+      "arquivo": "laminas/ALG-15.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 1888297,
+      "sha256": "b48095f4dbac1dce16df957b2f95a396c22ee05b43f938e04b0989a6216ba916",
+      "origem": "ALG-15-22AB_Revisao_Editorial.zip"
+    },
+    {
+      "codigo": "ALG-16",
+      "titulo": "Conhecendo as sete unidades imaginárias",
+      "estacao": "IV — Octônios",
+      "arquivo": "laminas/ALG-16.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2152571,
+      "sha256": "ab1e419a7c0334d3e0d240321b16ca0f96c6ceb8b89ceea4215f4e3ee10d21b3",
+      "origem": "ALG-15-22AB_Revisao_Editorial.zip"
+    },
+    {
+      "codigo": "ALG-17",
+      "titulo": "O fascinante plano de Fano",
+      "estacao": "IV — Octônios",
+      "arquivo": "laminas/ALG-17.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 1509219,
+      "sha256": "cd8702222ed70345da6001b9c122e4680fc5d96c142d9d205bbdca65f71aa979",
+      "origem": "ALG-15-22AB_Revisao_Editorial.zip"
+    },
+    {
+      "codigo": "ALG-18",
+      "titulo": "Aprendendo a multiplicar octônios",
+      "estacao": "IV — Octônios",
+      "arquivo": "laminas/ALG-18.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 1179594,
+      "sha256": "a2bec934dfd299d4a313172c14ea979bf17d547923197217282e121a187a9165",
+      "origem": "ALG-15-22AB_Revisao_Editorial.zip"
+    },
+    {
+      "codigo": "ALG-19",
+      "titulo": "Quando os parênteses mudam o resultado",
+      "estacao": "IV — Octônios",
+      "arquivo": "laminas/ALG-19.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 1917759,
+      "sha256": "817900c457edc41f8b2b8046a1ad1a282954c527da2df7bc29834c81eeffaeaa",
+      "origem": "ALG-15-22AB_Revisao_Editorial.zip"
+    },
+    {
+      "codigo": "ALG-20",
+      "titulo": "O que permanece verdadeiro nos octônios",
+      "estacao": "IV — Octônios",
+      "arquivo": "laminas/ALG-20.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 1810334,
+      "sha256": "435dfd014431435611b6f40dd0c75b47c6df543ed996a26c65b72f71625722da",
+      "origem": "ALG-15-22AB_Revisao_Editorial.zip"
+    },
+    {
+      "codigo": "ALG-21",
+      "titulo": "A extraordinária identidade dos oito quadrados",
+      "estacao": "IV — Octônios",
+      "arquivo": "laminas/ALG-21.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 1672841,
+      "sha256": "bab0070597cd5c7c1356aa3640c3be0c07773fdf3868f036a5aa54f9b09be564",
+      "origem": "ALG-15-22AB_Revisao_Editorial.zip"
+    },
+    {
+      "codigo": "ALG-22A",
+      "titulo": "Os octônios na matemática",
+      "estacao": "IV — Octônios",
+      "arquivo": "laminas/ALG-22A.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 1261008,
+      "sha256": "9f36076c36a721aa8958728c3f0a548d697310f1d55ffd8d4f3d4d38927a1672",
+      "origem": "ALG-15-22AB_Revisao_Editorial.zip"
+    },
+    {
+      "codigo": "ALG-22B",
+      "titulo": "Os octônios na física teórica",
+      "estacao": "IV — Octônios",
+      "arquivo": "laminas/ALG-22B.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 1422683,
+      "sha256": "c3c0052d3ffeedec8c755cd5488778e13d5a2e7f69214bddd7d05dfc57d711f0",
+      "origem": "ALG-15-22AB_Revisao_Editorial.zip"
+    },
+    {
+      "codigo": "ALG-23",
+      "titulo": "A construção de Cayley–Dickson",
+      "estacao": "V — Sedênios e construção de Cayley–Dickson",
+      "arquivo": "laminas/ALG-23.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2351589,
+      "sha256": "e9450a5ac765f279bd06448f2c9cd62cac02afcb2f9140361dbcbcfe9210864a",
+      "origem": "ALG-23-28_Estacao_V_Revisao_Editorial.zip"
+    },
+    {
+      "codigo": "ALG-24",
+      "titulo": "Os sedênios: números de dezesseis dimensões",
+      "estacao": "V — Sedênios e construção de Cayley–Dickson",
+      "arquivo": "laminas/ALG-24.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2411814,
+      "sha256": "c103ec90c18e14648f0a4e87e9f39c839f66ca7b0effd339243832dcabe0fea3",
+      "origem": "ALG-23-28_Estacao_V_Revisao_Editorial.zip"
+    },
+    {
+      "codigo": "ALG-25",
+      "titulo": "Divisores de zero",
+      "estacao": "V — Sedênios e construção de Cayley–Dickson",
+      "arquivo": "laminas/ALG-25.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2256496,
+      "sha256": "fe87ef9dece221286ae8cc729caf6daa8a2497667a2f7557d5712cdc27ba5651",
+      "origem": "ALG-23-28_Estacao_V_Revisao_Editorial.zip"
+    },
+    {
+      "codigo": "ALG-26",
+      "titulo": "O que se perde nos sedênios",
+      "estacao": "V — Sedênios e construção de Cayley–Dickson",
+      "arquivo": "laminas/ALG-26.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2338323,
+      "sha256": "32940eb78b869da80910a7429d2d9dc8a9357e053d06a3cef3166ff983c59c95",
+      "origem": "ALG-23-28_Estacao_V_Revisao_Editorial.zip"
+    },
+    {
+      "codigo": "ALG-27",
+      "titulo": "Os sedênios e a física",
+      "estacao": "V — Sedênios e construção de Cayley–Dickson",
+      "arquivo": "laminas/ALG-27.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2411946,
+      "sha256": "5f529063605a5b9b1d28bdb2bbea3820885a0b81561e5eca53050428daf02532",
+      "origem": "ALG-23-28_Estacao_V_Revisao_Editorial.zip"
+    },
+    {
+      "codigo": "ALG-28",
+      "titulo": "A escada continua… mas perdendo propriedades",
+      "estacao": "V — Sedênios e construção de Cayley–Dickson",
+      "arquivo": "laminas/ALG-28.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2176296,
+      "sha256": "f2d0329edda32a145d0929b19d82330ae3c200d4765b0e0b61209225b60950ac",
+      "origem": "ALG-23-28_Estacao_V_Revisao_Editorial.zip"
+    },
+    {
+      "codigo": "ALG-29",
+      "titulo": "Por que justamente 1, 2, 4 e 8?",
+      "estacao": "VI — Os quatro mundos especiais",
+      "arquivo": "laminas/ALG-29.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2088398,
+      "sha256": "06822a65653b641f422c5a8eb9b2fe4d0907c4b07c0007d867d1403c190c9724",
+      "origem": "ALG-29-32_Estacao_VI_Revisada.zip"
+    },
+    {
+      "codigo": "ALG-30",
+      "titulo": "O desafio da bola cabeluda",
+      "estacao": "VI — Os quatro mundos especiais",
+      "arquivo": "laminas/ALG-30.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 1553674,
+      "sha256": "0db0196e8dddc52e04e2ad1149b18b1844030018c6296203a980bdfe6922897c",
+      "origem": "ALG-29-32_Estacao_VI_Revisada.zip"
+    },
+    {
+      "codigo": "ALG-31",
+      "titulo": "Por que Hamilton não conseguiu?",
+      "estacao": "VI — Os quatro mundos especiais",
+      "arquivo": "laminas/ALG-31.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 1331056,
+      "sha256": "726a75b3b31c9c6716a7cbc2bbb48a4ceb855e010c307c4af71a32ba39fdda05",
+      "origem": "ALG-29-32_Estacao_VI_Revisada.zip"
+    },
+    {
+      "codigo": "ALG-32",
+      "titulo": "1, 2, 4, 8: quatro esferas especiais",
+      "estacao": "VI — Os quatro mundos especiais",
+      "arquivo": "laminas/ALG-32.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 1819245,
+      "sha256": "41289a40f583d40cdce73df811da1dca39d53ea58480714cdb83561614df2ba8",
+      "origem": "ALG-29-32_Estacao_VI_Revisada.zip"
+    },
+    {
+      "codigo": "ALG-33",
+      "titulo": "Grassmann e o produto exterior",
+      "estacao": "VII — Álgebra de Grassmann",
+      "arquivo": "laminas/ALG-33.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2776705,
+      "sha256": "3c84440737a624ba700040e3b6c6741ae2b08a24d9e32572e8cdd64e9acf11d5",
+      "origem": "pôster_ornamental_sobre_álgebra_de_grassmann.png"
+    },
+    {
+      "codigo": "ALG-34",
+      "titulo": "Bivetor: área com orientação",
+      "estacao": "VII — Álgebra de Grassmann",
+      "arquivo": "laminas/ALG-34.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2404693,
+      "sha256": "96354674c5fa4501f94beee5a24ff22b3121fe793d2369696e0b3f79e63d6f04",
+      "origem": "pôster_ornamental_de_álgebra_de_grassmann.png"
+    },
+    {
+      "codigo": "ALG-35",
+      "titulo": "Trivetor: volume com orientação",
+      "estacao": "VII — Álgebra de Grassmann",
+      "arquivo": "laminas/ALG-35.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2442200,
+      "sha256": "7fe034a813d7b5279153adeeb40a2eadd4573c4f7d27e9f29904e8250a41e04f",
+      "origem": "trivetor_volume_com_orientação.png"
+    },
+    {
+      "codigo": "ALG-36",
+      "titulo": "A álgebra exterior completa",
+      "estacao": "VII — Álgebra de Grassmann",
+      "arquivo": "laminas/ALG-36.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2770895,
+      "sha256": "d2c78cd3532689a01e3d67233af7f56092b5c60e0e33c282e258f4d6ee955968",
+      "origem": "pôster_dourado_da_álgebra_exterior.png"
+    },
+    {
+      "codigo": "ALG-37",
+      "titulo": "Férmions: quando a álgebra encontra a física",
+      "estacao": "VII — Álgebra de Grassmann",
+      "arquivo": "laminas/ALG-37.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2688378,
+      "sha256": "4896b2641c020e6fbb7cad98824aae2d9529a1da4db815f707fec6c5a1232512",
+      "origem": "férmions_sob_arcos_dourados.png"
+    },
+    {
+      "codigo": "ALG-38A",
+      "titulo": "A escada das álgebras",
+      "estacao": "VIII — A grande síntese",
+      "arquivo": "laminas/ALG-38A.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2921012,
+      "sha256": "349f8c5d7e6e8f3a91c41c54073802392eab1a65551dfb0ad6e12e365320b55c",
+      "origem": "a_escada_das_álgebras_ao_entardecer.png"
+    },
+    {
+      "codigo": "ALG-38B",
+      "titulo": "O que se perde a cada degrau",
+      "estacao": "VIII — A grande síntese",
+      "arquivo": "laminas/ALG-38B.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2366212,
+      "sha256": "60e02430364c3b967b963d2434b65ebd416b949668d958660fbf1816d7aa181a",
+      "origem": "a_escada_dos_números_síntese_algébrica.png — símbolos do cabeçalho corrigidos"
+    },
+    {
+      "codigo": "ALG-38C",
+      "titulo": "Lições da viagem",
+      "estacao": "VIII — A grande síntese",
+      "arquivo": "laminas/ALG-38C.png",
+      "largura": 1536,
+      "altura": 1024,
+      "bytes": 2721115,
+      "sha256": "8d756624d15ebf3cdf5c48a8022a9adc1ba342a35dd72bcb28f4156c7aecc70f",
+      "origem": "lições_da_viagem_algébrica.png"
+    }
+  ]
+}
